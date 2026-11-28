@@ -3,8 +3,10 @@
 //   - модели и обстановка в манифесте (только фото-материалы, без атласа-«синтетики»), эффекты огня;
 //   - NPC: трактирщица с ежедневными заказами и бармен с расходниками стоят за стойкой в зале;
 //   - ежедневные квесты таверны валидны и выдаются трактирщицей;
-//   - серверная физика шага (shared/geo.js): с площади через дверь можно дойти до стойки,
-//     стена без двери не пускает, пол зала — проходимая поверхность.
+//   - обстановка: винтовые лестницы не стоят на столах, лавках, табуретах и стойке;
+//   - серверная физика шага (shared/geo.js) мелкими шагами, как ходит клиент: с площади по
+//     крыльцу через дверь до стойки и обратно на площадь (выход не «отбрасывает назад»),
+//     стена без двери не пускает, за прилавок не пройти.
 //  Коллизии собираются из закоммиченных данных (манифест моделей + market-roads.json),
 //  как их ставит scripts/market-square/layout_market.js — без опоры на файл сцены.
 // ============================================================
@@ -49,6 +51,9 @@ function tavernProps(T) {
   }
   place('tav_building', 0, 0, 0, 0);
   for (const it of MAN.tav_building.interior || []) if (it.p[2] != null) place(it.m, it.p[0], it.p[1], it.p[2], it.rz || 0);
+  // крыльцо: ступени, как их поставила раскладка (верх каждой — в market-roads.json tavern.steps)
+  const ST = MAN.tav_building.steps;
+  (T.steps || []).forEach((top, i) => place('tav_step', ST.x, ST.y0 - ST.run * (i + 0.5), top - T.floorY, 0));
   return { props: out, tavW };
 }
 
@@ -61,6 +66,24 @@ module.exports = function (t) {
   }
   t.ok(B.tris[0] < 30000 && B.lods.length === 3, 'здание: LOD0 < 30 тыс. треугольников, три яруса', B.tris.join('/'));
   t.ok(B.interior.some(i => i.m === 'tav_bar') && B.interior.filter(i => i.m === 'tav_spiral').length === 2, 'обстановка: стойка и две лестницы');
+  // лестницы не задевают мебель и стойку: круг лестницы против повёрнутого габарита предмета
+  function rectDist(it, px, py) {
+    const m = MAN[it.m], rz = it.rz || 0, c = Math.cos(rz), s = Math.sin(rz);
+    const ax = m.anchorShift[0], ay = -m.anchorShift[2];
+    const cx = it.p[0] + ax * c - ay * s, cy = it.p[1] + ax * s + ay * c;
+    const dx = px - cx, dy = py - cy, lx = dx * c + dy * s, ly = -dx * s + dy * c;
+    const hx = m.size[0] / 2, hy = m.size[2] / 2;
+    return Math.hypot(Math.max(0, Math.abs(lx) - hx), Math.max(0, Math.abs(ly) - hy));
+  }
+  const spirals = B.interior.filter(i => i.m === 'tav_spiral');
+  const furn = B.interior.filter(i => ['tav_table', 'tav_bench', 'tav_stool', 'tav_bar', 'tav_chandelier'].includes(i.m));
+  const hits = [];
+  for (const sp of spirals) for (const it of furn) { const d = rectDist(it, sp.p[0], sp.p[1]); if (d < 1.25) hits.push(it.m + ' ' + d.toFixed(2)); }
+  t.eq(hits, [], 'винтовые лестницы не стоят на столах, лавках, табуретах и стойке');
+  const hall = B.hall;
+  t.ok(hall && (hall[2] - hall[0]) > 24 && (hall[3] - hall[1]) > 12, 'зал просторный (больше 24 × 12 м)', hall && ((hall[2] - hall[0]).toFixed(1) + ' × ' + (hall[3] - hall[1]).toFixed(1)));
+  t.ok(B.fx.filter(f => f.t === 'fire').length >= 3, 'в камине несколько языков огня (спрайты симуляции)');
+  t.ok(fs.existsSync(path.join(ROOT, 'client', 'data', 'textures', 'fx_fire.webp')), 'лист кадров огня fx_fire.webp');
   t.ok(B.fx.some(f => f.t === 'fire') && B.fx.some(f => f.t === 'smoke'), 'огонь в камине и дым из трубы');
   t.ok((MAN.tav_chandelier.fx || []).filter(f => f.t === 'candle').length === 8, 'восемь свечей на люстре');
   t.eq(MAN.tav_waterwheel.instanced, false, 'водяное колесо — отдельная группа (вращается)');
@@ -74,6 +97,7 @@ module.exports = function (t) {
   t.ok(matBlock.length > 20 && !/mkt_atlas/.test(matBlock), 'таверна не использует атлас-«синтетику» рынка (только фото-материалы)');
   const fxSrc = fs.readFileSync(path.join(ROOT, 'client', 'js', 'fire-fx.js'), 'utf8');
   t.ok(/fire: 0, candle: 1, glow: 2/.test(fxSrc), 'fire-fx: огонь, свеча, ореол');
+  t.ok(/fx_fire\.webp/.test(fxSrc) && /uFire/.test(fxSrc), 'fire-fx: огонь камина — кадры из листа (flipbook)');
   const wc = fs.readFileSync(path.join(ROOT, 'client', 'js', 'world-content.js'), 'utf8');
   t.ok(/matName === 'tav_glow'/.test(wc) && /FireFX\.setProp\(p, lib\.fx\)/.test(wc), 'world-content: свет окон и огонь подключены');
   t.ok(/a\.type === 'spin'/.test(wc), 'world-content: вращение колеса (anim spin)');
@@ -118,15 +142,16 @@ module.exports = function (t) {
   delete require.cache[require.resolve(path.join(ROOT, 'shared', 'geo.js'))];
   const GEO = require(path.join(ROOT, 'shared', 'geo.js'));
   GEO.bind({ TerrainData: g.TerrainData, TerrainHeight: TH, PropsCollision: PC });
-  function walk(route, startB) {
+  // шаги по 0.12 м — как клиент шлёт перемещения на ходу (крупные шаги перепрыгивали «яму» у порога)
+  function walk(route, startB, stepLen) {
     const s0 = tavW(startB[0], startB[1]);
-    let cur = { x: s0.x, z: s0.z, y: GEO.standY(s0.x, s0.z) };
+    let cur = { x: s0.x, z: s0.z, y: GEO.standY(s0.x, s0.z, T.floorY + 0.1) };
     for (const [bx, by] of route) {
       const wp = tavW(bx, by);
-      for (let sub = 0; sub < 40; sub++) {
+      for (let sub = 0; sub < 600; sub++) {
         const dx = wp.x - cur.x, dz = wp.z - cur.z, d = Math.hypot(dx, dz);
-        if (d < 0.05) break;
-        const step = Math.min(d, 0.6);
+        if (d < 0.03) break;
+        const step = Math.min(d, stepLen || 0.12);
         const r = GEO.moveAlong(cur.x, cur.z, cur.x + dx / d * step, cur.z + dz / d * step, cur.y);
         cur = { x: r.x, z: r.z, y: r.y };
         if (r.blocked) return { blocked: true, cur };
@@ -134,14 +159,25 @@ module.exports = function (t) {
     }
     return { blocked: false, cur };
   }
-  const inn = walk([[-1.6, -9.5], [-1.6, -7.0], [-1.6, -4.5], [0.5, -2.0], [4.8, 0.3]], [-1.6, -13.0]);
-  t.eq(inn.blocked, false, 'с площади через дверь по ступеням — к стойке', 'финал y=' + inn.cur.y.toFixed(2));
-  t.ok(Math.abs(inn.cur.y - T.floorY) < 0.15, 'у стойки — на полу зала', inn.cur.y.toFixed(2) + ' / ' + T.floorY.toFixed(2));
-  const kx = T.npc.innkeeper;
-  t.ok(Math.hypot(inn.cur.x - kx.x, inn.cur.z - kx.z) < NPCS.INTERACT_RANGE, 'от стойки трактирщица в радиусе разговора');
-  const wallHit = walk([[5.0, -4.0]], [5.0, -13.0]);
+  const ST = B.steps, D2 = -B.hall[1] + 0.8;
+  const nSteps = (T.steps || []).length;
+  const bar = B.interior.find(i => i.m === 'tav_bar').p;
+  const outside = [ST.x, ST.y0 - ST.run * nSteps - 3.0];
+  const atBar = [bar[0] - 1.5, bar[1] + 0.3];   // перед табуретами у стойки
+  const foot = [ST.x, ST.y0 - ST.run * nSteps - 0.6];
+  t.ok(Array.isArray(T.steps), 'крыльцо: ступени по рельефу', nSteps + ' ступ.');
+  for (const sl of [0.12, 0.45]) {
+    const inn = walk([foot, [ST.x, -D2 + 1.2], atBar], outside, sl);
+    t.eq(inn.blocked, false, 'с площади по крыльцу через дверь — к стойке (шаг ' + sl + ' м)', 'стоп y=' + inn.cur.y.toFixed(2));
+    t.ok(Math.abs(inn.cur.y - T.floorY) < 0.15, 'у стойки — на полу зала (шаг ' + sl + ' м)', inn.cur.y.toFixed(2) + ' / ' + T.floorY.toFixed(2));
+    const kx = T.npc.innkeeper;
+    t.ok(Math.hypot(inn.cur.x - kx.x, inn.cur.z - kx.z) < NPCS.INTERACT_RANGE, 'от стойки трактирщица в радиусе разговора');
+    const out = walk([[ST.x, -D2 + 1.2], foot, outside], atBar, sl);
+    t.eq(out.blocked, false, 'из зала через дверь и крыльцо — обратно на площадь (шаг ' + sl + ' м)', 'стоп y=' + out.cur.y.toFixed(2));
+  }
+  const wallHit = walk([[5.0, -D2 + 2.0]], [5.0, -D2 - 4.0]);
   t.eq(wallHit.blocked, true, 'сквозь стену без двери не пройти');
-  const behind = walk([[7.6, 0.3]], [4.8, 0.3]);
+  const behind = walk([[bar[0] + 1.5, bar[1] + 0.3]], atBar);
   t.eq(behind.blocked, true, 'за стойку к NPC через прилавок не пройти');
   g.WorldMetrics = prevWM;
   PC.invalidate && PC.invalidate();

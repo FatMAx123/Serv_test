@@ -457,7 +457,7 @@ def gear(kit, key, c, normal, r, teeth=12, thick=0.1):
 # ============================================================
 #  ЗДАНИЕ
 # ============================================================
-W2, D2 = 10.0, 6.5        # полуширина/полуглубина первого этажа (наружная грань)
+W2, D2 = 14.0, 7.2       # полуширина/полуглубина первого этажа (наружная грань): зал 26.8 × 13.2 м
 TW = 0.6                  # толщина каменных стен
 H1 = 4.6                  # верх каменного этажа
 H2 = 8.4                  # верх фахверка = потолок зала
@@ -465,15 +465,20 @@ JET = 0.45                # вынос второго этажа по фасад
 RIDGE = 15.6              # конёк
 BASE = -1.4               # низ цоколя
 DOOR = dict(a=-2.6, b=-0.6, za=0.0, zb=3.15, arch=True)
+SILL = 0.35               # каменный порог выступает перед дверью (по нему выходят на ступени)
 GAL_Z = 4.0               # галерея
-GAL_Y = 3.4
-SPIRAL_X, SPIRAL_Y = 4.3, 2.2           # винтовые лестницы перед галереей (их ставит раскладка)
+GAL_Y = D2 - TW - 2.5     # её край: галерея 2.5 м вдоль задней стены
 WHEEL = (W2 + 4.4 + 0.95, 0.0, 2.9)    # ось водяного колеса (модель tav_waterwheel, ставит раскладка)
 BAR_X = W2 - TW - 3.3                   # стойка бара (модель tav_bar): её передняя грань
+BAR_Y = -2.15                           # центр стойки по Y: стойка в передней половине зала, за ней — котлы
+# винтовые лестницы — в задних углах, у концов галереи: левая у стены, правая за концом стойки
+SPIRALS = [(-(W2 - TW) + 1.75, GAL_Y - 1.2), (W2 - TW - 1.75, GAL_Y - 1.2)]
+# ступени перед порогом ставит раскладка по рельефу (модель tav_step): сколько нужно, чтобы шаг ≤ 0.3 м
+STEPS = dict(x=(DOOR['a'] + DOOR['b']) / 2, y0=-D2 - SILL, w=3.4, run=0.4, maxRise=0.3)
 
 
 def front_ground_openings():
-    wins = [dict(a=a, b=a + 1.1, za=1.15, zb=3.1, arch=True) for a in (-8.6, -6.1, 1.0, 3.5, 6.2)]
+    wins = [dict(a=a, b=a + 1.1, za=1.15, zb=3.1, arch=True) for a in (-12.2, -9.4, -6.6, 1.2, 4.0, 6.8, 9.6, 12.0)]
     return [DOOR] + wins
 
 
@@ -485,7 +490,7 @@ def build_tavern(lod):
     fo = front_ground_openings()
     inner = 'stone_light' if det else None
     wall(k, 'x', -D2, -W2, W2, BASE, H1, TW, -1, 'stone_dark', inner, fo if lod < 2 else [])
-    left_w = [dict(a=a, b=a + 1.1, za=1.15, zb=3.1, arch=True) for a in (-4.2, -0.6, 3.0)]
+    left_w = [dict(a=a, b=a + 1.1, za=1.15, zb=3.1, arch=True) for a in (-4.8, -0.6, 3.6)]
     wall(k, 'y', -W2, -D2, D2, BASE, H1, TW, -1, 'stone_dark', inner, left_w if lod < 2 else [])
     wall(k, 'x', D2, -W2, W2, BASE, H1, TW, 1, 'stone_dark', inner, [])
     wall(k, 'y', W2, -D2, D2, BASE, H1, TW, 1, 'stone_dark', inner, [])
@@ -524,15 +529,12 @@ def build_tavern(lod):
                            (dirv, Vector((0, 0, 1)).cross(dirv), (0, 0, 1)), (leaf / 2 * 0.9, 0.012, 0.05))
     # ---------------- пол, порог, ступени ----------------
     k.box('floor', -W2 + TW, W2 - TW, -D2 + TW, D2 - TW, -0.2, 0.0, skip=('-z', '-x', '+x', '-y', '+y'))
-    k.box('stone_light', DOOR['a'], DOOR['b'], -D2, -D2 + TW, -0.2, 0.02, skip=('-z',))
-    for i, z_ in enumerate((-0.28, -0.56, -0.84)):
-        y0 = -D2 - 0.4 * (i + 1)
-        k.box('stone_light', DOOR['a'] - 0.4 - 0.15 * i, DOOR['b'] + 0.4 + 0.15 * i, y0, y0 + 0.4, BASE, z_, skip=('-z',))
-        cols.append(((DOOR['a'] + DOOR['b']) / 2, y0 + 0.2, (DOOR['b'] - DOOR['a']) + 0.8 + 0.3 * i, 0.4, z_ - BASE, BASE, True,
-                     None))
+    # порог: каменная плита в проёме двери и перед ним (ступени ниже ставит раскладка по рельефу — tav_step)
+    k.box('stone_light', DOOR['a'] - 0.5, DOOR['b'] + 0.5, -D2 - SILL, -D2 + TW, BASE, 0.0, skip=('-z',))
+    cols.append(((DOOR['a'] + DOOR['b']) / 2, -D2 + (TW - SILL) / 2, DOOR['b'] - DOOR['a'] + 1.0, TW + SILL, -BASE, BASE, True, None))
     # ---------------- фахверк второго этажа (вынос по фасаду) ----------------
     fy = -D2 - JET
-    wins2 = [dict(a=a, b=a + 1.15, za=5.55, zb=7.35) for a in (-2.4, 0.6, 3.6, 6.6)]
+    wins2 = [dict(a=a, b=a + 1.15, za=5.55, zb=7.35) for a in (-8.4, -5.4, -2.4, 0.6, 3.6, 6.6, 9.6, 12.0)]
     timber_wall(k, 'x', fy, -W2 - 0.2, W2 + 0.2, H1, H2, -1, wins2 if lod < 2 else [], lod=lod, inner='plaster' if det else None)
     timber_wall(k, 'y', -W2 - 0.2, fy, D2, H1, H2, -1, [dict(a=a, b=a + 1.1, za=5.55, zb=7.35) for a in (-2.0, 2.0)] if lod < 2 else [],
                 lod=lod, inner='plaster' if det else None)
@@ -542,12 +544,12 @@ def build_tavern(lod):
     # балка выноса и кронштейны под ним
     k.box('beam', -W2 - 0.25, W2 + 0.25, fy - 0.05, -D2 + 0.05, H1 - 0.25, H1, skip=())
     if lod < 2:
-        for i in range(11):
-            x_ = -W2 + 0.4 + i * (2 * W2 - 0.8) / 10
+        for i in range(15):
+            x_ = -W2 + 0.4 + i * (2 * W2 - 0.8) / 14
             k.beam('beam', (x_, -D2, H1 - 1.2), (x_, fy + 0.05, H1 - 0.25), 0.22, 0.22, (1, 0, 0))
     # эркер слева на втором этаже
     if lod < 2:
-        ex0, ex1, ey = -9.4, -6.3, fy - 0.9
+        ex0, ex1, ey = -13.2, -10.1, fy - 0.9
         k.box('beam', ex0, ex1, ey, fy, H1 + 0.2, H1 + 0.45)
         for (a_, b_, n_) in (((ex0, ey), (ex1, ey), (0, -1, 0)), ((ex0, fy), (ex0, ey), (-1, 0, 0)), ((ex1, ey), (ex1, fy), (1, 0, 0))):
             A_, B_ = Vector((a_[0], a_[1], H1 + 0.45)), Vector((b_[0], b_[1], H1 + 0.45))
@@ -584,7 +586,7 @@ def build_tavern(lod):
     gable(k, 'y', W2 + 0.2, fy, D2, H2, RIDGE - 0.2, 1, window=None, lod=lod)
     # два фронтона-слуховых окна на фасаде
     if lod < 2:
-        for (gx, gw, gz) in ((-3.2, 5.0, 12.4), (4.6, 4.2, 11.9)):
+        for (gx, gw, gz) in ((-3.2, 5.0, 12.4), (4.6, 4.2, 11.9), (10.6, 3.6, 11.4)):
             s0_, s1_ = gx - gw / 2, gx + gw / 2
             gable(k, 'x', fy, s0_, s1_, H2, gz, -1, window=(gx - 0.6, gx + 0.6, H2 + 0.6, H2 + 2.1), lod=lod)
             k.box('plaster', s0_, s1_, fy, fy + 0.25, H2 - 0.1, H2, skip=('-z',))
@@ -667,7 +669,8 @@ def build_tavern(lod):
         tube_k(k, 'copper', [(-9.0, fz_, 4.35), (2.4, fz_, 4.35), (2.6, fz_, 4.2), (2.6, fz_, 0.4)], 0.11, 10)
         tube_k(k, 'copper', [(5.0, fy - 0.15, H2 - 0.3), (5.0, fy - 0.15, 5.4), (5.2, fy - 0.15, 5.0), (5.6, -D2 - 0.15, 4.5),
                              (5.6, -D2 - 0.15, 2.8), (5.3, -D2 - 0.15, 2.5)], 0.09, 10)
-        tube_k(k, 'copper', [(8.9, -D2 - 0.12, 0.2), (8.9, -D2 - 0.12, 3.9), (9.4, -D2 - 0.12, 4.2), (W2 + 0.05, -D2 + 0.6, 4.2)], 0.1, 10)
+        tube_k(k, 'copper', [(W2 - 1.1, -D2 - 0.12, 0.2), (W2 - 1.1, -D2 - 0.12, 3.9), (W2 - 0.6, -D2 - 0.12, 4.2),
+                             (W2 + 0.05, -D2 + 0.6, 4.2)], 0.1, 10)
         for (x_, z_) in ((-4.3, 3.65), (2.6, 2.9), (5.6, 3.6)):
             gauge(k, (x_, -D2 - 0.25, z_), (0, -1, 0), 0.24 if x_ != 2.6 else 0.3)
         for z_ in (1.0, 2.0, 3.0):
@@ -716,8 +719,12 @@ def build_tavern(lod):
         build_interior(k, cols)
     # ---------------- огонь, дым, пар ----------------
     if det:
-        fx('fire', (0.0, D2 - 1.05, 0.25), 1.35)
-        fx('glow', (0.0, D2 - 1.6, 0.9), 4.5)
+        # пламя камина: три спрайта отснятой в Blender симуляции огня (fire-fx.js), разные фазы и размеры
+        fy_ = D2 - TW - 1.0 + 0.36
+        fx('fire', (0.0, fy_, 0.08), 1.9)
+        fx('fire', (-0.42, fy_ + 0.06, 0.08), 1.3)
+        fx('fire', (0.45, fy_ - 0.03, 0.08), 1.4)
+        fx('glow', (0.0, D2 - TW - 1.45, 0.75), 2.6)
         fx('smoke', (0.0, D2 - 0.55, 19.2), 4.0)
         fx('steam', (2.9, -0.9, 18.2), 2.4)
         fx('steam', (2.6, -1.8, 17.35), 2.0)
@@ -737,8 +744,6 @@ def build_tavern(lod):
             (0.0, D2 - t2 - 0.5, 3.8, 1.0, 9.0, 0.0, False, None),                       # камин
             (ax1 + 1.0, 0.0, 2.0, 8.4, 7.0, BASE, False, None),                            # колесо и канал
         ]
-        for sx in (-1, 1):
-            cols.append((sx * SPIRAL_X, SPIRAL_Y, 2.5, 2.5, 4.2, 0.0, False, 'cylinder'))  # винтовые лестницы
     return k.parts(), cols
 
 
@@ -746,8 +751,8 @@ def build_interior(k, cols):
     iy0, iy1, ix = -D2 + TW, D2 - TW, W2 - TW
     # внутренние стены второго света — штукатурка с брусьями (их ставит timber_wall), потолок и стропила
     k.box('planks', -ix, ix, iy0, iy1, H2 - 0.05, H2, skip=('+z', '-x', '+x', '-y', '+y'))
-    for i in range(7):
-        x_ = -ix + 0.4 + i * (2 * ix - 0.8) / 6
+    for i in range(9):
+        x_ = -ix + 0.4 + i * (2 * ix - 0.8) / 8
         k.box('beam', x_ - 0.2, x_ + 0.2, iy0, iy1, H2 - 0.55, H2 - 0.05)
         # стойки по стенам и подкосы-арки к балке (как на референсе)
         for sy, yw in ((-1, iy0), (1, iy1)):
@@ -761,7 +766,7 @@ def build_interior(k, cols):
                 pts.append((x_, yw - sy * (0.3 + 1.6 * (1 - math.cos(ang))), H2 - 0.55 - 1.6 * (1 - math.sin(ang))))
             for j in range(5):
                 k.beam('beam', pts[j], pts[j + 1], 0.16, 0.16, (1, 0, 0))
-    for y_ in (-2.6, 2.6):
+    for y_ in (-2.9, 2.9):
         k.box('beam', -ix, ix, y_ - 0.15, y_ + 0.15, H2 - 0.85, H2 - 0.55)
     # пояс между камнем и штукатуркой внутри
     for (x0, x1, y0, y1) in ((-ix, ix, iy0, iy0 + 0.12), (-ix, ix, iy1 - 0.12, iy1), (-ix, -ix + 0.12, iy0, iy1), (ix - 0.12, ix, iy0, iy1)):
@@ -789,7 +794,14 @@ def build_interior(k, cols):
     k.box('stone_light', cx0 + 0.2, cx1 - 0.2, cy0 + 0.15, iy1, 1.85, H2 - 0.5, skip=('+y',))
     # топка (вырез: внутренние грани — сажа)
     fx0, fx1, fz1 = -0.95, 0.95, 1.45
-    k.box('pal', fx0, fx1, cy0 - 0.001, cy0 + 0.75, 0.12, fz1, skip=('-y',), pal='soot')
+    # стенки топки смотрят внутрь (их видно из зала сквозь проём): закопчённая задняя стенка, бока, свод, под
+    fb0, fb1, fz0 = cy0 - 0.001, cy0 + 0.75, 0.12
+    for q, n_ in (([(fx0, fb1, fz0), (fx1, fb1, fz0), (fx1, fb1, fz1), (fx0, fb1, fz1)], (0, -1, 0)),
+                  ([(fx0, fb0, fz0), (fx0, fb1, fz0), (fx0, fb1, fz1), (fx0, fb0, fz1)], (1, 0, 0)),
+                  ([(fx1, fb1, fz0), (fx1, fb0, fz0), (fx1, fb0, fz1), (fx1, fb1, fz1)], (-1, 0, 0)),
+                  ([(fx0, fb0, fz1), (fx1, fb0, fz1), (fx1, fb1, fz1), (fx0, fb1, fz1)], (0, 0, -1)),
+                  ([(fx0, fb0, fz0), (fx1, fb0, fz0), (fx1, fb1, fz0), (fx0, fb1, fz0)], (0, 0, 1))):
+        k.poly('pal', q, n_, pal='soot')
     k.poly('stone_light', [(cx0, cy0 - 0.002, 0.0), (fx0, cy0 - 0.002, 0.0), (fx0, cy0 - 0.002, 1.85), (cx0, cy0 - 0.002, 1.85)], (0, -1, 0))
     k.poly('stone_light', [(fx1, cy0 - 0.002, 0.0), (cx1, cy0 - 0.002, 0.0), (cx1, cy0 - 0.002, 1.85), (fx1, cy0 - 0.002, 1.85)], (0, -1, 0))
     k.poly('stone_light', [(fx0, cy0 - 0.002, fz1), (fx1, cy0 - 0.002, fz1), (fx1, cy0 - 0.002, 1.85), (fx0, cy0 - 0.002, 1.85)], (0, -1, 0))
@@ -801,13 +813,15 @@ def build_interior(k, cols):
     for (a_, b_) in (((-0.6, cy0 + 0.35, 0.22), (0.55, cy0 + 0.45, 0.25)), ((-0.45, cy0 + 0.25, 0.4), (0.6, cy0 + 0.38, 0.32)),
                      ((-0.2, cy0 + 0.5, 0.48), (0.4, cy0 + 0.3, 0.45))):
         k.add('wood', limb, a_, b_, 0.09, 0.08, 7, M=None)
-    lathe_k(k, 'pal', [(0.5, 0.12), (0.0, 0.14)], 10, M=T(0, cy0 + 0.4, 0), pal='ember', cap_top=False)
-    gear(k, 'iron', (0.0, cy0 + 0.13, 3.1), (0, -1, 0), 0.75, teeth=16)
+    # зола и угли под поленьями (свечение даёт спрайт огня, сама зола — тёмная)
+    lathe_k(k, 'pal', [(0.55, 0.12), (0.0, 0.15)], 10, M=T(0, cy0 + 0.4, 0), pal='soot', cap_top=False)
+    gear(k, 'brass', (0.0, cy0 + 0.13, 3.1), (0, -1, 0), 0.75, teeth=16)
     # кружки и подсвечники на каминной полке
     for x_ in (-1.5, -0.9, 1.1, 1.6):
         lathe_k(k, 'pal', [(0.07, 2.08), (0.07, 2.24), (0.0, 2.24)], 8, M=T(x_, cy0 - 0.1, 0), pal='pewter')
     # ---- настенные фонари ----
-    for (x_, y_, nx, ny) in ((-ix, -2.5, 1, 0), (-ix, 2.0, 1, 0), (-4.0, iy0, 0, 1), (4.5, iy0, 0, 1)):
+    for (x_, y_, nx, ny) in ((-ix, -2.2, 1, 0), (-ix, 1.6, 1, 0), (-8.0, iy0, 0, 1), (-4.2, iy0, 0, 1), (3.2, iy0, 0, 1),
+                             (8.7, iy0, 0, 1)):
         px, py = x_ + nx * 0.35, y_ + ny * 0.35
         k.beam('iron', (x_, y_, 2.75), (px, py, 2.75), 0.04)
         k.box('iron', px - 0.13, px + 0.13, py - 0.13, py + 0.13, 2.5, 2.54)
@@ -887,9 +901,6 @@ def build_bar(lod):
             for y_ in (-3.3, -3.1, 3.05, 3.25):
                 lathe_k(k, 'pal', [(0.06, z_ + 0.05), (0.06, z_ + 0.22), (0.0, z_ + 0.22)], 8, M=T(wx - 0.18, y_, 0), pal='pewter')
     if det:
-        # бочонок на подставке у края
-        lathe_k(k, 'wood', [(0.32, 0.0), (0.38, 0.35), (0.32, 0.7)], 12, M=T(x_front + 0.4, L / 2 + 0.55, 1.12) @ R('X', math.pi / 2),
-                cap_top=True, cap_bot=True)
         fx('steam', (wx - 0.6, -1.4, 4.25), 1.1)
         fx('steam', (wx - 0.95, 2.3, 3.75), 1.0)
         fx('glow', (wx - 0.6, 0.0, 2.0), 2.2)
@@ -926,7 +937,17 @@ def build_spiral(lod):
              h * t / 24 + 0.95) for t in range(1, 25)]
     tube_k(k, 'iron', rail, 0.03, 6)
     k.add('brass', sphere, (0, 0, h + 1.15), 0.1, 8, 5, 'pal_gold')
-    return k.parts(), []
+    return k.parts(), [(0.0, 0.0, 2.5, 2.5, h + 0.2, 0.0, False, 'cylinder')]
+
+
+def build_step(lod):
+    """Ступень крыльца: каменный блок, верх — в 0, уходит в землю; раскладка ставит столько, сколько велит рельеф."""
+    k = Kit()
+    w, d = STEPS['w'], STEPS['run']
+    k.box('stone_light', -w / 2, w / 2, -d / 2, d / 2, -1.4, 0.0, skip=('-z',))
+    if lod == 0:
+        k.box('stone_dark', -w / 2 - 0.02, w / 2 + 0.02, -d / 2 - 0.02, -d / 2 + 0.05, -0.08, 0.0, skip=('-z', '+y'))
+    return k.parts(), [(0.0, 0.0, w, d, 1.4, -1.4, True, None)]
 
 
 def build_table(lod):
@@ -1054,25 +1075,33 @@ def build_waterwheel(lod):
 #  layout_market.js ставит всё это вместе со зданием.
 # ============================================================
 def interior_layout():
-    out = [dict(m='tav_bar', p=[BAR_X, 0.0, 0.0], rz=0.0)]
+    """Зал 26.8 × 13.2 м. Проход от двери к стойке (передняя правая часть) свободен; столы — слева и у камина,
+    винтовые лестницы — в задних углах у концов галереи, ни одна не стоит на пути к стойке и столам."""
+    out = [dict(m='tav_bar', p=[BAR_X, BAR_Y, 0.0], rz=0.0)]
     # винтовые лестницы: верхняя ступень смотрит на галерею (+Y)
     end = 2 * math.pi * 0.85 * (15.5 / 16)
-    for sx in (-1, 1):
-        out.append(dict(m='tav_spiral', p=[sx * SPIRAL_X, SPIRAL_Y, 0.0], rz=math.pi / 2 - end))
-    # столы с лавками (вдоль Y) в левой половине зала
-    for (x_, y_) in ((-7.2, -3.1), (-4.0, -3.1), (-7.2, 0.6), (-4.0, 0.6), (1.8, -3.6)):
+    for (x_, y_) in SPIRALS:
+        out.append(dict(m='tav_spiral', p=[x_, y_, 0.0], rz=math.pi / 2 - end))
+    # столы с лавками (вдоль Y): четыре в левой части, один у камина, два справа у конца стойки
+    for (x_, y_) in ((-9.6, -4.0), (-6.2, -4.0), (-9.6, -0.2), (-6.2, -0.2), (-4.4, 2.7), (3.4, 1.9), (6.8, 1.9)):
         out.append(dict(m='tav_table', p=[x_, y_, 0.0], rz=math.pi / 2))
         for dx in (-0.72, 0.72):
             out.append(dict(m='tav_bench', p=[x_ + dx, y_, 0.0], rz=math.pi / 2))
     for i in range(6):
-        out.append(dict(m='tav_stool', p=[BAR_X - 0.75, -2.9 + i * 1.16, 0.0], rz=0.0))
-    for (x_, y_) in ((-4.5, -1.3), (1.6, -1.2)):
+        out.append(dict(m='tav_stool', p=[BAR_X - 0.75, BAR_Y - 2.9 + i * 1.16, 0.0], rz=0.0))
+    for (x_, y_) in ((-7.9, -2.1), (-1.2, -1.4), (5.1, -0.6)):
         out.append(dict(m='tav_chandelier', p=[x_, y_, H2 - 0.55 - 3.25], rz=0.0))
-    for (x_, y_, m_) in ((-8.6, -5.0, 'tav_barrel'), (-7.8, -5.15, 'tav_barrel'), (-8.75, -4.2, 'tav_barrel'), (2.7, 5.2, 'tav_barrel'),
-                         (-2.7, 5.25, 'tav_barrel'), (-8.7, 3.0, 'tav_crate'),
-                         # снаружи: у двери, у пристройки, поленница у левой стены
-                         (-4.0, -7.45, 'tav_barrel'), (-3.3, -7.7, 'tav_barrel'), (0.9, -7.5, 'tav_barrel'), (8.4, -7.4, 'tav_crate'),
-                         (9.2, -7.5, 'tav_crate'), (8.8, -8.3, 'tav_barrel')):
+    ix, iy0, iy1 = W2 - TW, -D2 + TW, D2 - TW
+    for (x_, y_, m_) in (
+            # под галереей и у камина
+            (-8.6, iy1 - 0.6, 'tav_barrel'), (-7.8, iy1 - 0.5, 'tav_barrel'), (-8.2, iy1 - 1.35, 'tav_barrel'),
+            (2.9, iy1 - 0.55, 'tav_barrel'), (-2.9, iy1 - 0.55, 'tav_barrel'), (6.2, iy1 - 0.55, 'tav_crate'),
+            (7.0, iy1 - 0.5, 'tav_crate'),
+            # передний левый угол
+            (-ix + 0.55, iy0 + 0.6, 'tav_barrel'), (-ix + 1.35, iy0 + 0.5, 'tav_barrel'), (-ix + 0.6, iy0 + 1.4, 'tav_crate'),
+            # снаружи: у двери, справа у фасада
+            (-4.3, -D2 - 0.7, 'tav_barrel'), (-3.6, -D2 - 0.95, 'tav_barrel'), (0.9, -D2 - 0.75, 'tav_barrel'),
+            (11.6, -D2 - 0.65, 'tav_crate'), (12.4, -D2 - 0.75, 'tav_crate'), (12.0, -D2 - 1.55, 'tav_barrel')):
         out.append(dict(m=m_, p=[x_, y_, 0.0 if abs(y_) < D2 else None], rz=(x_ * 7.3) % 6.28))
     out.append(dict(m='tav_firewood', p=[-W2 - 0.75, 2.6, None], rz=0.0))
     return out
@@ -1081,8 +1110,14 @@ def interior_layout():
 TAV_META = {
     'interior': interior_layout(),
     # NPC стоят за стойкой (на полу зала): трактирщица — у пивоварни по центру, бармен — у края стойки
-    'npc': {'innkeeper': [BAR_X + 1.5, 0.3, 0.0], 'barman': [BAR_X + 1.5, -3.3, 0.0]},
+    'npc': {'innkeeper': [BAR_X + 1.5, BAR_Y + 0.3, 0.0], 'barman': [BAR_X + 1.5, BAR_Y - 3.3, 0.0]},
     'wheel': {'m': 'tav_waterwheel', 'p': list(WHEEL), 'axis': 'x'},
+    # крыльцо: ступени tav_step по рельефу перед порогом (layout_market.js)
+    'steps': dict(STEPS),
+    # участок: здание, пристройка с колесом, вывеска, поленница, крыльцо и проход вокруг (координаты модели)
+    'lot': [-W2 - 4.2, -D2 - 2.9, W2 + 8.4, D2 + 2.4],
+    # зал (внутренний контур стен): по нему раскладка ищет высоту пола над рельефом
+    'hall': [-W2 + TW + 0.2, -D2 + TW + 0.2, W2 - TW - 0.2, D2 - TW - 0.2],
 }
 
 
@@ -1090,6 +1125,7 @@ TAV_PIECES = [
     ('tav_building', build_tavern, dict({'drawDist': 1100, 'lodDist': [70, 230]}, **TAV_META)),
     ('tav_bar', build_bar, {'drawDist': 140, 'lodDist': [45, 100]}),
     ('tav_spiral', build_spiral, {'drawDist': 140, 'lodDist': [45, 100]}),
+    ('tav_step', build_step, {'drawDist': 260, 'lodDist': [50, 120], 'shadow': False}),
     ('tav_table', build_table, {'drawDist': 110, 'lodDist': [30, 70], 'shadow': False}),
     ('tav_bench', build_bench, {'drawDist': 100, 'lodDist': [30, 70], 'shadow': False}),
     ('tav_stool', build_stool, {'drawDist': 90, 'lodDist': [25, 60], 'shadow': False}),
@@ -1181,8 +1217,9 @@ def scene_preview(out_png, views):
     sc.camera = cam
     sc.render.resolution_x = 1600
     sc.render.resolution_y = 1000
-    shots = {'in': ((-1.2, -5.4, 1.7), (2.5, 4.5, 2.6)), 'in2': ((7.5, 4.5, 4.8), (-3.0, -2.5, 1.2)),
-             'out': ((-26, -34, 9), (2, 0, 6)), 'out2': ((30, -26, 7), (8, 0, 5))}
+    shots = {'in': ((-1.6, -6.0, 1.7), (1.5, 5.5, 2.4)), 'in2': ((9.0, 5.4, 4.8), (-4.0, -3.0, 1.2)),
+             'in3': ((-12.0, -5.6, 2.2), (10.5, -1.0, 1.6)), 'fire': ((0.0, 2.2, 1.6), (0.0, 6.6, 1.6)),
+             'out': ((-30, -38, 9), (2, 0, 6)), 'out2': ((34, -28, 7), (8, 0, 5))}
     for v in (views or ['in']):
         eye, at = shots[v]
         cam.location = eye

@@ -1268,7 +1268,7 @@
       const texProm = (typeof Promise !== 'undefined') ? new Promise(res => { settleTex = res; }) : null;
       if (texProm) this._sharedPropTexPromises.set(cacheKey, texProm);
       const tex = texLoader.load(
-        'assets/props/textures/' + fileName + '?v=tree-fix-5',
+        'assets/props/textures/' + fileName + '?v=tav-iron-2',
         (loaded) => {
           if (loaded) {
             loaded.colorSpace = THREE.SRGBColorSpace;
@@ -1312,7 +1312,7 @@
           let base = clean.split('/').pop().split('?')[0];
           if (base && /\.(jpe?g|png|tga|bmp|webp|dds)$/i.test(base)) {
             const resolved = this._resolvePropTexture(base);
-            if (resolved) return 'assets/props/textures/' + resolved + '?v=tree-fix-5';
+            if (resolved) return 'assets/props/textures/' + resolved + '?v=tav-iron-2';
             return 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=';
           }
           return url;

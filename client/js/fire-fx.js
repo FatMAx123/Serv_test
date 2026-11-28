@@ -1,7 +1,10 @@
 // ============================================================
-//  FIRE-FX.JS — огонь, свечи и свет для таверны и других пропсов (без текстур, шейдер).
-//   - 'fire'   — пламя камина: языки из шума, поднимаются и рвутся, жар от белого к красному;
-//   - 'candle' — свеча: узкое ровное пламя с лёгким дрожанием;
+//  FIRE-FX.JS — огонь, свечи и свет для таверны и других пропсов.
+//   - 'fire'   — пламя камина: спрайтовая анимация (flipbook, как огонь в L2) из листа
+//                data/textures/fx_fire.webp — 32 кадра симуляции горения, отснятой в Blender
+//                (scripts/market-square/render_fire_fx.py + fire_textures.py), петля без шва;
+//                у каждого эмиттера своя фаза и зеркальность, кадры плавно перетекают;
+//   - 'candle' — свеча: узкое ровное пламя с лёгким дрожанием (шейдер);
 //   - 'glow'   — мягкий ореол света (камин, фонари, люстры), ночью сильнее.
 //  Эмиттеры — поле fx у записи библиотеки модели (как у fountain-fx.js: брызги, пыль, дым, пар):
 //  world-content.js вызывает setProp/removeProp при расстановке пропсов. Все спрайты — один
@@ -14,16 +17,28 @@
 
   var MAX = 512;
   var KINDS = { fire: 0, candle: 1, glow: 2 };
+  var FIRE_URL = 'data/textures/fx_fire.webp?v=1';   // лист 8×4 кадров 128×256; после fire_textures.py поднять
+  var FIRE_FPS = 20;
   var props = new Map();
   var mesh = null, geo = null, mat = null, dirty = false, glowMat = null;
 
   var VS = [
     'attribute vec3 iPos; attribute vec3 iParam;',   // размер, сид, вид (0 огонь, 1 свеча, 2 ореол)
-    'uniform vec3 uCam;',
+    'uniform vec3 uCam; uniform float time;',
     'varying vec2 vUv; varying float vSeed; varying float vKind; varying float vFade; varying vec3 vW;',
+    'varying vec2 vUvA; varying vec2 vUvB; varying float vMix;',
+    // кадр i листа 8×4: столбец i % 8, ряд i / 8 сверху (текстура с flipY — верх листа при v = 1)
+    'vec2 cell(float i, vec2 t){ return vec2((mod(i, 8.0) + t.x) / 8.0, 1.0 - (floor(i / 8.0) + 1.0 - t.y) / 4.0); }',
     'void main(){',
     '  float s = iParam.x;',
     '  vKind = iParam.z; vSeed = iParam.y; vUv = uv;',
+    '  vUvA = vec2(0.0); vUvB = vec2(0.0); vMix = 0.0;',
+    '  if (vKind < 0.5) {',                                 // огонь: два соседних кадра и доля перехода
+    '    float fr = time * ' + FIRE_FPS.toFixed(1) + ' + vSeed * 32.0;',
+    '    float f0 = floor(fr); vMix = fr - f0;',
+    '    vec2 t = vec2(vSeed > 0.5 ? 1.0 - uv.x : uv.x, uv.y);',   // половина эмиттеров — зеркально
+    '    vUvA = cell(mod(f0, 32.0), t); vUvB = cell(mod(f0 + 1.0, 32.0), t);',
+    '  }',
     '  vec3 toCam = uCam - iPos;',
     '  vec3 wp;',
     '  if (vKind > 1.5) {',                                 // ореол — сферический билборд по центру
@@ -36,7 +51,7 @@
     '    float L = length(h);',
     '    vec3 f = L > 1e-4 ? h / L : vec3(0.0, 0.0, 1.0);',
     '    vec3 right = vec3(f.z, 0.0, -f.x);',
-    '    wp = iPos + right * (position.x * s * 0.62) + vec3(0.0, (position.y + 0.5) * s, 0.0) + f * 0.02;',
+    '    wp = iPos + right * (position.x * s * (vKind < 0.5 ? 0.5 : 0.62)) + vec3(0.0, (position.y + 0.5) * s, 0.0) + f * 0.02;',
     '  }',
     '  vFade = 1.0 - smoothstep(80.0, 110.0, length(toCam));',
     '  vW = wp;',
@@ -46,8 +61,9 @@
 
   var FS = [
     'precision highp float;',
-    'uniform float time, uNight;',
+    'uniform float time, uNight; uniform sampler2D uFire;',
     'varying vec2 vUv; varying float vSeed; varying float vKind; varying float vFade; varying vec3 vW;',
+    'varying vec2 vUvA; varying vec2 vUvB; varying float vMix;',
     'vec3 srgbE(vec3 c){return mix(pow(c*1.055,vec3(1.0/2.4))-vec3(0.055),c*12.92,lessThan(c,vec3(0.0031308)));}',
     'float hsh(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
     'float vn(vec2 p){vec2 i=floor(p),f=fract(p);float a=hsh(i),b=hsh(i+vec2(1,0)),c=hsh(i+vec2(0,1)),d=hsh(i+vec2(1,1));vec2 u=f*f*(3.0-2.0*f);return mix(mix(a,b,u.x),mix(c,d,u.x),u.y);}',
@@ -57,8 +73,16 @@
     '  if (vKind > 1.5) {',
     '    float d = length(vUv - 0.5) * 2.0;',
     '    float fl = 0.85 + 0.15 * sin(time * 9.0 + vSeed * 30.0) * sin(time * 5.3 + vSeed * 11.0);',
-    '    a = pow(max(0.0, 1.0 - d), 2.2) * 0.32 * fl * mix(0.45, 1.0, uNight);',
+    '    a = pow(max(0.0, 1.0 - d), 2.2) * 0.24 * fl * mix(0.45, 1.0, uNight);',
     '    col = vec3(1.0, 0.62, 0.28);',
+    '  } else if (vKind < 0.5) {',                           // огонь камина — кадры симуляции, свечение на чёрном
+    '    vec3 c = mix(texture2D(uFire, vUvA).rgb, texture2D(uFire, vUvB).rgb, vMix);',
+    '    float fl = 0.92 + 0.08 * sin(time * 11.0 + vSeed * 40.0) * sin(time * 6.7 + vSeed * 9.0);',
+    '    col = c * 1.1 * fl;',
+    '    a = vFade;',
+    '    if (max(col.r, max(col.g, col.b)) < 0.004) discard;',
+    '    gl_FragColor = vec4(srgbE(min(col, vec3(1.0))), a);',
+    '    return;',
     '  } else {',
     '    bool candle = vKind > 0.5;',
     '    float t = time * (candle ? 1.1 : 1.7) + vSeed * 17.0;',
@@ -89,8 +113,14 @@
     geo.setAttribute('iPos', new THREE.InstancedBufferAttribute(new Float32Array(MAX * 3), 3));
     geo.setAttribute('iParam', new THREE.InstancedBufferAttribute(new Float32Array(MAX * 3), 3));
     geo.instanceCount = 0;
+    var tex = new THREE.TextureLoader().load(FIRE_URL);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.generateMipmaps = true;
+    tex.minFilter = THREE.LinearMipmapLinearFilter;
+    tex.magFilter = THREE.LinearFilter;
+    tex.wrapS = tex.wrapT = THREE.ClampToEdgeWrapping;
     mat = new THREE.ShaderMaterial({
-      uniforms: { time: { value: 0 }, uCam: { value: new THREE.Vector3() }, uNight: { value: 0 } },
+      uniforms: { time: { value: 0 }, uCam: { value: new THREE.Vector3() }, uNight: { value: 0 }, uFire: { value: tex } },
       vertexShader: VS,
       fragmentShader: FS,
       transparent: true,

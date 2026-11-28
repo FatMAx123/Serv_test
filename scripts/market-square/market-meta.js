@@ -59,6 +59,7 @@ const FIXED = {
   tav_building:       { nameRu: 'Таверна «Шестерня и кружка»', nameEn: 'The Cog & Tankard Tavern', category: 'buildings', distClass: 'building', multiCollider: true },
   tav_bar:            { nameRu: 'Барная стойка с пивоварней', nameEn: 'Tavern Bar with Brewery', category: 'tavern',      distClass: 'prop', multiCollider: true },
   tav_spiral:         { nameRu: 'Винтовая лестница',          nameEn: 'Spiral Staircase',       category: 'tavern',       distClass: 'prop', shape: 'cylinder' },
+  tav_step:           { nameRu: 'Ступень крыльца таверны',    nameEn: 'Tavern Porch Step',      category: 'tavern',       distClass: 'prop' },
   tav_table:          { nameRu: 'Стол таверны',               nameEn: 'Tavern Table',           category: 'tavern',       distClass: 'doodad' },
   tav_bench:          { nameRu: 'Лавка таверны',              nameEn: 'Tavern Bench',           category: 'tavern',       distClass: 'doodad' },
   tav_stool:          { nameRu: 'Барный табурет',             nameEn: 'Bar Stool',              category: 'tavern',       distClass: 'doodad', shape: 'cylinder' },

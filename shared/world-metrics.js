@@ -385,11 +385,11 @@
     ]} },
     // Таверна «Шестерня и кружка» на рыночной площади (scripts/market-square/build_tavern.py):
     // оба за барной стойкой; np — из layout_market.js (market-roads.json → tavern.npc)
-    { id:'innkeeper_greta', name:'Трактирщица Грета', title:'Ежедневные заказы таверны', type:'quest', np:[0.511508,0.50872], color:0xffaa55, scale:2.0, sprite:{body:'#8a4a2a',accent:'#4a2a18',eyes:'#ffd28a'}, quests:['daily_tavern_cellar','daily_tavern_boombox','daily_tavern_meter'], dialogue:{idle:[
+    { id:'innkeeper_greta', name:'Трактирщица Грета', title:'Ежедневные заказы таверны', type:'quest', np:[0.511281,0.507528], color:0xffaa55, scale:2.0, sprite:{body:'#8a4a2a',accent:'#4a2a18',eyes:'#ffd28a'}, quests:['daily_tavern_cellar','daily_tavern_boombox','daily_tavern_meter'], dialogue:{idle:[
       'Добро пожаловать в «Шестерню и кружку»! Садись к огню — у нас тепло, пиво холодное, а котлы гудят ровно.',
       'Работа для крепких рук всегда найдётся: каждый день новые заказы. Сделаешь — и кружка за счёт заведения.'
     ]} },
-    { id:'barman_hopper', name:'Бармен Хоппер', title:'Расходники и снедь', type:'shop', np:[0.512258,0.508115], color:0xcc9944, scale:2.0, sprite:{body:'#5a3a22',accent:'#2a1a10',eyes:'#ffcc88'}, shop:['synthetic_oil','soulshot_no_grade','soulshot_d','spiritshot_no_grade','spiritshot_d','emergency_repair_kit','antidote','bandage','scroll_escape'], dialogue:{idle:[
+    { id:'barman_hopper', name:'Бармен Хоппер', title:'Расходники и снедь', type:'shop', np:[0.512031,0.506924], color:0xcc9944, scale:2.0, sprite:{body:'#5a3a22',accent:'#2a1a10',eyes:'#ffcc88'}, shop:['synthetic_oil','soulshot_no_grade','soulshot_d','spiritshot_no_grade','spiritshot_d','emergency_repair_kit','antidote','bandage','scroll_escape'], dialogue:{idle:[
       'Заряды, масло, бинты, ремкомплекты — всё, что нужно в дорогу, и ни шестерёнки сверху.',
       'Пиво варим сами: видишь котлы за стойкой? Манометры в зелёном — значит, к вечеру будет свежая партия.'
     ]} },
