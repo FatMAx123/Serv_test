@@ -1013,6 +1013,59 @@
       daily: true
     },
 
+    // ---- Ежедневные заказы таверны «Шестерня и кружка» (Трактирщица Грета, рыночная площадь) ----
+    daily_tavern_cellar: {
+      id: 'daily_tavern_cellar',
+      name: 'Кофе в погребе',
+      type: TYPES.DAILY,
+      levelReq: 5,
+      npc: 'innkeeper_greta',
+      description: 'Взбесившиеся кофемашины выпивают бочки в погребе таверны быстрее посетителей.',
+      objectives: [
+        { type: 'kill', target: 'steam_hound', count: 15, description: 'Уничтожьте Кофемашин-Бешеных' }
+      ],
+      rewards: {
+        exp: 900, sp: 150, currency: 1500,
+        items: [{ id: 'soulshot_no_grade', count: 150 }, { id: 'emergency_repair_kit', count: 2 }]
+      },
+      repeatable: true,
+      daily: true
+    },
+    daily_tavern_boombox: {
+      id: 'daily_tavern_boombox',
+      name: 'Тишина для постояльцев',
+      type: TYPES.DAILY,
+      levelReq: 10,
+      npc: 'innkeeper_greta',
+      description: 'Бумбоксы-Оглушители гремят под окнами всю ночь — постояльцы съезжают, не допив пива.',
+      objectives: [
+        { type: 'kill', target: 'welding_drone', count: 15, description: 'Уничтожьте Бумбоксов-Оглушителей' }
+      ],
+      rewards: {
+        exp: 3200, sp: 600, currency: 3500,
+        items: [{ id: 'soulshot_no_grade', count: 250 }, { id: 'emergency_repair_kit', count: 3 }]
+      },
+      repeatable: true,
+      daily: true
+    },
+    daily_tavern_meter: {
+      id: 'daily_tavern_meter',
+      name: 'Счета за пар',
+      type: TYPES.DAILY,
+      levelReq: 15,
+      npc: 'innkeeper_greta',
+      description: 'Счётчики-Наматыватели накручивают таверне такие счета за пар, что котлы скоро встанут.',
+      objectives: [
+        { type: 'kill', target: 'power_meter', count: 15, description: 'Уничтожьте Счётчиков-Наматывателей' }
+      ],
+      rewards: {
+        exp: 7500, sp: 1500, currency: 6000,
+        items: [{ id: 'soulshot_d', count: 150 }, { id: 'scroll_escape', count: 1 }]
+      },
+      repeatable: true,
+      daily: true
+    },
+
     // ---- Мировое событие (рейд) ----
     event_pipe_burst: {
       id: 'event_pipe_burst',

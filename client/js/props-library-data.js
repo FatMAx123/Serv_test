@@ -11505,6 +11505,718 @@
         "blender"
       ]
     },
+    {
+      "id": "tav_building",
+      "nameRu": "Таверна «Шестерня и кружка»",
+      "nameEn": "The Cog & Tankard Tavern",
+      "category": "buildings",
+      "file": "market/tav_building.glb",
+      "format": "glb",
+      "defaultScale": 1,
+      "estimatedHeight": 20.5,
+      "instanced": true,
+      "distClass": "building",
+      "drawDist": 1100,
+      "lodDist": [
+        70,
+        230
+      ],
+      "fx": [
+        {
+          "t": "splash",
+          "p": [
+            13.451,
+            1.1,
+            -0.05
+          ],
+          "s": 1.6
+        },
+        {
+          "t": "splash",
+          "p": [
+            13.451,
+            1.1,
+            -1.05
+          ],
+          "s": 1.3
+        },
+        {
+          "t": "glow",
+          "p": [
+            -5.049,
+            4,
+            6.51
+          ],
+          "s": 1.6
+        },
+        {
+          "t": "glow",
+          "p": [
+            -1.949,
+            4,
+            6.51
+          ],
+          "s": 1.6
+        },
+        {
+          "t": "candle",
+          "p": [
+            -10.949,
+            4,
+            2.05
+          ],
+          "s": 0.32
+        },
+        {
+          "t": "glow",
+          "p": [
+            -10.949,
+            3.6,
+            2.05
+          ],
+          "s": 2.4
+        },
+        {
+          "t": "candle",
+          "p": [
+            -10.949,
+            4,
+            -2.45
+          ],
+          "s": 0.32
+        },
+        {
+          "t": "glow",
+          "p": [
+            -10.949,
+            3.6,
+            -2.45
+          ],
+          "s": 2.4
+        },
+        {
+          "t": "candle",
+          "p": [
+            -5.899,
+            4,
+            5.1
+          ],
+          "s": 0.32
+        },
+        {
+          "t": "glow",
+          "p": [
+            -5.899,
+            3.6,
+            5.1
+          ],
+          "s": 2.4
+        },
+        {
+          "t": "candle",
+          "p": [
+            2.601,
+            4,
+            5.1
+          ],
+          "s": 0.32
+        },
+        {
+          "t": "glow",
+          "p": [
+            2.601,
+            3.6,
+            5.1
+          ],
+          "s": 2.4
+        },
+        {
+          "t": "fire",
+          "p": [
+            -1.899,
+            1.65,
+            -5.9
+          ],
+          "s": 1.35
+        },
+        {
+          "t": "glow",
+          "p": [
+            -1.899,
+            2.3,
+            -5.35
+          ],
+          "s": 4.5
+        },
+        {
+          "t": "smoke",
+          "p": [
+            -1.899,
+            20.6,
+            -6.4
+          ],
+          "s": 4
+        },
+        {
+          "t": "steam",
+          "p": [
+            1.001,
+            19.6,
+            0.45
+          ],
+          "s": 2.4
+        },
+        {
+          "t": "steam",
+          "p": [
+            0.701,
+            18.75,
+            1.35
+          ],
+          "s": 2
+        },
+        {
+          "t": "smoke",
+          "p": [
+            4.801,
+            17.5,
+            -2.5
+          ],
+          "s": 3.2
+        }
+      ],
+      "collision": false,
+      "madeBy": "claude",
+      "tags": [
+        "рыночная площадь",
+        "market square",
+        "рынок",
+        "market",
+        "стимпанк",
+        "glb",
+        "instanced",
+        "tav_building",
+        "таверна «шестерня и кружка»",
+        "the cog & tankard tavern",
+        "claude",
+        "blender"
+      ]
+    },
+    {
+      "id": "tav_bar",
+      "nameRu": "Барная стойка с пивоварней",
+      "nameEn": "Tavern Bar with Brewery",
+      "category": "tavern",
+      "file": "market/tav_bar.glb",
+      "format": "glb",
+      "defaultScale": 1,
+      "estimatedHeight": 6.891,
+      "instanced": true,
+      "distClass": "prop",
+      "drawDist": 140,
+      "lodDist": [
+        45,
+        100
+      ],
+      "fx": [
+        {
+          "t": "steam",
+          "p": [
+            1.142,
+            4.254,
+            1.625
+          ],
+          "s": 1.1
+        },
+        {
+          "t": "steam",
+          "p": [
+            0.792,
+            3.754,
+            -2.075
+          ],
+          "s": 1
+        },
+        {
+          "t": "glow",
+          "p": [
+            1.142,
+            2.004,
+            0.225
+          ],
+          "s": 2.2
+        }
+      ],
+      "collision": false,
+      "madeBy": "claude",
+      "tags": [
+        "рыночная площадь",
+        "market square",
+        "рынок",
+        "market",
+        "стимпанк",
+        "glb",
+        "instanced",
+        "tav_bar",
+        "барная стойка с пивоварней",
+        "tavern bar with brewery",
+        "claude",
+        "blender"
+      ]
+    },
+    {
+      "id": "tav_spiral",
+      "nameRu": "Винтовая лестница",
+      "nameEn": "Spiral Staircase",
+      "category": "tavern",
+      "file": "market/tav_spiral.glb",
+      "format": "glb",
+      "defaultScale": 1,
+      "estimatedHeight": 5.25,
+      "instanced": true,
+      "distClass": "prop",
+      "drawDist": 140,
+      "lodDist": [
+        45,
+        100
+      ],
+      "collision": false,
+      "madeBy": "claude",
+      "tags": [
+        "рыночная площадь",
+        "market square",
+        "рынок",
+        "market",
+        "стимпанк",
+        "glb",
+        "instanced",
+        "tav_spiral",
+        "винтовая лестница",
+        "spiral staircase",
+        "claude",
+        "blender"
+      ]
+    },
+    {
+      "id": "tav_table",
+      "nameRu": "Стол таверны",
+      "nameEn": "Tavern Table",
+      "category": "tavern",
+      "file": "market/tav_table.glb",
+      "format": "glb",
+      "defaultScale": 1,
+      "estimatedHeight": 1.104,
+      "instanced": true,
+      "distClass": "doodad",
+      "drawDist": 110,
+      "lodDist": [
+        30,
+        70
+      ],
+      "castShadow": false,
+      "collision": true,
+      "collisionShape": "box",
+      "collisionSize": {
+        "x": 2.7,
+        "y": 0.82,
+        "z": 0.96
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0.024,
+        "z": 0
+      },
+      "madeBy": "claude",
+      "tags": [
+        "рыночная площадь",
+        "market square",
+        "рынок",
+        "market",
+        "стимпанк",
+        "glb",
+        "instanced",
+        "tav_table",
+        "стол таверны",
+        "tavern table",
+        "claude",
+        "blender"
+      ]
+    },
+    {
+      "id": "tav_bench",
+      "nameRu": "Лавка таверны",
+      "nameEn": "Tavern Bench",
+      "category": "tavern",
+      "file": "market/tav_bench.glb",
+      "format": "glb",
+      "defaultScale": 1,
+      "estimatedHeight": 0.48,
+      "instanced": true,
+      "distClass": "doodad",
+      "drawDist": 100,
+      "lodDist": [
+        30,
+        70
+      ],
+      "castShadow": false,
+      "collision": true,
+      "collisionShape": "box",
+      "collisionSize": {
+        "x": 2.4,
+        "y": 0.48,
+        "z": 0.34
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "madeBy": "claude",
+      "tags": [
+        "рыночная площадь",
+        "market square",
+        "рынок",
+        "market",
+        "стимпанк",
+        "glb",
+        "instanced",
+        "tav_bench",
+        "лавка таверны",
+        "tavern bench",
+        "claude",
+        "blender"
+      ]
+    },
+    {
+      "id": "tav_stool",
+      "nameRu": "Барный табурет",
+      "nameEn": "Bar Stool",
+      "category": "tavern",
+      "file": "market/tav_stool.glb",
+      "format": "glb",
+      "defaultScale": 1,
+      "estimatedHeight": 0.783,
+      "instanced": true,
+      "distClass": "doodad",
+      "drawDist": 90,
+      "lodDist": [
+        25,
+        60
+      ],
+      "castShadow": false,
+      "collision": true,
+      "collisionShape": "cylinder",
+      "collisionSize": {
+        "x": 0.42,
+        "y": 0.78,
+        "z": 0.42
+      },
+      "collisionOffset": {
+        "x": -0.006,
+        "y": 0.003,
+        "z": -0.008
+      },
+      "madeBy": "claude",
+      "tags": [
+        "рыночная площадь",
+        "market square",
+        "рынок",
+        "market",
+        "стимпанк",
+        "glb",
+        "instanced",
+        "tav_stool",
+        "барный табурет",
+        "bar stool",
+        "claude",
+        "blender"
+      ]
+    },
+    {
+      "id": "tav_chandelier",
+      "nameRu": "Люстра-колесо со свечами",
+      "nameEn": "Wheel Chandelier",
+      "category": "tavern",
+      "file": "market/tav_chandelier.glb",
+      "format": "glb",
+      "defaultScale": 1,
+      "estimatedHeight": 3.2,
+      "instanced": true,
+      "distClass": "prop",
+      "drawDist": 130,
+      "lodDist": [
+        40,
+        90
+      ],
+      "castShadow": false,
+      "fx": [
+        {
+          "t": "candle",
+          "p": [
+            0.813,
+            0.3,
+            -0.337
+          ],
+          "s": 0.22
+        },
+        {
+          "t": "candle",
+          "p": [
+            0.337,
+            0.3,
+            -0.813
+          ],
+          "s": 0.22
+        },
+        {
+          "t": "candle",
+          "p": [
+            -0.337,
+            0.3,
+            -0.813
+          ],
+          "s": 0.22
+        },
+        {
+          "t": "candle",
+          "p": [
+            -0.813,
+            0.3,
+            -0.337
+          ],
+          "s": 0.22
+        },
+        {
+          "t": "candle",
+          "p": [
+            -0.813,
+            0.3,
+            0.337
+          ],
+          "s": 0.22
+        },
+        {
+          "t": "candle",
+          "p": [
+            -0.337,
+            0.3,
+            0.813
+          ],
+          "s": 0.22
+        },
+        {
+          "t": "candle",
+          "p": [
+            0.337,
+            0.3,
+            0.813
+          ],
+          "s": 0.22
+        },
+        {
+          "t": "candle",
+          "p": [
+            0.813,
+            0.3,
+            0.337
+          ],
+          "s": 0.22
+        },
+        {
+          "t": "glow",
+          "p": [
+            0,
+            0.1,
+            0
+          ],
+          "s": 3
+        }
+      ],
+      "collision": false,
+      "madeBy": "claude",
+      "tags": [
+        "рыночная площадь",
+        "market square",
+        "рынок",
+        "market",
+        "стимпанк",
+        "glb",
+        "instanced",
+        "tav_chandelier",
+        "люстра-колесо со свечами",
+        "wheel chandelier",
+        "claude",
+        "blender"
+      ]
+    },
+    {
+      "id": "tav_barrel",
+      "nameRu": "Бочка таверны",
+      "nameEn": "Tavern Barrel",
+      "category": "tavern",
+      "file": "market/tav_barrel.glb",
+      "format": "glb",
+      "defaultScale": 1,
+      "estimatedHeight": 0.9,
+      "instanced": true,
+      "distClass": "doodad",
+      "drawDist": 160,
+      "lodDist": [
+        35,
+        80
+      ],
+      "castShadow": false,
+      "collision": true,
+      "collisionShape": "cylinder",
+      "collisionSize": {
+        "x": 0.8,
+        "y": 0.9,
+        "z": 0.8
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "madeBy": "claude",
+      "tags": [
+        "рыночная площадь",
+        "market square",
+        "рынок",
+        "market",
+        "стимпанк",
+        "glb",
+        "instanced",
+        "tav_barrel",
+        "бочка таверны",
+        "tavern barrel",
+        "claude",
+        "blender"
+      ]
+    },
+    {
+      "id": "tav_firewood",
+      "nameRu": "Поленница под навесом",
+      "nameEn": "Covered Woodpile",
+      "category": "tavern",
+      "file": "market/tav_firewood.glb",
+      "format": "glb",
+      "defaultScale": 1,
+      "estimatedHeight": 1.58,
+      "instanced": true,
+      "distClass": "doodad",
+      "drawDist": 180,
+      "lodDist": [
+        40,
+        90
+      ],
+      "castShadow": false,
+      "collision": true,
+      "collisionShape": "box",
+      "collisionSize": {
+        "x": 1.4,
+        "y": 1.6,
+        "z": 2.5
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "madeBy": "claude",
+      "tags": [
+        "рыночная площадь",
+        "market square",
+        "рынок",
+        "market",
+        "стимпанк",
+        "glb",
+        "instanced",
+        "tav_firewood",
+        "поленница под навесом",
+        "covered woodpile",
+        "claude",
+        "blender"
+      ]
+    },
+    {
+      "id": "tav_crate",
+      "nameRu": "Ящик таверны",
+      "nameEn": "Tavern Crate",
+      "category": "tavern",
+      "file": "market/tav_crate.glb",
+      "format": "glb",
+      "defaultScale": 1,
+      "estimatedHeight": 0.8,
+      "instanced": true,
+      "distClass": "doodad",
+      "drawDist": 150,
+      "lodDist": [
+        35,
+        80
+      ],
+      "castShadow": false,
+      "collision": true,
+      "collisionShape": "box",
+      "collisionSize": {
+        "x": 0.84,
+        "y": 0.8,
+        "z": 0.84
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "madeBy": "claude",
+      "tags": [
+        "рыночная площадь",
+        "market square",
+        "рынок",
+        "market",
+        "стимпанк",
+        "glb",
+        "instanced",
+        "tav_crate",
+        "ящик таверны",
+        "tavern crate",
+        "claude",
+        "blender"
+      ]
+    },
+    {
+      "id": "tav_waterwheel",
+      "nameRu": "Водяное колесо таверны",
+      "nameEn": "Tavern Water Wheel",
+      "category": "steampunk",
+      "file": "market/tav_waterwheel.glb",
+      "format": "glb",
+      "defaultScale": 1,
+      "estimatedHeight": 7.47,
+      "instanced": false,
+      "distClass": "building",
+      "drawDist": 600,
+      "lodDist": [
+        80,
+        200
+      ],
+      "collision": false,
+      "madeBy": "claude",
+      "tags": [
+        "рыночная площадь",
+        "market square",
+        "рынок",
+        "market",
+        "стимпанк",
+        "glb",
+        "instanced",
+        "tav_waterwheel",
+        "водяное колесо таверны",
+        "tavern water wheel",
+        "claude",
+        "blender"
+      ]
+    },
     // /Рыночная площадь деревни
     // Территория операторов: кит руин, Бастион с интерьером, Монумент Героя и CC0 пропсы лагеря.
     // Коллизии для многосоставных зданий (opt_bastion, opt_arch) ставит scripts/operators-territory/layout.js.

@@ -54,7 +54,19 @@ const FIXED = {
   mkt_plaza_stone:    { nameRu: 'Каменная площадь рынка',     nameEn: 'Market Stone Plaza',     category: 'market',       distClass: 'building' },
   mkt_park_paving:    { nameRu: 'Дорожки парка у рынка',      nameEn: 'Market Park Paths',      category: 'market',       distClass: 'building' },
   mkt_park_fountain:  { nameRu: 'Чугунный фонтан парка',      nameEn: 'Cast-Iron Park Fountain', category: 'monuments',   distClass: 'building', shape: 'cylinder' },
-  mkt_flowerbed:      { nameRu: 'Клумба в каменном бордюре',  nameEn: 'Stone-Edged Flowerbed',  category: 'market',       distClass: 'doodad' }
+  mkt_flowerbed:      { nameRu: 'Клумба в каменном бордюре',  nameEn: 'Stone-Edged Flowerbed',  category: 'market',       distClass: 'doodad' },
+  // таверна «Шестерня и кружка» (build_tavern.py)
+  tav_building:       { nameRu: 'Таверна «Шестерня и кружка»', nameEn: 'The Cog & Tankard Tavern', category: 'buildings', distClass: 'building', multiCollider: true },
+  tav_bar:            { nameRu: 'Барная стойка с пивоварней', nameEn: 'Tavern Bar with Brewery', category: 'tavern',      distClass: 'prop', multiCollider: true },
+  tav_spiral:         { nameRu: 'Винтовая лестница',          nameEn: 'Spiral Staircase',       category: 'tavern',       distClass: 'prop', shape: 'cylinder' },
+  tav_table:          { nameRu: 'Стол таверны',               nameEn: 'Tavern Table',           category: 'tavern',       distClass: 'doodad' },
+  tav_bench:          { nameRu: 'Лавка таверны',              nameEn: 'Tavern Bench',           category: 'tavern',       distClass: 'doodad' },
+  tav_stool:          { nameRu: 'Барный табурет',             nameEn: 'Bar Stool',              category: 'tavern',       distClass: 'doodad', shape: 'cylinder' },
+  tav_chandelier:     { nameRu: 'Люстра-колесо со свечами',   nameEn: 'Wheel Chandelier',       category: 'tavern',       distClass: 'prop' },
+  tav_barrel:         { nameRu: 'Бочка таверны',              nameEn: 'Tavern Barrel',          category: 'tavern',       distClass: 'doodad', shape: 'cylinder' },
+  tav_firewood:       { nameRu: 'Поленница под навесом',      nameEn: 'Covered Woodpile',       category: 'tavern',       distClass: 'doodad' },
+  tav_crate:          { nameRu: 'Ящик таверны',               nameEn: 'Tavern Crate',           category: 'tavern',       distClass: 'doodad' },
+  tav_waterwheel:     { nameRu: 'Водяное колесо таверны',     nameEn: 'Tavern Water Wheel',     category: 'steampunk',    distClass: 'building' }
 };
 
 function meta(id) {

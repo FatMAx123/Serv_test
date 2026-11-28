@@ -92,6 +92,17 @@ const DISTRICT = [[-5, -114], [-8, -100], [-16, -86], [-25, -74], [-35, -61], [-
 const ZONE = DISTRICT;
 // Парк между рынком и нижней дорогой автора: на этом этапе пустует (заполняет этап «парк с фонтаном»)
 const PARK = [[-30, -60], [22, -57], [29, -70], [36, -86], [38, -104], [34, -121], [25, -118], [14, -114], [-4, -110], [-10, -98], [-18, -84], [-26, -72]];
+// Таверна «Шестерня и кружка» (build_tavern.py): северо-западный сектор между западной улицей и улочкой
+// у стены, фасадом к фонтану. Центр зала — TAV_C; Blender X модели → вбок, Blender −Y → фасад к фонтану.
+const TAV_C = { x: C.x + 52 * Math.cos(deg(141)), z: C.z + 52 * Math.sin(deg(141)) };
+const TAV_RY = Math.atan2(C.x - TAV_C.x, C.z - TAV_C.z);
+/** Точка модели таверны (координаты Blender) → мир XZ. */
+function tavW(bx, by) {
+  const c = Math.cos(TAV_RY), s = Math.sin(TAV_RY), gx = bx, gz = -by;
+  return { x: TAV_C.x + gx * c + gz * s, z: TAV_C.z - gx * s + gz * c };
+}
+// участок: здание с пристройкой, колесом, кронштейном вывески, ступенями и проходом вокруг
+const TAV_LOT = [[-14.5, -11.5], [19.5, -11.5], [19.5, 9.5], [-14.5, 9.5]].map(([bx, by]) => { const w = tavW(bx, by); return [w.x, w.z]; });
 
 // ---- дороги рынка: кольцо и улицы, которые продолжают дороги автора ----
 const ph = Array.from({ length: 8 }, () => rr(0, Math.PI * 2));
@@ -338,6 +349,7 @@ function whyNot(size, x, z, ry, opt) {
     if (wallDist(px, pz) < 4) return 'у стены';
     for (const oz of OTHER_ZONES) if (inPoly(oz.poly, px, pz)) return 'в зоне «' + oz.name + '»';
     if (!opt.park && inPoly(PARK, px, pz)) return 'в парке';
+    if (!opt.tavern && inPoly(TAV_LOT, px, pz)) return 'у таверны';
     if (opt.road !== false && onRoad(px, pz, pad, opt.tracks !== false)) return 'на дороге';
   }
   if (!opt.noOcc) for (const o of OCC) if (obbOverlap(f, o, opt.gap != null ? opt.gap : 0.4)) return 'внахлёст';
@@ -407,6 +419,7 @@ function put(piece, x, z, ry, opt) {
         collisionSize: { x: +(c.w * sc.x).toFixed(3), y: +(c.h * sc.y).toFixed(3), z: +(c.d * sc.z).toFixed(3) },
         collisionOffset: { x: 0, y: 0, z: 0 }
       });
+      if (c.walkable) props[props.length - 1].walkable = true;     // пол зала, ступени — по ним ходят
     });
   }
   if (!opt.noOcc) OCC.push(Object.assign(footprint(size, x, z, ry, opt.shrink), { id, piece }));
@@ -445,6 +458,7 @@ function plant(kind, x, z, opt) {
   if (!inPoly(ZONE, x, z) || distToPolyEdge(ZONE, x, z) < 1.5 || wallDist(x, z) < 2.5) return null;
   for (const oz of OTHER_ZONES) if (inPoly(oz.poly, x, z)) return null;
   if (!opt.park && inPoly(PARK, x, z)) return null;
+  if (inPoly(TAV_LOT, x, z)) return null;
   if (!opt.onRoad && onRoad(x, z, cls === 'flower' ? 0.3 : 0.8, cls !== 'flower')) return null;
   const vr = cls === 'tree' ? 0.8 : (cls === 'bush' ? 0.95 : 0.65);   // с запасом: сетка видимой брусчатки 1 м
   if (!opt.onRoad && [[vr, 0], [-vr, 0], [0, vr], [0, -vr], [vr, vr], [-vr, vr], [vr, -vr], [-vr, -vr]].some(([a, b]) => visCobble(x + a, z + b) > VIS_LIM)) return null;
@@ -600,6 +614,53 @@ ROADS.filter(r => r.kind === 'exit').slice(0, 2).forEach((road) => {
 [{ x: AUTHOR_W.x + 16, z: AUTHOR_W.z + 9 }, { x: NORTH.x + 10, z: NORTH.z - 9 }, { x: DEPOT.x - 12, z: DEPOT.z + 26 }, { x: TP_GATE.x - 12, z: TP_GATE.z + 10 }].forEach((q) => {
   putJitter('mkt_steam_pump', (i) => ({ x: q.x + rr(-4, 4) * (1 + i * 0.1), z: q.z + rr(-4, 4) * (1 + i * 0.1), ry: rr(0, 6.28) }), { ground: 'avg', gap: 0.6 }, 40);
 });
+
+// ---- 1в. Таверна «Шестерня и кружка»: здание, обстановка зала, водяное колесо ----
+const TAVERN = (() => {
+  const B = PIECES.tav_building;
+  if (!B) { console.log('[market] ! нет модели tav_building в манифесте — таверна не поставлена'); return null; }
+  // пол зала — выше самой высокой точки рельефа под залом
+  let gmax = -Infinity, gmin = Infinity;
+  for (let bx = -9.4; bx <= 9.41; bx += 1.0) for (let by = -5.9; by <= 5.91; by += 1.0) {
+    const w = tavW(bx, by); const g = ground(w.x, w.z); gmax = Math.max(gmax, g); gmin = Math.min(gmin, g);
+  }
+  const floorY = gmax + 0.12;
+  /** Деталь в координатах Blender здания (bx, by, bz), поворот rz → put (начало GLB — центр габарита). */
+  function placeAt(piece, bx, by, bz, rz, opt) {
+    const m = PIECES[piece];
+    if (!m) return null;
+    const ox = m.anchorShift[0], oy = -m.anchorShift[2];
+    const c = Math.cos(rz), s = Math.sin(rz);
+    const w = tavW(bx + ox * c - oy * s, by + ox * s + oy * c);
+    const y = bz == null ? ground(w.x, w.z) - (opt && opt.sink || 0) : floorY + bz;
+    return put(piece, w.x, w.z, TAV_RY + rz, Object.assign({ y, force: true, tavern: true }, opt || {}));
+  }
+  const bld = placeAt('tav_building', 0, 0, 0, 0, { noOcc: true });
+  for (const it of (B.interior || [])) placeAt(it.m, it.p[0], it.p[1], it.p[2], it.rz || 0, it.p[2] == null ? { sink: 0.03 } : null);
+  // водяное колесо — отдельная группа, крутится вокруг оси (world-content.js updateAnimatedProps, anim spin)
+  const wm = PIECES.tav_waterwheel;
+  if (B.wheel && wm) {
+    const w = tavW(B.wheel.p[0] + wm.anchorShift[0], B.wheel.p[1] - wm.anchorShift[2]);
+    const md = meta('tav_waterwheel');
+    props.push({
+      id: nextId('tav_waterwheel'), name: md.nameRu, type: 'prop', meshType: 'glb', modelId: 'tav_waterwheel', modelFile: wm.file,
+      category: md.category, position: { x: +w.x.toFixed(3), y: +(floorY + B.wheel.p[2] + wm.anchorShift[1]).toFixed(3), z: +w.z.toFixed(3) },
+      rotation: { x: 0, y: +TAV_RY.toFixed(5), z: 0 }, scale: { x: 1, y: 1, z: 1 }, collision: false,
+      anim: { type: 'spin', axis: 'x', speed: -0.42, pivotY: +(-wm.anchorShift[1]).toFixed(3) }
+    });
+    ROAD_OK.add(props[props.length - 1].id);
+  }
+  // NPC за стойкой: мировые координаты и нормированные np (shared/world-metrics.js CITY_NPCS)
+  const npc = {};
+  for (const [k, v] of Object.entries(B.npc || {})) {
+    const w = tavW(v[0], v[1]);
+    npc[k] = { x: +w.x.toFixed(3), z: +w.z.toFixed(3), y: +(floorY + v[2]).toFixed(3),
+      np: [+((w.x - WB.minX) / WW).toFixed(6), +((w.z - WB.minZ) / WH).toFixed(6)] };
+  }
+  console.log('[market] таверна: центр ' + TAV_C.x.toFixed(1) + ',' + TAV_C.z.toFixed(1) + ', пол ' + floorY.toFixed(2) +
+    ' (рельеф ' + (gmax - gmin).toFixed(2) + ' м), NPC ' + JSON.stringify(npc));
+  return { c: TAV_C, ry: TAV_RY, floorY, lot: TAV_LOT, npc, id: bld && bld.id };
+})();
 
 // ---- 2. Лавки: круг у фонтана фасадом к фонтану, торговая улица по кольцу фасадом к дороге ----
 const SECTORS = [
@@ -911,7 +972,8 @@ const stallKinds = new Set(glb.filter(p => /^mkt_stall_/.test(p.modelId)).map(p 
 if (stallKinds.size !== 23) console.log('[market] ! разных лавок ' + stallKinds.size + ' из 23');
 
 fs.writeFileSync(ROADS_PATH, JSON.stringify({ C, zone: ZONE, park: PARK, fountainPatch: FOUNTAIN_PATCH, squares: SQUARES, roads: ROADS, tracks: TRACKS,
-  parkPaving: { c: [PARK_C.x, PARK_C.z], r: PARK_R, paths: PARK_PATHS.map(r => ({ pts: r.pts, w: r.w[0] })) } }));
+  parkPaving: { c: [PARK_C.x, PARK_C.z], r: PARK_R, paths: PARK_PATHS.map(r => ({ pts: r.pts, w: r.w[0] })) },
+  tavern: TAVERN ? { c: [TAVERN.c.x, TAVERN.c.z], ry: TAVERN.ry, floorY: TAVERN.floorY, lot: TAVERN.lot, npc: TAVERN.npc } : null }));
 console.log('[market] дороги → ' + path.relative(ROOT, ROADS_PATH) + ' (кисть: python scripts/market-square/paint_market.py)');
 
 // старые пропсы прежнего рынка — сняты по согласованию с автором 2026-11-27 (только эти id)
@@ -921,7 +983,7 @@ const OLD_IDS = new Set([
   'prop_house_02_1787764540141', 'prop_house_01_1787764549660', 'prop_house_04_1787764560661', 'prop_house_05_1787764577500',
   'prop_tent_03_1787764599107', 'prop_tent_03_1787764619373', 'prop_tent_02_1787764635521'
 ]);
-const isOurs = (p) => p && typeof p.id === 'string' && /^mkt_/.test(p.id);
+const isOurs = (p) => p && typeof p.id === 'string' && /^(mkt|tav)_/.test(p.id);   // рынок и таверна
 const OLD = (cur.customProps || []).filter(p => p && OLD_IDS.has(p.id));
 const STRANGERS = (cur.customProps || []).filter(p => !isOurs(p) && !OLD_IDS.has(p.id) && p.position && p.meshType !== 'scene_ref' &&
   inPoly(ZONE, p.position.x, p.position.z));

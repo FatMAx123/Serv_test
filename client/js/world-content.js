@@ -102,10 +102,14 @@
         batch.instances.push(p);
       }
       this.instanceMap.set(p.id, { fileName: fileName, index: batch.instances.length - 1 });
-      // спрайтовые брызги и водяная пыль (fountain-fx.js): поле fx у записи библиотеки модели
-      if (window.FountainFX && window.PropsLibrary && p.modelId) {
+      // эффекты из поля fx записи библиотеки модели: брызги, пыль, дым, пар (fountain-fx.js),
+      // огонь, свечи и ореолы света (fire-fx.js) — каждый модуль берёт свои виды
+      if (window.PropsLibrary && p.modelId) {
         const lib = window.PropsLibrary.getById(p.modelId);
-        if (lib && Array.isArray(lib.fx) && lib.fx.length) window.FountainFX.setProp(p, lib.fx);
+        if (lib && Array.isArray(lib.fx) && lib.fx.length) {
+          if (window.FountainFX) window.FountainFX.setProp(p, lib.fx);
+          if (window.FireFX) window.FireFX.setProp(p, lib.fx);
+        }
       }
     }
 
@@ -120,6 +124,7 @@
 
     removeInstance(propId) {
       if (window.FountainFX) window.FountainFX.removeProp(propId);
+      if (window.FireFX) window.FireFX.removeProp(propId);
       const info = this.instanceMap.get(propId);
       if (!info) return;
       const batch = this.batches.get(info.fileName);
@@ -1423,6 +1428,11 @@
             const wm = window.FountainWater.material();
             if (wm) return wm;
           }
+          // Свет окон и фонарей таверны (материал tav_glow) — fire-fx.js: тёплый, ночью ярче
+          if (matName === 'tav_glow' && window.FireFX && typeof window.FireFX.glowMaterial === 'function') {
+            const gm = window.FireFX.glowMaterial();
+            if (gm) return gm;
+          }
           const isMatBranch = /branch|leaf|leaves|crown|foliage|needle|frond/i.test(matName);
           const isMatTrunk = /trunk|bark|stem|wood|log/i.test(matName);
 
@@ -1663,14 +1673,15 @@
 
     /** Запомнить группу пропса с полем anim ({ type: 'float', amp, period, sway }). */
     _registerAnimatedProp(group, p) {
-      if (!group || !p || !p.anim || p.anim.type !== 'float' || !p.id) return;
+      if (!group || !p || !p.anim || (p.anim.type !== 'float' && p.anim.type !== 'spin') || !p.id) return;
       let h = 0;
       for (let i = 0; i < p.id.length; i++) h = (h * 31 + p.id.charCodeAt(i)) | 0;
       this._animatedProps.set(p.id, { group, phase: (Math.abs(h) % 6283) / 1000 });
     }
 
     /**
-     * Парение: плавное покачивание по высоте и лёгкий крен/тангаж/рысканье вокруг позиции из сцены.
+     * Парение ('float'): плавное покачивание по высоте и лёгкий крен/тангаж/рысканье вокруг позиции из сцены.
+     * Вращение ('spin', { speed, axis: 'x'|'z', pivotY }): модель крутится вокруг своей оси (колесо).
      * База всегда берётся из propData (сцены), поэтому правки редактора не теряются; пока редактор
      * открыт, анимация стоит — гизмо двигает пропс без помех. Невидимые группы пропускаются.
      */
@@ -1685,6 +1696,23 @@
         const p = g.userData && g.userData.propData;
         if (!p || !p.position || !p.anim) return;
         const a = p.anim;
+        if (a.type === 'spin') {
+          // Вращение вокруг оси модели (водяное колесо): модель грузится асинхронно и стоит
+          // основанием на y = 0 группы, поэтому один раз переносим её в шарнир на высоте оси.
+          if (!e.pivot) {
+            if (!g.children.length) return;
+            const pv = new THREE.Group();
+            pv.name = 'spin_pivot';
+            pv.position.y = a.pivotY || 0;
+            const kids = g.children.slice();
+            for (const ch of kids) { g.remove(ch); ch.position.y -= (a.pivotY || 0); pv.add(ch); }
+            g.add(pv);
+            e.pivot = pv;
+          }
+          const ang = t * (typeof a.speed === 'number' ? a.speed : 0.4) + e.phase;
+          e.pivot.rotation.set(a.axis === 'z' ? 0 : ang, 0, a.axis === 'z' ? ang : 0);
+          return;
+        }
         const period = a.period > 0.5 ? a.period : 9;
         const amp = typeof a.amp === 'number' ? a.amp : 0.8;
         const sway = typeof a.sway === 'number' ? a.sway : 0.03;

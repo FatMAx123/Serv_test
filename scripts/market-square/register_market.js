@@ -38,7 +38,7 @@ function makeEntry(id, m) {
     format: 'glb',
     defaultScale: 1,
     estimatedHeight: m.size ? m.size[1] : 2.0,
-    instanced: true,
+    instanced: m.instanced !== false,          // водяное колесо таверны — отдельная группа (вращается)
     distClass: md.distClass || 'prop',
     drawDist: m.drawDist || 220,
     lodDist: m.lodDist || [35, 90]
@@ -98,6 +98,24 @@ if (!tex.includes('["mkt_atlas", "mkt_atlas.webp"]')) {
     '    ["mkt_atlas.webp", "mkt_atlas.webp"],' + eol + tex.slice(lineEnd);
   fs.writeFileSync(TEX_PATH, tex, 'utf8');
   console.log('[market] словарь текстур: mkt_atlas → mkt_atlas.webp');
+}
+// фото-текстуры таверны (scripts/market-square/tavern_textures.py): материал = имя текстуры
+tex = fs.readFileSync(TEX_PATH, 'utf8');
+{
+  const TAV = ['tav_stone_dark', 'tav_stone_light', 'tav_plaster', 'tav_beam', 'tav_planks', 'tav_wood', 'tav_roof', 'tav_floor',
+    'tav_copper', 'tav_brass', 'tav_iron', 'tav_glow', 'tav_pal'];
+  const missing = TAV.filter((n) => !tex.includes('["' + n + '", "' + n + '.webp"]'));
+  if (missing.length) {
+    const at = tex.indexOf('["mkt_atlas.webp", "mkt_atlas.webp"],');
+    if (at < 0) throw new Error('не найден mkt_atlas в prop-textures-data.js');
+    const eol = tex.includes(String.fromCharCode(13, 10)) ? String.fromCharCode(13, 10) : String.fromCharCode(10);
+    const lineEnd = tex.indexOf(String.fromCharCode(10), at) + 1;
+    const lines = ['    // Таверна «Шестерня и кружка»: фото-текстуры (scripts/market-square/tavern_textures.py)'];
+    for (const n of missing) lines.push('    ["' + n + '", "' + n + '.webp"],', '    ["' + n + '.webp", "' + n + '.webp"],');
+    tex = tex.slice(0, lineEnd) + lines.join(eol) + eol + tex.slice(lineEnd);
+    fs.writeFileSync(TEX_PATH, tex, 'utf8');
+    console.log('[market] словарь текстур: таверна +' + missing.length);
+  }
 }
 // фото-текстуры мощения (scripts/market-square/paving_textures.py)
 tex = fs.readFileSync(TEX_PATH, 'utf8');
