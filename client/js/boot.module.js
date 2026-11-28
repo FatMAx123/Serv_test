@@ -117,7 +117,7 @@ const SCRIPTS = [
   'js/river-data.js?v=river-2',
   // river-geo после river-data: глубокая вода непроходима (та же логика, что shared/geo.js на сервере)
   '../shared/river-geo.js?v=river-2',
-  'js/water.js?v=river-1',
+  'js/water.js?v=river-2',
   'js/walls-data.js?v=e0-1',
   'js/walls.js?v=delete-all-models-23',
   'js/village-fort.js?v=smooth-1',
@@ -126,14 +126,16 @@ const SCRIPTS = [
   'js/camera3d.js?v=gmfly-1',
   'js/bsp-csg.js?v=bsp-3',
   'js/bsp-brushes.js?v=zero-lag-11',
-  'js/props-library-data.js?v=market-4',
+  'js/props-library-data.js?v=fx-2',
   'js/props-collision.js?v=opt-camp-10',
   'js/wind-system.js?v=world-1',
   'js/prop-textures-data.js?v=paving-1',
-  'js/world-content.js?v=anim-1',
+  'js/fountain-water.js?v=fx-1',
+  'js/fountain-fx.js?v=fx-2',
+  'js/world-content.js?v=fx-1',
   'js/audio.js?v=webaudio-bgm-1',
   'js/touch-controls.js?v=walkpick-1',
-  'js/main.js?v=anim-1'
+  'js/main.js?v=fx-1'
 ];
 
 // PLAN 4.6: инструмент редактора не нужен игроку. Грузится только

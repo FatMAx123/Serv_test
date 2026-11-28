@@ -61,6 +61,14 @@ STRIPS, CELLS, U_SPAN = K['STRIPS'], K['CELLS'], K['U_SPAN']
 # ============================================================
 #  Свои построители
 # ============================================================
+FX_POINTS = []
+
+
+def fx(kind, p, size):
+    """Эмиттер спрайтовой анимации воды (client/js/fountain-fx.js): 'splash' — брызги там, где
+    струя бьёт в воду, 'mist' — водяная пыль. p — точка в координатах модели (Blender), size — сторона
+    спрайта, м (сам всплеск занимает нижние ~45% кадра, пыль — ~60%)."""
+    FX_POINTS.append((kind, tuple(p), size))
 def T(x, y, z):
     return Matrix.Translation((x, y, z))
 
@@ -1155,6 +1163,10 @@ def build_fountain(lod):
         if lod <= 1:
             # струя воды
             limb(mb, (2.52 * c, 2.52 * s, 1.68), (2.62 * c, 2.62 * s, 0.58), 0.05, 0.08, 6, cell='water', caps=False)
+        if lod == 0:
+            fx('splash', (2.62 * c, 2.62 * s, 0.58), 3.2)
+            if k % 2 == 0:
+                fx('mist', (2.55 * c, 2.55 * s, 0.58), 4.5)
     # статуя
     with place(mb, T(0, 0, 2.95) @ S(1.3) @ R('Z', 0.0)):
         statue(mb, lod)
@@ -1564,8 +1576,13 @@ def build_steam_pump(lod):
             gear_flat(mb, 0.55, 0.47, 0.18, 12 if lod == 0 else 8, 0.08, 'pal_dark_steel', 'pal_gold')
         beam(mb, (1.65, 0.0, 1.75), (0.0, 0.0, 2.45), 0.06, 0.06, 'iron')
         tube(mb, [(0.0, 0.0, 2.45), (0.0, 0.0, 0.5)], 0.06, 6, 'copper', cap_a=False, skey='pp')
-        tube(mb, [(1.35, 0.0, 0.5), (1.0, 0.0, 0.62), (0.6, -0.9, 0.62), (0.6, -1.4, 0.5)], 0.06, 6, 'copper', skey='sp')
+        tube(mb, [(1.35, 0.0, 0.5), (1.0, 0.0, 0.88), (0.6, -0.9, 0.95), (0.6, -1.55, 0.95), (0.6, -1.72, 0.86)], 0.06, 6,
+             'copper', skey='sp')
+        # струя из трубы в корыто
+        limb(mb, (0.6, -1.73, 0.84), (0.6, -1.75, 0.45), 0.035, 0.05, 6, cell='water', caps=False, skey='pjs')
         box(mb, 0.6, -1.75, 0.0, 1.4, 0.6, 0.45, 'plank', 'plank', top_cell='water')
+    if lod == 0:
+        fx('splash', (0.6, -1.75, 0.45), 1.5)
     return mb, [(0.5, 0, 3.4, 2.4, 1.2, 0.0)]
 
 
@@ -2134,6 +2151,8 @@ def build_park_fountain(lod):
              8 if lod == 0 else 6, 'copper', skey='psp%d' % k)
         if lod <= 1:
             limb(mb, (1.97 * c, 1.97 * sn, 0.69), (2.05 * c, 2.05 * sn, 0.4), 0.04, 0.07, 6, cell='water', caps=False)
+        if lod == 0:
+            fx('splash', (2.05 * c, 2.05 * sn, 0.4), 3.0)
             a2 = a + math.pi / 4
             with place(mb, T(0.9 * math.cos(a2), 0.9 * math.sin(a2), 0.42) @ R('Z', a2 + math.pi / 2)):
                 it_gauge(mb, 0.1)
@@ -2158,6 +2177,8 @@ def build_park_fountain(lod):
                 c, sn = math.cos(a), math.sin(a)
                 limb(mb, ((rb + 0.04) * c, (rb + 0.04) * sn, zb + 0.02), ((rb + 0.2) * c, (rb + 0.2) * sn, z_low + 0.04),
                      0.025, 0.045, 5, cell='water', caps=False, skey='pw%d_%d' % (i, q))
+                if lod == 0 and q % 2 == 0:
+                    fx('splash', ((rb + 0.2) * c, (rb + 0.2) * sn, z_low + 0.04), (2.0, 1.6, 1.3)[i])
     # шестерни: две на колонне (вертикальные), латунная корона сверху
     for k, (z, r_) in enumerate(((2.45, 0.42), (3.5, 0.3))):
         a = k * math.pi / 2 + 0.4
@@ -2167,6 +2188,10 @@ def build_park_fountain(lod):
         gear_flat(mb, 0.46, 0.37, 0.16, 12 if lod == 0 else 8, 0.08, 'pal_gold', 'pal_dark_steel')
     lathe(mb, [(0.12, 4.33), (0.1, 4.6), (0.0, 4.9)], 8, cell='pal_gold', cap_top=False)
     sphere(mb, (0, 0, 4.95), 0.1, 8, 5, 'pal_gold')
+    if lod == 0:
+        for k in range(3):
+            a = 2 * math.pi * k / 3 + 0.5
+            fx('mist', (1.9 * math.cos(a), 1.9 * math.sin(a), 0.4), 4.8)
     return mb, [(0, 0, 9.1, 9.1, 1.0, -0.5, False, 'cylinder')]
 
 
@@ -2253,14 +2278,46 @@ def bounds(mb):
     return (min(xs), max(xs), min(ys), max(ys), min(zs), max(zs))
 
 
+def split_water(mb):
+    """Грани с ячейкой атласа 'water' → отдельный MB (материал mkt_water, шейдер fountain-water.js),
+    их UV переводятся из ячейки в 0..1: у чаш центр (0.5, 0.5), у струй u — вокруг, v — вниз."""
+    c = CELLS['water']
+    du, dv = c['u1'] - c['u0'], c['v1'] - c['v0']
+    eps = 1e-4
+    rest, water = MB(), MB()
+    for f, uvs, sm in zip(mb.f, mb.uv, mb.sm):
+        is_w = all(c['u0'] - eps <= u <= c['u1'] + eps and c['v0'] - eps <= v <= c['v1'] + eps for u, v in uvs)
+        dst = water if is_w else rest
+        base = len(dst.v)
+        dst.v += [mb.v[i] for i in f]
+        dst.f.append(list(range(base, base + len(f))))
+        dst.uv.append([((u - c['u0']) / du, (v - c['v0']) / dv) for u, v in uvs] if is_w else list(uvs))
+        dst.sm.append(sm)
+    return rest, water
+
+
 def as_parts(geo):
-    """Модель — один MB на атласе или список частей [(суффикс узла, MB, материал)]."""
-    return geo if isinstance(geo, list) else [('', geo, 'mkt_atlas')]
+    """Модель — один MB на атласе или список частей [(суффикс узла, MB, материал)].
+    Вода из атласа уходит в свою часть '<суффикс>_water' с материалом mkt_water."""
+    parts = geo if isinstance(geo, list) else [('', geo, 'mkt_atlas')]
+    out = []
+    for suffix, mb, mat in parts:
+        if mat == 'mkt_atlas':
+            rest, water = split_water(mb)
+            if rest.f:
+                out.append((suffix, rest, mat))
+            if water.f:
+                out.append((suffix + '_water', water, 'mkt_water'))
+        else:
+            out.append((suffix, mb, mat))
+    return out
 
 
 def export_piece(name, fn, meta, manifest):
     clear_scene()
+    del FX_POINTS[:]
     builds = [fn(lod) for lod in (0, 1, 2)]
+    fx_pts = list(FX_POINTS)
     all0 = MB()
     for _, mb, _ in as_parts(builds[0][0]):
         all0.v += mb.v
@@ -2305,6 +2362,10 @@ def export_piece(name, fn, meta, manifest):
         'anchorShift': [round(ox, 4), round(oz, 4), round(-oy, 4)],
         'tris': tris, 'lods': kept, 'bytes': os.path.getsize(out), 'colliders': game_cols, **meta,
     }
+    if fx_pts:
+        # в координатах модели в игре: x, y (вверх), z = −Y Blender; начало — как у меша после экспорта
+        manifest['pieces'][name]['fx'] = [{'t': k, 'p': [round(p[0] - ox, 3), round(p[2] - oz, 3), round(-(p[1] - oy), 3)],
+                                          's': s} for k, p, s in fx_pts]
     print('[market] %-28s tris LOD0/1/2 = %5d / %5d / %5d  LODs %-9s -> %6d bytes' % (name, tris[0], tris[1], tris[2], kept, os.path.getsize(out)))
 
 

@@ -2004,6 +2004,8 @@ class Game {
     if (window.WaterSystem && window.WaterSystem.update) window.WaterSystem.update(elapsed);
     if (window.WindSystem && window.WindSystem.update) window.WindSystem.update(dt);
     if (this.worldContent && this.worldContent.updateAnimatedProps) this.worldContent.updateAnimatedProps(elapsed);
+    if (window.FountainWater && window.FountainWater.update) window.FountainWater.update(elapsed, this.camera);
+    if (window.FountainFX && window.FountainFX.update) window.FountainFX.update(elapsed, this.camera, this.scene);
 
     const tBeforeCrowd = (typeof performance !== 'undefined' ? performance.now() : Date.now());
     // Стресс-тест толпы — dev-инструмент (/stress) или при наличии активных ботов.

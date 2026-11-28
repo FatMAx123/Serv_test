@@ -44,6 +44,8 @@ function makeEntry(id, m) {
     lodDist: m.lodDist || [35, 90]
   };
   if (m.shadow === false) e.castShadow = false;
+  // эмиттеры спрайтовой анимации воды (client/js/fountain-fx.js): брызги и водяная пыль
+  if (Array.isArray(m.fx) && m.fx.length) e.fx = m.fx;
   if (cols.length === 1 && !md.multiCollider) {
     e.collision = true;
     e.collisionShape = c0.shape || md.shape || 'box';

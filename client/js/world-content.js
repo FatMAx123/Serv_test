@@ -102,6 +102,11 @@
         batch.instances.push(p);
       }
       this.instanceMap.set(p.id, { fileName: fileName, index: batch.instances.length - 1 });
+      // спрайтовые брызги и водяная пыль (fountain-fx.js): поле fx у записи библиотеки модели
+      if (window.FountainFX && window.PropsLibrary && p.modelId) {
+        const lib = window.PropsLibrary.getById(p.modelId);
+        if (lib && Array.isArray(lib.fx) && lib.fx.length) window.FountainFX.setProp(p, lib.fx);
+      }
     }
 
     addInstance(p) {
@@ -114,6 +119,7 @@
     }
 
     removeInstance(propId) {
+      if (window.FountainFX) window.FountainFX.removeProp(propId);
       const info = this.instanceMap.get(propId);
       if (!info) return;
       const batch = this.batches.get(info.fileName);
@@ -1412,6 +1418,11 @@
         const cleanMats = mats.map((mat, matIdx) => {
           let diffuseMap = null;
           const matName = (mat && mat.name ? mat.name : '').toLowerCase();
+          // Вода фонтанов и колодцев рынка (узлы *_water, материал mkt_water) — шейдер fountain-water.js
+          if (matName === 'mkt_water' && window.FountainWater && typeof window.FountainWater.material === 'function') {
+            const wm = window.FountainWater.material();
+            if (wm) return wm;
+          }
           const isMatBranch = /branch|leaf|leaves|crown|foliage|needle|frond/i.test(matName);
           const isMatTrunk = /trunk|bark|stem|wood|log/i.test(matName);
 

@@ -523,6 +523,8 @@
     update: update,
     setAtmosphere: setAtmosphere,
     get mesh() { return waterMesh; },
-    get root() { return waterRoot; }
+    get root() { return waterRoot; },
+    /** Общие uniform океана (солнце, небо, ночь, туман) — их читают вода фонтанов и брызги. */
+    get uniforms() { return waterMat ? waterMat.uniforms : null; }
   };
 })();

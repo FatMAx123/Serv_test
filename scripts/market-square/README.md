@@ -83,6 +83,18 @@
 На каждый вид камня — свой материал и свой узел GLB (`<имя>`, `<имя>_cobble`, `…_LOD1/2`): узел с двумя материалами
 GLTFLoader делит на подмеши с другими именами, и LOD узлов теряется.
 
+## Вода фонтанов и колодцев
+
+- вся вода в моделях (ячейка атласа `water`) при экспорте уходит в свой узел `*_water` с материалом `mkt_water`;
+  в игре его заменяет шейдер `client/js/fountain-water.js`: у чаши кольцевая рябь, каустика на дне, отражение
+  неба и блики солнца, у струй бегущие вниз потоки. Солнце, небо, ночь и туман общие с океаном (`WaterSystem.uniforms`);
+- спрайтовая анимация как в L2 — `client/js/fountain-fx.js`: брызги там, где струя бьёт в воду, и водяная пыль,
+  билборды с покадровой анимацией, все в одном draw call. Точки задают построители моделей (`fx(...)` в
+  `build_market.py` → поле `fx` в манифесте и в записи библиотеки);
+- кадры — рендер частиц в Blender (`render_water_fx.py`: капли со светом и размытием движения, пена, объёмная пыль),
+  лист 4×4 + 4×4 по 128² собирает `fx_textures.py` → `client/data/textures/fx_water.webp`. После пересборки листа
+  поднять `?v=` у `TEX_URL` в `fountain-fx.js`.
+
 ## Оптимизация (мобильный браузер)
 
 - один атлас `client/assets/props/textures/mkt_atlas.webp` (1024², WebP q82, 138 КБ) и один материал `mkt_atlas` на все модели рынка;
@@ -95,6 +107,7 @@ GLTFLoader делит на подмеши с другими именами, и L
 ```
 python scripts/market-square/atlas_market.py
 python scripts/market-square/paving_textures.py
+python scripts/market-square/fx_textures.py               # кадры брызг и пыли (Blender) → fx_water.webp
 python scripts/market-square/paint_market.py --mask
 node scripts/market-square/layout_market.js --dry          # market-roads.json (кольцо, улицы)
 "D:/3d/Blernder/blender.exe" -b --factory-startup -P scripts/market-square/build_market.py
