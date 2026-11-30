@@ -9,7 +9,7 @@
   <link rel="icon"
     href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚙️</text></svg>">
   <link rel="stylesheet" href="css/cursor.css?v=cur-3">
-  <link rel="stylesheet" href="css/showroom.css?v=sr-1">
+  <link rel="stylesheet" href="css/showroom.css?v=sr-2">
   <script type="importmap">
 {
   "imports": {
@@ -49,10 +49,57 @@
 
     <!-- Side Control Panels -->
     <main class="showroom-panels">
-      <!-- LEFT COLUMN: Character, Mesh Mode, Textures, Customization -->
+      <!-- LEFT COLUMN: Section Tabs, Character/Mob, Mesh Mode, Textures, Customization -->
       <section class="panel-col">
+        <!-- 0. Раздел шоурума -->
+        <div class="card card-tabs">
+          <div class="section-tabs" id="showroom-section-tabs" role="tablist" aria-label="Разделы шоурума">
+            <button type="button" class="section-tab active" data-section="characters" id="tab-characters" role="tab"
+              aria-selected="true">
+              👤 Персонажи
+            </button>
+            <button type="button" class="section-tab" data-section="mobs" id="tab-mobs" role="tab"
+              aria-selected="false">
+              👾 Мобы
+            </button>
+          </div>
+        </div>
+
+        <!-- 1a. Раздел Мобов -->
+        <div class="card" id="card-mobs" style="display:none;">
+          <div class="card-title">👾 Выбор Моба & Модели</div>
+
+          <div class="card-row">
+            <span class="card-label">Моб:</span>
+          </div>
+          <div class="card-row">
+            <select id="sel-mob">
+              <option value="loose_bolt" selected>🔩 Сбежавший Болт (loose_bolt · main)</option>
+              <option value="zaporozhets_ears">🚗 Ушастый Запорожец (zaporozhets_ears · Босс · 3 LOD)</option>
+            </select>
+          </div>
+
+          <div class="card-row" id="row-mob-lod-label" style="margin-top:8px; display:none;">
+            <span class="card-label">Уровень детализации (LOD):</span>
+          </div>
+          <div class="card-row" id="row-mob-lod-select" style="display:none;">
+            <select id="sel-mob-lod">
+              <option value="lod0" selected>LOD0 · Основная (19.8k tris · 2048px)</option>
+              <option value="lod1">LOD1 · Средняя (10.2k tris · 1024px)</option>
+              <option value="lod2">LOD2 · Дальняя (4.9k tris · 512px)</option>
+            </select>
+          </div>
+
+          <div class="mob-info-box" id="mob-info-box">
+            <div class="mob-info-title" id="mob-info-name">Сбежавший Болт · loose_bolt</div>
+            <div id="mob-info-meta">Уровень 1–3 · Solo Passive · Draco GLB</div>
+            <div class="mob-info-flavor" id="mob-info-flavor">Кто-то не затянул. Теперь у болта есть мечты, амбиции и 12
+              HP.</div>
+          </div>
+        </div>
+
         <!-- 1. Персонаж и Модель -->
-        <div class="card">
+        <div class="card" id="card-character-select">
           <div class="card-title">👤 Выбор Персонажа & Модели</div>
 
           <div class="card-row">
@@ -111,14 +158,18 @@
 
           <div class="card-row" id="row-eye-color" style="margin-top:6px;gap:8px;align-items:center;">
             <span class="card-label" style="flex:1;">Цвет глаз:</span>
-            <input type="color" id="picker-eye-color" value="#a87146" style="width:36px;height:24px;border:none;cursor:pointer;border-radius:3px;">
-            <button type="button" class="btn btn-sm" id="btn-eye-reset" style="padding:2px 8px;font-size:11px;" title="Сбросить на оригинал">Сброс</button>
+            <input type="color" id="picker-eye-color" value="#a87146"
+              style="width:36px;height:24px;border:none;cursor:pointer;border-radius:3px;">
+            <button type="button" class="btn btn-sm" id="btn-eye-reset" style="padding:2px 8px;font-size:11px;"
+              title="Сбросить на оригинал">Сброс</button>
           </div>
 
           <div class="card-row" id="row-lip-color" style="margin-top:4px;gap:8px;align-items:center;">
             <span class="card-label" style="flex:1;">Помада / блеск:</span>
-            <input type="color" id="picker-lip-color" value="#cf7b6c" style="width:36px;height:24px;border:none;cursor:pointer;border-radius:3px;">
-            <button type="button" class="btn btn-sm" id="btn-lip-reset" style="padding:2px 8px;font-size:11px;" title="Сбросить на оригинал">Сброс</button>
+            <input type="color" id="picker-lip-color" value="#cf7b6c"
+              style="width:36px;height:24px;border:none;cursor:pointer;border-radius:3px;">
+            <button type="button" class="btn btn-sm" id="btn-lip-reset" style="padding:2px 8px;font-size:11px;"
+              title="Сбросить на оригинал">Сброс</button>
           </div>
 
           <div class="card-row" id="row-hair-style-label" style="margin-top:10px;">
@@ -144,20 +195,25 @@
 
           <div class="card-label" style="margin-top:6px;">Пресеты оттенка (Единый атлас волос):</div>
           <div class="color-swatch-grid" id="hair-swatches">
-            <div class="color-swatch active" data-color="original" style="background:linear-gradient(135deg, #f59e0b, #ef4444, #8b5cf6, #06b6d4); border:1px solid #e0a953;" title="Оригинал (Цветной атлас)">🌈</div>
+            <div class="color-swatch active" data-color="original"
+              style="background:linear-gradient(135deg, #f59e0b, #ef4444, #8b5cf6, #06b6d4); border:1px solid #e0a953;"
+              title="Оригинал (Цветной атлас)">🌈</div>
             <div class="color-swatch" data-color="#e8c872" style="background:#e8c872;" title="Золотой Блонд"></div>
             <div class="color-swatch" data-color="#b84a28" style="background:#b84a28;" title="Рыжий (Auburn)"></div>
-            <div class="color-swatch" data-color="#1f1816" style="background:#1f1816;" title="Вороново крыло (Black)"></div>
+            <div class="color-swatch" data-color="#1f1816" style="background:#1f1816;" title="Вороново крыло (Black)">
+            </div>
             <div class="color-swatch" data-color="#5c3826" style="background:#5c3826;" title="Шатен (Chestnut)"></div>
             <div class="color-swatch" data-color="#e2e8f0" style="background:#e2e8f0;" title="Платина / Седина"></div>
             <div class="color-swatch" data-color="#ec4899" style="background:#ec4899;" title="Розовый (Pink)"></div>
-            <div class="color-swatch" data-color="#8b5cf6" style="background:#8b5cf6;" title="Неоновый пар (Purple)"></div>
+            <div class="color-swatch" data-color="#8b5cf6" style="background:#8b5cf6;" title="Неоновый пар (Purple)">
+            </div>
             <div class="color-swatch" data-color="#06b6d4" style="background:#06b6d4;" title="Лазурь (Cyan)"></div>
             <div class="color-swatch" data-color="#22c55e" style="background:#22c55e;" title="Изумруд (Green)"></div>
             <div class="color-swatch" data-color="#dc2626" style="background:#dc2626;" title="Багряный (Crimson)"></div>
           </div>
 
-          <div class="card-label" id="label-modular-parts" style="margin-top:12px;margin-bottom:6px;">Видимость модульных частей (Части тела):
+          <div class="card-label" id="label-modular-parts" style="margin-top:12px;margin-bottom:6px;">Видимость
+            модульных частей (Части тела):
           </div>
           <div class="checkbox-list" id="parts-toggles">
             <label class="check-item"><input type="checkbox" data-part="Accessory" checked> <span>Украшения и заколка
@@ -184,6 +240,7 @@
           <div class="card-row">
             <select id="sel-weapon">
               <option value="none" selected>Без оружия (Кулаки / Fists)</option>
+              <option value="kluch">🔧 Гаечный ключ (Kluch)</option>
               <option value="apprentice_wand">Ученический жезл (Apprentice Wand)</option>
               <option value="magic_mace">Магическая булава (Magic Mace)</option>
               <option value="novice">Булава Послушника (Novice Mace)</option>
@@ -495,7 +552,7 @@
   <div id="showroom-toast">Скриншот сохранен!</div>
 
   <!-- Showroom Application Engine -->
-  <script type="module" src="js/showroom.js?v=sr-29"></script>
+  <script type="module" src="js/showroom.js?v=sr-32"></script>
 </body>
 
 </html>

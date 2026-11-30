@@ -540,6 +540,9 @@
     const mesh = entityMesh(entity);
     if (mesh && mesh.position) {
       const p = mesh.position.clone();
+      if (mesh.userData && mesh.userData.originAtFeet) {
+        return new THREE.Vector3(p.x, p.y + 0.04, p.z);
+      }
       const sy = Math.abs((mesh.scale && mesh.scale.y) || 1.8);
       p.y = p.y - sy * 0.5 + 0.05;
       return p;
@@ -552,6 +555,11 @@
     const mesh = entityMesh(entity);
     if (!mesh || !mesh.position) return new THREE.Vector3(0, 1, 0);
     const p = mesh.position.clone();
+    if (mesh.userData && mesh.userData.originAtFeet) {
+      const h = (mesh.userData.modelHeight || 1.35) * Math.abs((mesh.scale && mesh.scale.y) || 1);
+      p.y += h * 0.55;
+      return p;
+    }
     // mesh.y is already stand height (~center); nudge slightly up
     p.y += 0.35;
     return p;

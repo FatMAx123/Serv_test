@@ -12328,6 +12328,612 @@
       ]
     },
     // /Рыночная площадь деревни
+    // Зона Мастера Телепорта (scripts/teleport-zone/): шагоход «Паук», поворотная площадь, вокзал, пилоны, декор.
+    {
+      "id": "tp_plaza",
+      "nameRu": "Круглая площадь телепорта с рельсами",
+      "nameEn": "Teleport Turntable Rail Plaza",
+      "category": "monuments",
+      "file": "teleport/tp_plaza.glb",
+      "format": "glb",
+      "defaultScale": 1,
+      "estimatedHeight": 2.49,
+      "instanced": true,
+      "distClass": "building",
+      "drawDist": 320,
+      "lodDist": [
+        65,
+        150
+      ],
+      "castShadow": false,
+      "collision": false,
+      "madeBy": "claude",
+      "tags": [
+        "мастер тп",
+        "телепорт",
+        "teleport hub",
+        "стимпанк",
+        "steampunk",
+        "glb",
+        "instanced",
+        "tp_plaza",
+        "круглая площадь телепорта с рельсами",
+        "teleport turntable rail plaza",
+        "claude",
+        "blender",
+        "площадь",
+        "брусчатка",
+        "рельсы",
+        "turntable",
+        "rail",
+        "plaza"
+      ]
+    },
+    {
+      "id": "tp_spider_walker",
+      "nameRu": "Паровой шагоход-телепорт «Паук»",
+      "nameEn": "Steam Spider Walker Transport",
+      "category": "transport",
+      "file": "teleport/tp_spider_walker.glb",
+      "format": "glb",
+      "defaultScale": 1,
+      "estimatedHeight": 8.09,
+      "instanced": true,
+      "distClass": "building",
+      "drawDist": 280,
+      "lodDist": [
+        48,
+        115
+      ],
+      "fx": [
+        {
+          "t": "steam",
+          "p": [
+            0.484,
+            7.34,
+            -0.607
+          ],
+          "s": 3.4
+        },
+        {
+          "t": "steam",
+          "p": [
+            0.484,
+            8.11,
+            -2.507
+          ],
+          "s": 5.2
+        }
+      ],
+      "collision": false,
+      "madeBy": "claude",
+      "tags": [
+        "мастер тп",
+        "телепорт",
+        "teleport hub",
+        "стимпанк",
+        "steampunk",
+        "glb",
+        "instanced",
+        "tp_spider_walker",
+        "паровой шагоход-телепорт «паук»",
+        "steam spider walker transport",
+        "claude",
+        "blender",
+        "паук",
+        "шагоход",
+        "паровой",
+        "транспорт",
+        "spider",
+        "walker",
+        "steampunk"
+      ]
+    },
+    {
+      "id": "tp_station_house",
+      "nameRu": "Вокзал станции телепорта",
+      "nameEn": "Teleport Transit Hall",
+      "category": "houses",
+      "file": "teleport/tp_station_house.glb",
+      "format": "glb",
+      "defaultScale": 1,
+      "estimatedHeight": 12.05,
+      "instanced": true,
+      "distClass": "building",
+      "drawDist": 280,
+      "lodDist": [
+        52,
+        125
+      ],
+      "fx": [
+        {
+          "t": "smoke",
+          "p": [
+            -3.593,
+            12.1,
+            -1.9
+          ],
+          "s": 4.2
+        }
+      ],
+      "collision": true,
+      "collisionShape": "box",
+      "collisionSize": {
+        "x": 11.2,
+        "y": 8.7,
+        "z": 8.7
+      },
+      "collisionOffset": {
+        "x": -0.137,
+        "y": 0,
+        "z": 0
+      },
+      "madeBy": "claude",
+      "tags": [
+        "мастер тп",
+        "телепорт",
+        "teleport hub",
+        "стимпанк",
+        "steampunk",
+        "glb",
+        "instanced",
+        "tp_station_house",
+        "вокзал станции телепорта",
+        "teleport transit hall",
+        "claude",
+        "blender",
+        "дом",
+        "вокзал",
+        "станция",
+        "фахверк",
+        "station",
+        "house",
+        "hall"
+      ]
+    },
+    {
+      "id": "tp_dispatcher_booth",
+      "nameRu": "Киоск диспетчера телепорта",
+      "nameEn": "Chrono-Dispatch Ticket Booth",
+      "category": "shops_stalls",
+      "file": "teleport/tp_dispatcher_booth.glb",
+      "format": "glb",
+      "defaultScale": 1,
+      "estimatedHeight": 7.2,
+      "instanced": true,
+      "distClass": "building",
+      "drawDist": 240,
+      "lodDist": [
+        40,
+        100
+      ],
+      "fx": [
+        {
+          "t": "steam",
+          "p": [
+            0.25,
+            7.25,
+            -0.255
+          ],
+          "s": 2.5
+        }
+      ],
+      "collision": true,
+      "collisionShape": "box",
+      "collisionSize": {
+        "x": 4.4,
+        "y": 5.2,
+        "z": 3.9
+      },
+      "collisionOffset": {
+        "x": 0.25,
+        "y": 0,
+        "z": -0.255
+      },
+      "madeBy": "claude",
+      "tags": [
+        "мастер тп",
+        "телепорт",
+        "teleport hub",
+        "стимпанк",
+        "steampunk",
+        "glb",
+        "instanced",
+        "tp_dispatcher_booth",
+        "киоск диспетчера телепорта",
+        "chrono-dispatch ticket booth",
+        "claude",
+        "blender",
+        "киоск",
+        "будка",
+        "билеты",
+        "диспетчер",
+        "kiosk",
+        "booth"
+      ]
+    },
+    {
+      "id": "tp_beacon_pylon",
+      "nameRu": "Эфирный резонансный пилон",
+      "nameEn": "Ether Resonance Beacon Pylon",
+      "category": "monuments",
+      "file": "teleport/tp_beacon_pylon.glb",
+      "format": "glb",
+      "defaultScale": 1,
+      "estimatedHeight": 10.1,
+      "instanced": true,
+      "distClass": "building",
+      "drawDist": 260,
+      "lodDist": [
+        45,
+        110
+      ],
+      "collision": true,
+      "collisionShape": "cylinder",
+      "collisionSize": {
+        "x": 2.3,
+        "y": 9,
+        "z": 2.3
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0.05,
+        "z": 0
+      },
+      "madeBy": "claude",
+      "tags": [
+        "мастер тп",
+        "телепорт",
+        "teleport hub",
+        "стимпанк",
+        "steampunk",
+        "glb",
+        "instanced",
+        "tp_beacon_pylon",
+        "эфирный резонансный пилон",
+        "ether resonance beacon pylon",
+        "claude",
+        "blender",
+        "пилон",
+        "маяк",
+        "башня",
+        "эфир",
+        "pylon",
+        "beacon"
+      ]
+    },
+    {
+      "id": "tp_gate_arch",
+      "nameRu": "Арка-портал узла телепортации",
+      "nameEn": "Teleport Hub Iron Archway",
+      "category": "monuments",
+      "file": "teleport/tp_gate_arch.glb",
+      "format": "glb",
+      "defaultScale": 1,
+      "estimatedHeight": 7.3,
+      "instanced": true,
+      "distClass": "building",
+      "drawDist": 260,
+      "lodDist": [
+        45,
+        110
+      ],
+      "collision": false,
+      "madeBy": "claude",
+      "tags": [
+        "мастер тп",
+        "телепорт",
+        "teleport hub",
+        "стимпанк",
+        "steampunk",
+        "glb",
+        "instanced",
+        "tp_gate_arch",
+        "арка-портал узла телепортации",
+        "teleport hub iron archway",
+        "claude",
+        "blender",
+        "арка",
+        "ворота",
+        "портал",
+        "arch",
+        "gate"
+      ]
+    },
+    {
+      "id": "tp_bollard_chain",
+      "nameRu": "Ограда тумб с цепью",
+      "nameEn": "Chain Bollard Barrier",
+      "category": "props",
+      "file": "teleport/tp_bollard_chain.glb",
+      "format": "glb",
+      "defaultScale": 1,
+      "estimatedHeight": 1.49,
+      "instanced": true,
+      "distClass": "prop",
+      "drawDist": 180,
+      "lodDist": [
+        28,
+        70
+      ],
+      "collision": true,
+      "collisionShape": "box",
+      "collisionSize": {
+        "x": 4,
+        "y": 1.05,
+        "z": 0.65
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "madeBy": "claude",
+      "tags": [
+        "мастер тп",
+        "телепорт",
+        "teleport hub",
+        "стимпанк",
+        "steampunk",
+        "glb",
+        "instanced",
+        "tp_bollard_chain",
+        "ограда тумб с цепью",
+        "chain bollard barrier",
+        "claude",
+        "blender",
+        "ограда",
+        "тумба",
+        "цепь",
+        "bollard",
+        "chain"
+      ]
+    },
+    {
+      "id": "tp_lantern",
+      "nameRu": "Кованый фонарь станции",
+      "nameEn": "Forged Iron Station Streetlamp",
+      "category": "props",
+      "file": "teleport/tp_lantern.glb",
+      "format": "glb",
+      "defaultScale": 1,
+      "estimatedHeight": 4.425,
+      "instanced": true,
+      "distClass": "prop",
+      "drawDist": 200,
+      "lodDist": [
+        30,
+        80
+      ],
+      "collision": true,
+      "collisionShape": "cylinder",
+      "collisionSize": {
+        "x": 0.85,
+        "y": 3.8,
+        "z": 0.85
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": -0.31
+      },
+      "madeBy": "claude",
+      "tags": [
+        "мастер тп",
+        "телепорт",
+        "teleport hub",
+        "стимпанк",
+        "steampunk",
+        "glb",
+        "instanced",
+        "tp_lantern",
+        "кованый фонарь станции",
+        "forged iron station streetlamp",
+        "claude",
+        "blender",
+        "фонарь",
+        "свет",
+        "lamp",
+        "lantern"
+      ]
+    },
+    {
+      "id": "tp_cargo_crane",
+      "nameRu": "Погрузочный лебёдочный кран",
+      "nameEn": "Steampunk Loading Crane",
+      "category": "steampunk",
+      "file": "teleport/tp_cargo_crane.glb",
+      "format": "glb",
+      "defaultScale": 1,
+      "estimatedHeight": 6.071,
+      "instanced": true,
+      "distClass": "prop",
+      "drawDist": 220,
+      "lodDist": [
+        35,
+        90
+      ],
+      "collision": true,
+      "collisionShape": "box",
+      "collisionSize": {
+        "x": 2.3,
+        "y": 5.4,
+        "z": 3.2
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": -0.987
+      },
+      "madeBy": "claude",
+      "tags": [
+        "мастер тп",
+        "телепорт",
+        "teleport hub",
+        "стимпанк",
+        "steampunk",
+        "glb",
+        "instanced",
+        "tp_cargo_crane",
+        "погрузочный лебёдочный кран",
+        "steampunk loading crane",
+        "claude",
+        "blender",
+        "кран",
+        "лебёдка",
+        "груз",
+        "crane",
+        "winch"
+      ]
+    },
+    {
+      "id": "tp_notice_board",
+      "nameRu": "Стенд расписания телепортов",
+      "nameEn": "Teleport Schedule Notice Board",
+      "category": "props",
+      "file": "teleport/tp_notice_board.glb",
+      "format": "glb",
+      "defaultScale": 1,
+      "estimatedHeight": 3.33,
+      "instanced": true,
+      "distClass": "doodad",
+      "drawDist": 180,
+      "lodDist": [
+        28,
+        75
+      ],
+      "collision": true,
+      "collisionShape": "box",
+      "collisionSize": {
+        "x": 2.6,
+        "y": 2.7,
+        "z": 0.9
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": -0.072
+      },
+      "madeBy": "claude",
+      "tags": [
+        "мастер тп",
+        "телепорт",
+        "teleport hub",
+        "стимпанк",
+        "steampunk",
+        "glb",
+        "instanced",
+        "tp_notice_board",
+        "стенд расписания телепортов",
+        "teleport schedule notice board",
+        "claude",
+        "blender",
+        "стенд",
+        "расписание",
+        "notice",
+        "schedule",
+        "board"
+      ]
+    },
+    {
+      "id": "tp_luggage_cart",
+      "nameRu": "Перронная тележка с сундуками",
+      "nameEn": "Expedition Luggage Trolley",
+      "category": "transport",
+      "file": "teleport/tp_luggage_cart.glb",
+      "format": "glb",
+      "defaultScale": 1,
+      "estimatedHeight": 1.215,
+      "instanced": true,
+      "distClass": "doodad",
+      "drawDist": 160,
+      "lodDist": [
+        25,
+        65
+      ],
+      "collision": true,
+      "collisionShape": "box",
+      "collisionSize": {
+        "x": 2.3,
+        "y": 1.3,
+        "z": 1.4
+      },
+      "collisionOffset": {
+        "x": 0.082,
+        "y": 0,
+        "z": 0
+      },
+      "madeBy": "claude",
+      "tags": [
+        "мастер тп",
+        "телепорт",
+        "teleport hub",
+        "стимпанк",
+        "steampunk",
+        "glb",
+        "instanced",
+        "tp_luggage_cart",
+        "перронная тележка с сундуками",
+        "expedition luggage trolley",
+        "claude",
+        "blender",
+        "тележка",
+        "багаж",
+        "сундуки",
+        "luggage",
+        "cart"
+      ]
+    },
+    {
+      "id": "tp_steam_conduit",
+      "nameRu": "Паровая магистраль на опорах (8 м)",
+      "nameEn": "Dual Steam Supply Conduit (8m)",
+      "category": "steampunk",
+      "file": "teleport/tp_steam_conduit.glb",
+      "format": "glb",
+      "defaultScale": 1,
+      "estimatedHeight": 1.83,
+      "instanced": true,
+      "distClass": "prop",
+      "drawDist": 200,
+      "lodDist": [
+        32,
+        85
+      ],
+      "collision": true,
+      "collisionShape": "box",
+      "collisionSize": {
+        "x": 8,
+        "y": 1.3,
+        "z": 1.25
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "madeBy": "claude",
+      "tags": [
+        "мастер тп",
+        "телепорт",
+        "teleport hub",
+        "стимпанк",
+        "steampunk",
+        "glb",
+        "instanced",
+        "tp_steam_conduit",
+        "паровая магистраль на опорах (8 м)",
+        "dual steam supply conduit (8m)",
+        "claude",
+        "blender",
+        "труба",
+        "магистраль",
+        "пар",
+        "conduit",
+        "pipe"
+      ]
+    },
+    // /Зона Мастера Телепорта
     // Территория операторов: кит руин, Бастион с интерьером, Монумент Героя и CC0 пропсы лагеря.
     // Коллизии для многосоставных зданий (opt_bastion, opt_arch) ставит scripts/operators-territory/layout.js.
     {

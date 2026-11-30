@@ -28,7 +28,7 @@
       if (!rec) {
         let resolveFn = null;
         const promise = (typeof Promise !== 'undefined') ? new Promise(r => { resolveFn = r; }) : null;
-        rec = { promise, resolve: resolveFn || (() => {}), done: false };
+        rec = { promise, resolve: resolveFn || (() => { }), done: false };
         this._batchPromises.set(fileName, rec);
       }
       return rec;
@@ -115,6 +115,7 @@
 
     addInstance(p) {
       this.registerInstance(p);
+      this._foliageDirty = true;
       const fileName = this.getResolvedFileName(p);
       const batch = this.batches.get(fileName);
       if (batch) {
@@ -271,7 +272,7 @@
           const ch = JSON.parse(sessionStorage.getItem('ps_selected_char') || localStorage.getItem('ps_selected_char') || 'null');
           if (ch && ch.pos && isFinite(ch.pos.x) && isFinite(ch.pos.z)) playerPos = ch.pos;
           else if (ch && isFinite(ch.x) && isFinite(ch.z)) playerPos = { x: ch.x, z: ch.z };
-        } catch (_) {}
+        } catch (_) { }
       }
       if (!playerPos) playerPos = { x: 0, z: 0 };
       const ordered = Array.from(this.batches.values()).sort((a, b) => {
@@ -564,11 +565,19 @@
       const lod1Entries = [];
       const lod2Entries = [];
 
-      // LOD из файла: узлы <имя>_LOD1 / <имя>_LOD2 рядом с <имя>
-      // (scripts/operators-territory/build_kit.py). Тогда авто-упрощение не нужно.
+      // LOD из файла: узлы <имя>_LOD1 / <имя>_LOD2 рядом с базовым мешем <имя>
+      // (scripts/operators-territory/build_kit.py). Если в файле есть ТОЛЬКО _LOD1/_LOD2
+      // без базового LOD0-меша (например field_poppy_*_LOD2, matted_pratia_*_LOD1),
+      // считаем их основным уровнем LOD0, чтобы геометрия не пропадала.
       const LOD_NODE_RE = /_lod([12])$/i;
-      let hasFileLods = false;
-      fbxObj.traverse((c) => { if (c.isMesh && LOD_NODE_RE.test(c.name || '')) hasFileLods = true; });
+      let hasBaseMesh = false;
+      let hasLodSuffixMesh = false;
+      fbxObj.traverse((c) => {
+        if (!c.isMesh) return;
+        if (LOD_NODE_RE.test(c.name || '')) hasLodSuffixMesh = true;
+        else hasBaseMesh = true;
+      });
+      const hasFileLods = hasBaseMesh && hasLodSuffixMesh;
 
       fbxObj.traverse((child) => {
         if (!child.isMesh || !child.geometry) return;
@@ -612,35 +621,35 @@
 
         const mat = Array.isArray(child.material)
           ? child.material.map(m => {
-              if (!m) return m;
-              if (isSolidProp && !m.map?.isDataTexture && !m._hasCustomMat) {
-                return m; // already shared via _prepareLoadedFbx
-              }
-              const cl = m.clone();
-              cl.vertexColors = false;
-              cl.side = m.side;
-              cl.alphaTest = m.alphaTest;
-              cl.depthWrite = true;
-              cl.transparent = false;
-              delete cl._windShaderApplied;
-              if (cl.userData) delete cl.userData.hasWindShader;
-              setupCrownMat(cl);
-              return applyWind(m, cl);
-            })
+            if (!m) return m;
+            if (isSolidProp && !m.map?.isDataTexture && !m._hasCustomMat) {
+              return m; // already shared via _prepareLoadedFbx
+            }
+            const cl = m.clone();
+            cl.vertexColors = false;
+            cl.side = m.side;
+            cl.alphaTest = m.alphaTest;
+            cl.depthWrite = true;
+            cl.transparent = false;
+            delete cl._windShaderApplied;
+            if (cl.userData) delete cl.userData.hasWindShader;
+            setupCrownMat(cl);
+            return applyWind(m, cl);
+          })
           : (() => {
-              if (!child.material) return new THREE.MeshBasicMaterial();
-              if (isSolidProp) return child.material;
-              const cl = child.material.clone();
-              cl.vertexColors = false;
-              cl.side = child.material.side;
-              cl.alphaTest = child.material.alphaTest;
-              cl.depthWrite = true;
-              cl.transparent = false;
-              delete cl._windShaderApplied;
-              if (cl.userData) delete cl.userData.hasWindShader;
-              setupCrownMat(cl);
-              return applyWind(child.material, cl);
-            })();
+            if (!child.material) return new THREE.MeshBasicMaterial();
+            if (isSolidProp) return child.material;
+            const cl = child.material.clone();
+            cl.vertexColors = false;
+            cl.side = child.material.side;
+            cl.alphaTest = child.material.alphaTest;
+            cl.depthWrite = true;
+            cl.transparent = false;
+            delete cl._windShaderApplied;
+            if (cl.userData) delete cl.userData.hasWindShader;
+            setupCrownMat(cl);
+            return applyWind(child.material, cl);
+          })();
 
         if (fileLod >= 0) {
           (fileLod === 0 ? lod0Entries : (fileLod === 1 ? lod1Entries : lod2Entries)).push({
@@ -657,7 +666,7 @@
           instancedMesh: null
         });
 
-        const isBush =/bush|shrub|fern|reed|grass_bush/i.test(fName) || /bush|shrub|fern|reed|grass_bush/i.test(meshName);
+        const isBush = /bush|shrub|fern|reed|grass_bush/i.test(fName) || /bush|shrub|fern|reed|grass_bush/i.test(meshName);
         const vertCount = (bakedGeo.attributes.position && bakedGeo.attributes.position.count) || 0;
         const shouldPreserveGeometry = isTree || isSolidProp || isGroundcover || isBush || vertCount < 1200;
 
@@ -1096,7 +1105,7 @@
         this._warmupTimer = null;
         const g = this.game || window.game;
         if (g && g.renderer && g.camera && g.scene) {
-          this.warmupPipeline(g.renderer, g.camera, g.scene).catch(() => {});
+          this.warmupPipeline(g.renderer, g.camera, g.scene).catch(() => { });
         }
       }, 60);
     }
@@ -1142,7 +1151,7 @@
         try {
           if (typeof renderer.compileAsync === 'function') await renderer.compileAsync(im, cam, microScene);
           else if (typeof renderer.compile === 'function') renderer.compile(im, cam, microScene);
-        } catch (_) {}
+        } catch (_) { }
         microScene.remove(im);
         if (typeof im.dispose === 'function') im.dispose();
         await new Promise(r => requestAnimationFrame(r));
@@ -1279,7 +1288,7 @@
             loaded.needsUpdate = true;
             const g = this.game || window.game;
             if (g && g.renderer && typeof g.renderer.initTexture === 'function') {
-              try { g.renderer.initTexture(loaded); } catch (_) {}
+              try { g.renderer.initTexture(loaded); } catch (_) { }
             }
           }
           if (settleTex) { const fn = settleTex; settleTex = null; fn(loaded || null); }
@@ -1560,10 +1569,14 @@
     _cloneFbxModel(source) {
       if (!source) return null;
       const clone = source.clone(true);
+      let hasBaseMesh = false;
+      clone.traverse((c) => {
+        if (c.isMesh && !/_lod[12]$/i.test(c.name || '')) hasBaseMesh = true;
+      });
       clone.traverse((o) => {
         // Модель с LOD в файле, поставленная без instanced: рисуем только ближний
-        // ярус, иначе три LOD лягут друг на друга.
-        if (o.isMesh && /_lod[12]$/i.test(o.name || '')) {
+        // ярус, иначе три LOD лягут друг на друга (но не скрываем единственные _LOD1/_LOD2 без LOD0).
+        if (hasBaseMesh && o.isMesh && /_lod[12]$/i.test(o.name || '')) {
           o.visible = false;
           return;
         }
@@ -1625,7 +1638,7 @@
       const wantKey = p.editorKey || (wantId === 'volcano' || wantId === 'terrain_ground' ? wantId : null);
 
       if (wantKey === 'volcano' || wantId === 'volcano' || p.geoVerts === 11085 ||
-          (p.scale && p.scale.x > 100 && p.scale.z > 100 && wantKey !== 'mountains' && wantKey !== 'mountains_root')) {
+        (p.scale && p.scale.x > 100 && p.scale.z > 100 && wantKey !== 'mountains' && wantKey !== 'mountains_root')) {
         if (window.Volcano && window.Volcano.mesh) return window.Volcano.mesh;
         if (window.Volcano && window.Volcano.lod) return window.Volcano.lod;
         let vMesh = null;
@@ -1636,8 +1649,8 @@
         if (vMesh) return vMesh;
       }
       if (wantId === 'named_MountainsRoot' || wantKey === 'mountains_root' || wantId === 'mountains_root' ||
-          wantKey === 'mountains' || wantId === 'mountains' ||
-          (p.finger && String(p.finger).indexOf('mountains_root') !== -1)) {
+        wantKey === 'mountains' || wantId === 'mountains' ||
+        (p.finger && String(p.finger).indexOf('mountains_root') !== -1)) {
         if (window.Mountains && window.Mountains.root) return window.Mountains.root;
         let mRoot = null;
         this.scene.traverse(c => {
@@ -1658,7 +1671,7 @@
         if (tMesh) return tMesh;
       }
       if (wantKey === 'water' || wantId === 'water' || wantKey === 'water_root' ||
-          wantId === 'named_WaterRoot' || (wantId && String(wantId).indexOf('Water') !== -1 && p.meshType === 'scene_ref')) {
+        wantId === 'named_WaterRoot' || (wantId && String(wantId).indexOf('Water') !== -1 && p.meshType === 'scene_ref')) {
         if (window.WaterSystem && window.WaterSystem.mesh) return window.WaterSystem.mesh;
         if (window.WaterSystem && window.WaterSystem.root) return window.WaterSystem.root;
         let wMesh = null;
@@ -1933,7 +1946,7 @@
           if (window.PropsCollision && typeof window.PropsCollision.invalidate === 'function') {
             window.PropsCollision.invalidate();
           }
-        } catch (e) {}
+        } catch (e) { }
       }
 
       // NPC (высота с учётом террейна и проходимых полов пропсов)
@@ -2025,7 +2038,7 @@
         if (g && g.renderer && typeof g.renderer.initTexture === 'function' && this._sharedPropTextures) {
           this._sharedPropTextures.forEach((tex) => {
             if (tex && tex.image) {
-              try { g.renderer.initTexture(tex); } catch (_) {}
+              try { g.renderer.initTexture(tex); } catch (_) { }
             }
           });
         }
@@ -2041,7 +2054,7 @@
       try {
         if (window.game && window.game.editor && window.game.editor.enabled) return true;
         if (window.editor && window.editor.enabled) return true;
-      } catch (e) {}
+      } catch (e) { }
       return false;
     };
   }

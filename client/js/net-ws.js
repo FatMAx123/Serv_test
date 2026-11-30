@@ -2474,7 +2474,7 @@ class NetWS {
             : null;
           // L2 mob skill: monster skill ANIM (attack sheet) + skill effect on target.
           // NOT player-style blue cast circle under the mob (that's PC casting).
-          this.playMobAttackAnim(key);
+          this.playMobAttackAnim(key, true);
           if (rec) {
             rec.combatFaceT = 1.8;
             if (rec.sheetAnims && rec.sheetAnims.attack) {
@@ -3720,6 +3720,83 @@ class NetWS {
       return;
     }
 
+    const vis3d = (s.t === 'm' && s.mobId && window.MobModel && window.MobModel.has3DModel(s.mobId))
+      ? this._mobVisual(s.mobId)
+      : null;
+
+    if (vis3d && vis3d.model3d) {
+      const g = window.game;
+      const sc = (vis3d.scale != null && vis3d.scale > 0) ? vis3d.scale : (s.boss ? 6 : 1.35);
+      const initialY = (groundY != null) ? (groundY + 0.02) : 0;
+      const anchor = new THREE.Group();
+      anchor.name = 'mob3d_' + key;
+      anchor.position.set(s.x, initialY, s.z);
+      anchor.userData.remoteKey = key;
+      anchor.userData.mobId = s.mobId;
+      anchor.userData.originAtFeet = true;
+      anchor.userData.modelHeight = sc;
+      if (g && g.scene) g.scene.add(anchor);
+
+      const rank = this._resolveMobRank(s);
+      const tag = this._createMobNameTag(s, rank, initialY + sc + 0.42);
+      const mobName = s.name || this.mobDisplayName(s.mobId, s.mobId);
+      const holdSec = (vis3d.model3d.deathHoldSec != null ? vis3d.model3d.deathHoldSec : (vis3d.sheets && vis3d.sheets.deathHoldSec)) || 1.65;
+      const fadeSec = (vis3d.model3d.deathFadeSec != null ? vis3d.model3d.deathFadeSec : (vis3d.sheets && vis3d.sheets.deathFadeSec)) || 0.95;
+
+      const mobHandle = window.MobModel.createMobInstance(s.mobId, key, {
+        anchor,
+        baseScale: sc,
+        deathHoldSec: holdSec,
+        deathFadeSec: fadeSec
+      });
+
+      const rec = {
+        mesh: anchor, meshGroup: anchor, _mobModel: mobHandle,
+        sprite: null, shadow: null, nameTag: tag,
+        x: s.x, z: s.z, hp: s.hp, maxHp: s.maxHp,
+        effects: Array.isArray(s.effects) ? s.effects.slice() : [],
+        name: mobName, mobId: s.mobId,
+        mid: s.mid, pid: s.pid, type: s.t, boss: s.boss, flagged: s.flagged,
+        named: !!s.named,
+        champion: !!s.champion,
+        role: s.role || null,
+        rank,
+        level: (s.level != null && s.level > 0) ? s.level : 1,
+        title: s.title || null,
+        titleName: s.titleName || null,
+        titleColor: s.titleColor || null,
+        nameColor: s.nameColor || null,
+        aura: s.aura || null,
+        useSheets: false,
+        sheetAnims: null,
+        animName: 'idle',
+        animFrame: 0,
+        animTime: 0,
+        facing: (Math.random() * Math.PI * 2) - Math.PI,
+        _displayFacing: null,
+        _prevX: s.x,
+        _prevZ: s.z,
+        _hx: s.x,
+        _hz: s.z,
+        _hy: initialY,
+        _shy: shadowY,
+        baseScale: sc,
+        targetX: s.x,
+        targetZ: s.z,
+        lastServerX: s.x,
+        lastServerZ: s.z,
+        lastServerT: (typeof performance !== 'undefined' ? performance.now() : Date.now()),
+        vx: 0,
+        vz: 0,
+        isMoving: false,
+        extrapolateT: 0
+      };
+      anchor.rotation.y = rec.facing;
+      this.remote.set(key, rec);
+      if (rec.rank && rec.rank.id !== 'normal') this._setRankAura(rec, rec.rank);
+      return;
+    }
+
     const made = this.makeSprite(s, groundY, shadowY);
     const mobName = s.name || this.mobDisplayName(s.mobId, s.mobId);
     const rec = {
@@ -4024,7 +4101,11 @@ class NetWS {
         r._charModel.setMoving(true, mv.walking ? 'walk' : 'run');
       } else if (r.type === 'm' && !r.isDying) {
         this._faceFromWorldMove(r, dx, dz);
-        if (r.animName !== 'walk' && r.animName !== 'attack') this._setRemoteAnim(r, 'walk', true);
+        if (r._mobModel) {
+          r._mobModel.setMoving(true, Math.hypot(dx, dz));
+        } else if (r.animName !== 'walk' && r.animName !== 'attack') {
+          this._setRemoteAnim(r, 'walk', true);
+        }
       }
     }
   }
@@ -4053,7 +4134,11 @@ class NetWS {
         r._charModel.setFacing(r.facing);
       }
     } else if (r.type === 'm' && !r.isDying) {
-      if (r.animName !== 'idle' && r.animName !== 'attack') this._setRemoteAnim(r, 'idle', true);
+      if (r._mobModel) {
+        r._mobModel.setMoving(false, 0);
+      } else if (r.animName !== 'idle' && r.animName !== 'attack') {
+        this._setRemoteAnim(r, 'idle', true);
+      }
     }
   }
 
@@ -4199,8 +4284,11 @@ class NetWS {
     this._applyRemoteFacingUV(r);
   }
 
-  /** World Y for remote billboard center so feet rest on terrain. */
+  /** World Y for remote billboard center (or 3D feet) so feet rest on terrain. */
   _remoteFootY(r, groundY) {
+    if (r && (r._mobModel || (r.mesh && r.mesh.userData && r.mesh.userData.originAtFeet))) {
+      return groundY + 0.02;
+    }
     // Use height (scale.y / baseScale), not width — aspect must not lift/sink feet
     const sc = Math.abs((r && r.baseScale) || (r && r.sprite && r.sprite.scale.y) || 2.5);
     // THREE.Sprite origin = center; bottom ≈ -scale.y/2
@@ -4317,6 +4405,10 @@ class NetWS {
    */
   _faceFromWorldMove(r, dx, dz) {
     if (!r || (dx * dx + dz * dz) < 1e-12) return;
+    if (r._mobModel) {
+      r.facing = Math.atan2(dx, dz);
+      return;
+    }
     const cam = (window.game && (window.game.camera || window.game.cam)) || null;
     let side;
     if (cam && cam.matrixWorld && cam.matrixWorld.elements) {
@@ -4339,12 +4431,13 @@ class NetWS {
     else if (side < -1e-8) this._setRemoteFacing(r, -1);
   }
 
-  /** During attack: face local player (screen-relative). */
+  /** During attack: face local player (screen-relative or 3D yaw). */
   _faceRemoteTowardLocalPlayer(r) {
     const g = window.game;
-    if (!r || !r.sprite || !g || !g.player || !g.player.mesh) return;
+    const spObj = r && (r.meshGroup || r.sprite);
+    if (!spObj || !g || !g.player || !g.player.mesh) return;
     const pp = g.player.mesh.position;
-    const sp = r.sprite.position;
+    const sp = spObj.position;
     this._faceFromWorldMove(r, pp.x - sp.x, pp.z - sp.z);
   }
 
@@ -4452,12 +4545,17 @@ class NetWS {
   }
 
   /** Play attack sheet once (mob hit player / combat cue). */
-  playMobAttackAnim(key) {
+  playMobAttackAnim(key, isSkill) {
     const r = this.remote.get(key);
     if (!r || r.isDying) return;
     // Turn toward player for the strike + hold combat face a bit (circle-strafe)
     this._faceRemoteTowardLocalPlayer(r);
     r.combatFaceT = 1.4; // sec: keep facing player between swings
+    if (r._mobModel) {
+      r._mobModel.playAttack(!!isSkill);
+      r._mobAttackHold = 0.7;
+      return;
+    }
     if (!r.useSheets) return;
     this._setRemoteAnim(r, 'attack', true);
   }
@@ -4574,6 +4672,9 @@ class NetWS {
     }
 
     // Animated hit / crit on mob (player → mob). Skills already play skill VFX → light hit.
+    if (remD && remD._mobModel) {
+      remD._mobModel.playHitFlash(m.crit ? 1.2 : 0.85);
+    }
     if (window.SkillVFX && typeof window.SkillVFX.playCombatHit === 'function') {
       const hitTarget = remD || (isTargetOfPlayer ? g.player.target : null);
       if (hitTarget && (isLocalAttacker || isTargetOfPlayer)) {
@@ -4716,6 +4817,15 @@ class NetWS {
     };
 
     const startDeathAnim = () => {
+      if (r._mobModel) {
+        r._mobModel.playDeath(false);
+        const holdS = r._mobModel.deathHoldSec || 1.65;
+        const fadeS = r._mobModel.deathFadeSec || 0.95;
+        setTimeout(() => {
+          if (this.remote.has(key) && this.remote.get(key) === r) finish();
+        }, Math.round((holdS + fadeS + 0.12) * 1000));
+        return true;
+      }
       if (r.useSheets && r.sheetAnims && r.sheetAnims.death) {
         r.sheetAnims.death.fps = Math.min(r.sheetAnims.death.fps || 3, 3);
         if (r.deathHoldSec == null) r.deathHoldSec = 0.85;
@@ -4803,6 +4913,12 @@ class NetWS {
         if (typeof r._charModel.dispose === 'function') r._charModel.dispose();
       } catch (eCM) {}
       r._charModel = null;
+    }
+    if (r._mobModel) {
+      try {
+        if (typeof r._mobModel.dispose === 'function') r._mobModel.dispose();
+      } catch (eMM) {}
+      r._mobModel = null;
     }
     if (r.meshGroup && sc) {
       try { sc.remove(r.meshGroup); } catch (eG) {}
@@ -4970,6 +5086,52 @@ class NetWS {
     return mat;
   }
 
+  _resolveMobRank(s) {
+    const DB = window.MOB_DB;
+    return (DB && DB.rankOf)
+      ? DB.rankOf(s.mobId, {
+        role: s.role, boss: s.boss, named: s.named,
+        champion: s.champion, raid: s.role === 'raid'
+      })
+      : { id: s.boss ? 'boss' : 'normal', showDist: s.boss ? 94 : 38 };
+  }
+
+  _createMobNameTag(s, rank, yPos) {
+    const g = window.game;
+    const DB = window.MOB_DB;
+    if (!this._mobNameTexCache) this._mobNameTexCache = new Map();
+    const mName = s.name || this.mobDisplayName(s.mobId, s.mobId) || '?';
+    const rankId = (rank && rank.id) || 'normal';
+    const mobKey = `${s.mobId || mName}_${s.level || 1}_${rankId}_${s.role || ''}_${s.champion ? 1 : 0}`;
+    let ttex = this._mobNameTexCache.get(mobKey);
+    let isSharedMobMap = true;
+    if (!ttex) {
+      isSharedMobMap = false;
+      const tc = document.createElement('canvas');
+      this._paintMobName(tc, s, rank);
+      ttex = new THREE.CanvasTexture(tc);
+      ttex.generateMipmaps = false;
+      ttex.minFilter = THREE.LinearFilter;
+      ttex.magFilter = THREE.LinearFilter;
+      if (g && g.renderer && typeof g.renderer.initTexture === 'function') {
+        try { g.renderer.initTexture(ttex); } catch (e) {}
+      }
+      this._mobNameTexCache.set(mobKey, ttex);
+    }
+    const tag = new THREE.Sprite(new THREE.SpriteMaterial({
+      map: ttex, transparent: true, depthTest: false, depthWrite: false
+    }));
+    const scN = (DB && DB.nameplateScale) ? DB.nameplateScale(rank) : { x: 10.8, y: 1.95 };
+    tag.scale.set(scN.x, scN.y, 1);
+    tag.position.set(s.x, yPos, s.z);
+    tag.renderOrder = rankId === 'normal' ? 996 : 998;
+    tag.userData._ownsMaterial = true;
+    tag.userData._ownsMap = !isSharedMobMap;
+    tag.userData.rankId = rankId;
+    if (g && g.scene) g.scene.add(tag);
+    return tag;
+  }
+
   makeSprite(s, groundY, shadowY) {
     const g = window.game;
     const mats = this._sharedRemoteMats();
@@ -5015,43 +5177,10 @@ class NetWS {
     mat.premultipliedAlpha = false;
     sp.frustumCulled = true;
 
+    const rank = this._resolveMobRank(s);
     const DB = window.MOB_DB;
-    const rank = (DB && DB.rankOf)
-      ? DB.rankOf(s.mobId, {
-        role: s.role, boss: s.boss, named: s.named,
-        champion: s.champion, raid: s.role === 'raid'
-      })
-      : { id: s.boss ? 'boss' : 'normal', showDist: s.boss ? 94 : 38 };
-    if (!this._mobNameTexCache) this._mobNameTexCache = new Map();
-    const mName = s.name || this.mobDisplayName(s.mobId, s.mobId) || '?';
-    const rankId = rank.id || 'normal';
-    const mobKey = `${s.mobId || mName}_${s.level || 1}_${rankId}_${s.role || ''}_${s.champion ? 1 : 0}`;
-    let ttex = this._mobNameTexCache.get(mobKey);
-    let isSharedMobMap = true;
-    if (!ttex) {
-      isSharedMobMap = false;
-      const tc = document.createElement('canvas');
-      this._paintMobName(tc, s, rank);
-      ttex = new THREE.CanvasTexture(tc);
-      ttex.generateMipmaps = false;
-      ttex.minFilter = THREE.LinearFilter;
-      ttex.magFilter = THREE.LinearFilter;
-      if (g.renderer && typeof g.renderer.initTexture === 'function') {
-        try { g.renderer.initTexture(ttex); } catch (e) {}
-      }
-      this._mobNameTexCache.set(mobKey, ttex);
-    }
-    const tag = new THREE.Sprite(new THREE.SpriteMaterial({
-      map: ttex, transparent: true, depthTest: false, depthWrite: false
-    }));
     const scN = (DB && DB.nameplateScale) ? DB.nameplateScale(rank) : { x: 10.8, y: 1.95 };
-    tag.scale.set(scN.x, scN.y, 1);
-    tag.position.set(s.x, initialY + scN.y * 0.7 + 0.55, s.z);
-    tag.renderOrder = rank.id === 'normal' ? 996 : 998;
-    tag.userData._ownsMaterial = true;
-    tag.userData._ownsMap = !isSharedMobMap;
-    tag.userData.rankId = rank.id;
-    g.scene.add(tag);
+    const tag = this._createMobNameTag(s, rank, initialY + scN.y * 0.7 + 0.55);
     return { sp, sh, tag, baseScale: sc, rank, initialY };
   }
   _paintMobName(canvas, s, rank) {
@@ -5247,7 +5376,10 @@ class NetWS {
   posOf(key) {
     const r = this.remote.get(key);
     if (!r) return new THREE.Vector3();
-    if (r.meshGroup) return r.meshGroup.position.clone().add(new THREE.Vector3(0, 0.4, 0));
+    if (r.meshGroup) {
+      const yOff = (r.type === 'm') ? ((r.baseScale || 1.35) * 0.55) : 0.4;
+      return r.meshGroup.position.clone().add(new THREE.Vector3(0, yOff, 0));
+    }
     if (r.sprite) return r.sprite.position.clone();
     return new THREE.Vector3(r.x, 1.5, r.z);
   }
@@ -5336,7 +5468,31 @@ class NetWS {
       }
     });
   }
-  getEnemyMeshes() { const a = []; for (const [, r] of this.remote) if (r.type === 'm' && r.sprite) a.push(r.sprite); return a; }
+  getEnemyMeshes() {
+    const a = [];
+    for (const [, r] of this.remote) {
+      if (r.type === 'm' && r.sprite && !r._mobModel) a.push(r.sprite);
+    }
+    if (window.MobModel && typeof window.MobModel.getEnemyMeshes === 'function') {
+      const inst = window.MobModel.getEnemyMeshes();
+      for (let i = 0; i < inst.length; i++) a.push(inst[i]);
+    }
+    return a;
+  }
+
+  resolveEnemyHitKey(hit) {
+    if (!hit) return null;
+    if (window.MobModel && typeof window.MobModel.resolveEnemyHitKey === 'function') {
+      const k = window.MobModel.resolveEnemyHitKey(hit);
+      if (k != null) return k;
+    }
+    let p = hit.object;
+    while (p) {
+      if (p.userData && p.userData.remoteKey != null) return p.userData.remoteKey;
+      p = p.parent;
+    }
+    return null;
+  }
   getPlayerMeshes() {
     const a = [];
     for (const [, r] of this.remote) {
@@ -5627,12 +5783,25 @@ class NetWS {
         }
       } else if (r.type === 'm' && !r.isDying) {
         if (r.combatFaceT > 0) r.combatFaceT -= delta;
-        if (!farLod && (r.animName === 'attack' || r.combatFaceT > 0)) {
+        if (r._mobAttackHold > 0) r._mobAttackHold = Math.max(0, r._mobAttackHold - delta);
+        if (!farLod && (r.animName === 'attack' || r._mobAttackHold > 0 || r.combatFaceT > 0)) {
           this._faceRemoteTowardLocalPlayer(r);
         } else if (moving && ((r.vx && Math.abs(r.vx) > 0.01) || (r.vz && Math.abs(r.vz) > 0.01) || moveDist > 0.001)) {
           this._faceFromWorldMove(r, r.vx || moveDx, r.vz || moveDz);
         }
-        if (r.useSheets) {
+        if (r._mobModel) {
+          if (r._displayFacing == null) r._displayFacing = (typeof r.facing === 'number' ? r.facing : 0);
+          else if (typeof r.facing === 'number') {
+            let diff = (r.facing - r._displayFacing) % (Math.PI * 2);
+            if (diff < -Math.PI) diff += Math.PI * 2;
+            else if (diff > Math.PI) diff -= Math.PI * 2;
+            r._displayFacing += diff * Math.min(1.0, delta * 12.0);
+          }
+          obj.rotation.y = r._displayFacing;
+          const moveSpd = (r.vx || r.vz) ? Math.hypot(r.vx || 0, r.vz || 0) : (delta > 0 ? moveDist / delta : 0);
+          r._mobModel.setMoving(moving, moveSpd);
+          r._mobModel.setSelected(isTarget);
+        } else if (r.useSheets) {
           if (farLod) {
             if (r.animName !== 'idle') this._setRemoteAnim(r, 'idle', true);
             r.animFrame = 0;
@@ -5709,7 +5878,9 @@ class NetWS {
           r.nameTag.position.z = obj.position.z;
           const head = (r.type === 'p')
             ? (obj.position.y + (r.isStressBot ? 1.95 : 1.15))
-            : (obj.position.y + Math.abs(r.sprite ? r.sprite.scale.y : 2.5) * 0.5);
+            : (r._mobModel
+              ? (obj.position.y + Math.abs(r.baseScale || 1.35) * ((obj.scale && obj.scale.y) || 1))
+              : (obj.position.y + Math.abs(r.sprite ? r.sprite.scale.y : 2.5) * 0.5));
           const lift = (r.rank && r.rank.id !== 'normal') ? 0.62 : 0.42;
           r.nameTag.position.y = head + lift;
           const cam = g.camera || g.cam;
@@ -5771,6 +5942,9 @@ class NetWS {
       this.intentMove(g.player.mesh.position.x, g.player.mesh.position.z);
     }
     this._reconcile(delta);
+    if (window.MobModel && typeof window.MobModel.syncAll === 'function') {
+      window.MobModel.syncAll(delta, g ? (g.camera || g.cam) : null, g ? g.scene : null);
+    }
   }
 
   // ============================================================

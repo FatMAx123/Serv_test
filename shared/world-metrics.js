@@ -92,29 +92,29 @@
   // РЕКИ / ДОРОГИ — исходные полилинии (до bake/калибровки арта)
   var RIVERS = [
     // главная река: север -> мост -> запад от деревни -> юг к гавани
-    [[0.41,0.06],[0.40,0.14],[0.39,0.22],[0.37,0.30],[0.36,0.36],[0.37,0.42],[0.36,0.50],[0.37,0.58],[0.40,0.66],[0.43,0.74],[0.45,0.82]],
+    [[0.41, 0.06], [0.40, 0.14], [0.39, 0.22], [0.37, 0.30], [0.36, 0.36], [0.37, 0.42], [0.36, 0.50], [0.37, 0.58], [0.40, 0.66], [0.43, 0.74], [0.45, 0.82]],
     // восточная ветка: центр -> SE -> водопад у руин
-    [[0.50,0.46],[0.55,0.52],[0.60,0.58],[0.66,0.64],[0.72,0.70],[0.76,0.76]]
+    [[0.50, 0.46], [0.55, 0.52], [0.60, 0.58], [0.66, 0.64], [0.72, 0.70], [0.76, 0.76]]
   ];
   var ROADS = [
     // гавань -> деревня
-    [[0.50,0.86],[0.49,0.78],[0.48,0.70],[0.475,0.62],[0.475,0.55],[0.475,0.49]],
+    [[0.50, 0.86], [0.49, 0.78], [0.48, 0.70], [0.475, 0.62], [0.475, 0.55], [0.475, 0.49]],
     // кольцо вокруг деревни
-    [[0.475,0.40],[0.52,0.42],[0.55,0.445],[0.52,0.475],[0.475,0.49],[0.43,0.475],[0.40,0.445],[0.43,0.42],[0.475,0.40]],
+    [[0.475, 0.40], [0.52, 0.42], [0.55, 0.445], [0.52, 0.475], [0.475, 0.49], [0.43, 0.475], [0.40, 0.445], [0.43, 0.42], [0.475, 0.40]],
     // деревня -> N (Obelisk / Northern Wasteland)
-    [[0.475,0.40],[0.49,0.30],[0.50,0.20],[0.50,0.12],[0.40,0.10],[0.33,0.09]],
+    [[0.475, 0.40], [0.49, 0.30], [0.50, 0.20], [0.50, 0.12], [0.40, 0.10], [0.33, 0.09]],
     // деревня -> NE (Gray Rock / Orc Barracks)
-    [[0.52,0.42],[0.60,0.34],[0.68,0.24],[0.68,0.11],[0.78,0.14],[0.85,0.16]],
+    [[0.52, 0.42], [0.60, 0.34], [0.68, 0.24], [0.68, 0.11], [0.78, 0.14], [0.85, 0.16]],
     // деревня -> E (Elven Ruins)
-    [[0.55,0.445],[0.64,0.44],[0.74,0.44],[0.82,0.40],[0.87,0.36]],
+    [[0.55, 0.445], [0.64, 0.44], [0.74, 0.44], [0.82, 0.40], [0.87, 0.36]],
     // деревня -> W (Cruma / Western Terr)
-    [[0.40,0.445],[0.32,0.46],[0.22,0.47],[0.12,0.40],[0.07,0.28]],
+    [[0.40, 0.445], [0.32, 0.46], [0.22, 0.47], [0.12, 0.40], [0.07, 0.28]],
     // деревня -> NW (Plains of Lizardmen / Cliff)
-    [[0.43,0.42],[0.36,0.34],[0.30,0.22],[0.28,0.19],[0.18,0.12],[0.12,0.06]],
+    [[0.43, 0.42], [0.36, 0.34], [0.30, 0.22], [0.28, 0.19], [0.18, 0.12], [0.12, 0.06]],
     // деревня/Hall of Fighters -> SE (Elven Ruins)
-    [[0.52,0.54],[0.58,0.565],[0.66,0.58],[0.74,0.54]],
+    [[0.52, 0.54], [0.58, 0.565], [0.66, 0.58], [0.74, 0.54]],
     // гавань -> SE (Elven Ruins)
-    [[0.49,0.78],[0.60,0.72],[0.68,0.66],[0.76,0.58]]
+    [[0.49, 0.78], [0.60, 0.72], [0.68, 0.66], [0.76, 0.58]]
   ];
   var LAKES = [
     { u: 0.235, v: 0.61, r: 0.022 },
@@ -240,204 +240,347 @@
   };
 
   var CITY_NPCS = [
-    { id:'guard_n', name:'Страж-Автомат N-1', title:'Охрана Северных ворот', type:'guard', np:[0.4859,0.3907], color:0x88aaff, scale:2.4, sprite:{body:'#5566aa',eyes:'#aaccff',heavy:true}, quests:['side_steel_limit','party_04_fog_beyond'], dialogue:{idle:[
-      'Сканирую контур... Давление в норме. На полигоне держи оружие на взводе: одичавшие механизмы не подают предупредительных гудков.',
-      'Северный створ чист. Но за внешним валом земля дрожит от поступных машин. Не зевай, оператор.'
-    ]} },
-    { id:'guard_s', name:'Страж-Автомат S-1', title:'Охрана Южных ворот', type:'guard', np:[0.5073,0.5624], color:0x88aaff, scale:2.4, sprite:{body:'#5566aa',eyes:'#aaccff',heavy:true}, sheet:{json:'assets/npc/11_guard_s_idle.json?v=anim-48-v3',image:'assets/npc/11_guard_s_idle.webp?v=anim-48-v3',fps:12}, dialogue:{idle:[
-      'В черте города оружие на блокиратор. За воротами начинаются Холмы Астарда — там законы Синдиката уступают силе пара.',
-      'Южный тракт открыт. Следи за манометром: соленый морской бриз с побережья быстро остужает незащищенные теплообменники.'
-    ]} },
-    { id:'guard_w', name:'Страж-Автомат W-1', title:'Охрана Западных ворот', type:'guard', np:[0.3926,0.4828], color:0x88aaff, scale:2.4, sprite:{body:'#5566aa',eyes:'#aaccff',heavy:true}, quests:['side_western_patrol'], dialogue:{idle:[
-      'Западный каньон штормит ржавой пылью. Если идешь на Свалку один — проверь аварийный клапан. Одиночек тамошние дробильщики перемалывают на лом без пауз.',
-      'Слышишь тяжелый скрежет за скалами? Это прессы утрамбовывают шлак. Не суйся в зону дробления без надежного напарника.'
-    ]} },
-    { id:'guard_e', name:'Страж-Автомат E-1', title:'Охрана Восточной стены', type:'guard', np:[0.5577,0.5068], color:0x88aaff, scale:2.4, sprite:{body:'#5566aa',eyes:'#aaccff',heavy:true}, dialogue:{idle:[
-      'Восточная стена прикрывает турбинный комплекс. Снизу доносится звон стали — бойцы на Арене Котла снова проверяют клинки на излом.',
-      'Пар из клапанов обжигает забрало, но сектор надежен. Боевые искры здесь норма — восток всегда кипит энергией.'
-    ]} },
-    { id:'gilbert', name:'Инспектор Гилберт', title:'Главный Инспектор', type:'quest', np:[0.4762,0.4235], color:0xffaa44, scale:2.5, sprite:{body:'#aa6622',accent:'#664411',eyes:'#ffdd44',heavy:true}, sheet:{json:'assets/npc/gilbert_idle.json?v=gilbert-anim-1',image:'assets/npc/gilbert_idle.webp?v=gilbert-anim-1',fps:8.4,portrait:'assets/npc/gilbert_icon.webp?v=icon-3'}, portrait:'assets/npc/gilbert_icon.webp?v=icon-3', quests:['main_02_perimeter','main_04_certification','daily_scrapper_hunt','side_gilbert_watch','bounty_scrap_tyrant','bounty_press_hammer','bounty_boiler_sovereign','side_rezdiq_orders','repeatable_cable_raiders','party_01_friendly_fire'], dialogue:{idle:[
-      'Остров стонет под весом ржавчины. Слышишь этот мерный гул?',
-      'Дисциплина — не выбор. Это единственный способ выжить среди пара и шестерен.',
-      'Каждый винтик должен быть на своем месте. Готовься к исполнению долга.'
-    ]} },
-    { id:'bot_01', name:'Бот-01', title:'Дрон-помощник', type:'quest', np:[0.4783,0.4769], color:0x44ff44, scale:1.2, sprite:{body:'#44aa44',eyes:'#ffffff',flying:true}, quests:['main_01_welcome','side_astard_survey','story_01_false_note'], dialogue:{idle:[
-      'Пип-боп! Площадь Котла приветствует нового жителя. Диагностика завершена: пульс стабилен, винтики на месте.',
-      'Служебная заметка: скрип в шарнирах лечится свежей смазкой, а не ударом молота. Загляни к Милли на рынок!',
-      'Ошибка 404: Страх не обнаружен. Превосходный показатель для службы на Острове.'
-    ]} },
-    { id:'guide_k9', name:'Гид-Дрон К-9', title:'Справочный терминал', type:'quest', np:[0.4741,0.4769], color:0x44ddff, scale:1.4, sprite:{body:'#3399bb',eyes:'#ccffff',flying:true}, quests:['side_audio_log_01'], dialogue:{idle:[
-      'Справочный модуль активен. На севере вас ждут Инспекторат и Ратуша, на западе стучат молоты кузниц, на востоке гудят лаборатории инженеров.',
-      'Ищете снаряжение? Торговые ряды развернуты на юге. Склады снабжения — у северо-западного бастиона.',
-      'Желаете испытать мастерство в честном бою? Песок Арены Котла ждет храбрецов в юго-восточном секторе.'
-    ]} },
-    { id:'smith_kran', name:'Кузнец-Сборщик Кран', title:'Паровой Горн · заточка и разборка', type:'craft', np:[0.4215,0.4748],
+    {
+      id: 'guard_n', name: 'Страж-Автомат N-1', title: 'Охрана Северных ворот', type: 'guard', np: [0.4859, 0.3907], color: 0x88aaff, scale: 2.4, sprite: { body: '#5566aa', eyes: '#aaccff', heavy: true }, quests: ['side_steel_limit', 'party_04_fog_beyond'], dialogue: {
+        idle: [
+          'Сканирую контур... Давление в норме. На полигоне держи оружие на взводе: одичавшие механизмы не подают предупредительных гудков.',
+          'Северный створ чист. Но за внешним валом земля дрожит от поступных машин. Не зевай, оператор.'
+        ]
+      }
+    },
+    {
+      id: 'guard_s', name: 'Страж-Автомат S-1', title: 'Охрана Южных ворот', type: 'guard', np: [0.5073, 0.5624], color: 0x88aaff, scale: 2.4, sprite: { body: '#5566aa', eyes: '#aaccff', heavy: true }, sheet: { json: 'assets/npc/11_guard_s_idle.json?v=anim-48-v3', image: 'assets/npc/11_guard_s_idle.webp?v=anim-48-v3', fps: 12 }, dialogue: {
+        idle: [
+          'В черте города оружие на блокиратор. За воротами начинаются Холмы Астарда — там законы Синдиката уступают силе пара.',
+          'Южный тракт открыт. Следи за манометром: соленый морской бриз с побережья быстро остужает незащищенные теплообменники.'
+        ]
+      }
+    },
+    {
+      id: 'guard_w', name: 'Страж-Автомат W-1', title: 'Охрана Западных ворот', type: 'guard', np: [0.3926, 0.4828], color: 0x88aaff, scale: 2.4, sprite: { body: '#5566aa', eyes: '#aaccff', heavy: true }, quests: ['side_western_patrol'], dialogue: {
+        idle: [
+          'Западный каньон штормит ржавой пылью. Если идешь на Свалку один — проверь аварийный клапан. Одиночек тамошние дробильщики перемалывают на лом без пауз.',
+          'Слышишь тяжелый скрежет за скалами? Это прессы утрамбовывают шлак. Не суйся в зону дробления без надежного напарника.'
+        ]
+      }
+    },
+    {
+      id: 'guard_e', name: 'Страж-Автомат E-1', title: 'Охрана Восточной стены', type: 'guard', np: [0.5577, 0.5068], color: 0x88aaff, scale: 2.4, sprite: { body: '#5566aa', eyes: '#aaccff', heavy: true }, dialogue: {
+        idle: [
+          'Восточная стена прикрывает турбинный комплекс. Снизу доносится звон стали — бойцы на Арене Котла снова проверяют клинки на излом.',
+          'Пар из клапанов обжигает забрало, но сектор надежен. Боевые искры здесь норма — восток всегда кипит энергией.'
+        ]
+      }
+    },
+    {
+      id: 'gilbert', name: 'Инспектор Гилберт', title: 'Главный Инспектор', type: 'quest', np: [0.4762, 0.4235], color: 0xffaa44, scale: 2.5, sprite: { body: '#aa6622', accent: '#664411', eyes: '#ffdd44', heavy: true }, sheet: { json: 'assets/npc/gilbert_idle.json?v=gilbert-anim-1', image: 'assets/npc/gilbert_idle.webp?v=gilbert-anim-1', fps: 8.4, portrait: 'assets/npc/gilbert_icon.webp?v=icon-3' }, portrait: 'assets/npc/gilbert_icon.webp?v=icon-3', quests: ['main_02_perimeter', 'main_04_certification', 'daily_scrapper_hunt', 'side_gilbert_watch', 'bounty_scrap_tyrant', 'bounty_press_hammer', 'bounty_boiler_sovereign', 'side_rezdiq_orders', 'repeatable_cable_raiders', 'party_01_friendly_fire'], dialogue: {
+        idle: [
+          'Остров стонет под весом ржавчины. Слышишь этот мерный гул?',
+          'Дисциплина — не выбор. Это единственный способ выжить среди пара и шестерен.',
+          'Каждый винтик должен быть на своем месте. Готовься к исполнению долга.'
+        ]
+      }
+    },
+    {
+      id: 'bot_01', name: 'Бот-01', title: 'Дрон-помощник', type: 'quest', np: [0.4783, 0.4769], color: 0x44ff44, scale: 1.2, sprite: { body: '#44aa44', eyes: '#ffffff', flying: true }, quests: ['main_01_welcome', 'side_astard_survey', 'story_01_false_note'], dialogue: {
+        idle: [
+          'Пип-боп! Площадь Котла приветствует нового жителя. Диагностика завершена: пульс стабилен, винтики на месте.',
+          'Служебная заметка: скрип в шарнирах лечится свежей смазкой, а не ударом молота. Загляни к Милли на рынок!',
+          'Ошибка 404: Страх не обнаружен. Превосходный показатель для службы на Острове.'
+        ]
+      }
+    },
+    {
+      id: 'guide_k9', name: 'Гид-Дрон К-9', title: 'Справочный терминал', type: 'quest', np: [0.4741, 0.4769], color: 0x44ddff, scale: 1.4, sprite: { body: '#3399bb', eyes: '#ccffff', flying: true }, quests: ['side_audio_log_01'], dialogue: {
+        idle: [
+          'Справочный модуль активен. На севере вас ждут Инспекторат и Ратуша, на западе стучат молоты кузниц, на востоке гудят лаборатории инженеров.',
+          'Ищете снаряжение? Торговые ряды развернуты на юге. Склады снабжения — у северо-западного бастиона.',
+          'Желаете испытать мастерство в честном бою? Песок Арены Котла ждет храбрецов в юго-восточном секторе.'
+        ]
+      }
+    },
+    {
+      id: 'smith_kran', name: 'Кузнец-Сборщик Кран', title: 'Паровой Горн · заточка и разборка', type: 'craft', np: [0.4215, 0.4748],
       // Паровой Горн: NPC-крафтер для всех, когда нет Мастеровых (дорого, чертёж сгорает, шанс ≤50%)
-      forge: true, color:0xff8844, scale:2.3, sprite:{body:'#aa5522',accent:'#663311',eyes:'#ffaa44',heavy:true}, quests:['side_cruna_forges'], dialogue:{idle:[
-      'Металл не терпит суеты. Поддашь давления выше меры — клинок треснет в тисках. Сделаешь расчет точно — поющей стали сносу не будет.',
-      'Слышишь, как звенит наковальня? Настоящая заточка познается по звону. Доставай усилители, проверим твое железо на стойкость.',
-      'Паровой Горн соберёт по твоему чертежу и без Мастерового. Только чертёж сгорит в топке, половина заготовок уйдёт в брак, а за жар я беру втридорога. Цех сделает дешевле.'
-    ]} },
-    { id:'trader_vex', name:'Оружейник Векс', title:'Торговец оружием', type:'shop', np:[0.4274,0.4673], color:0xff6644, scale:2.1, sprite:{body:'#994422',accent:'#552211',eyes:'#ffcc88'}, quests:['side_vex_scrap','repeatable_heavy_nodes','story_02_scrap_rhythm'],
+      forge: true, color: 0xff8844, scale: 2.3, sprite: { body: '#aa5522', accent: '#663311', eyes: '#ffaa44', heavy: true }, quests: ['side_cruna_forges'], dialogue: {
+        idle: [
+          'Металл не терпит суеты. Поддашь давления выше меры — клинок треснет в тисках. Сделаешь расчет точно — поющей стали сносу не будет.',
+          'Слышишь, как звенит наковальня? Настоящая заточка познается по звону. Доставай усилители, проверим твое железо на стойкость.',
+          'Паровой Горн соберёт по твоему чертежу и без Мастерового. Только чертёж сгорит в топке, половина заготовок уйдёт в брак, а за жар я беру втридорога. Цех сделает дешевле.'
+        ]
+      }
+    },
+    {
+      id: 'trader_vex', name: 'Оружейник Векс', title: 'Торговец оружием', type: 'shop', np: [0.4274, 0.4673], color: 0xff6644, scale: 2.1, sprite: { body: '#994422', accent: '#552211', eyes: '#ffcc88' }, quests: ['side_vex_scrap', 'repeatable_heavy_nodes', 'story_02_scrap_rhythm'],
       // Векс — основатель Вольной Гильдии Ремесленников: обучает Мастеровых и их профессии
-      trainerClasses:['craftsman','salvager','boiler_smith'],
-      shop:[
+      trainerClasses: ['craftsman', 'salvager', 'boiler_smith'],
+      shop: [
         // Оператор 1–20 (Исключительно No-Grade оружие: Audit 38)
-        'operator_hammer_low','short_sword','mage_dagger','copper_pipe',
-        'long_sword','iron_hammer','dirk','spring_bow',
-        'bastard_sword','steam_hammer','assassin_knife','composite_bow',
+        'operator_hammer_low', 'short_sword', 'mage_dagger', 'copper_pipe',
+        'long_sword', 'iron_hammer', 'dirk', 'spring_bow',
+        'bastard_sword', 'steam_hammer', 'assassin_knife', 'composite_bow',
         // Инженер 1–20 (Исключительно No-Grade оружие: Audit 38)
-        'apprentice_wand','willow_coil','cedar_manifold','mage_staff','crucifix_blood','voodoo_doll'
+        'apprentice_wand', 'willow_coil', 'cedar_manifold', 'mage_staff', 'crucifix_blood', 'voodoo_doll'
       ],
-      dialogue:{idle:[
-        'Взгляни на баланс этих молотов и клинков. Каждый эфес и ствол подогнаны вручную: ни заусенца на рукояти, ни люфта в поршнях.',
-        'Добротную рабочую сталь найдешь на моих стойках. А вот реликтовые образцы Создателей... за ними придется поохотиться на древних гигантов в пустошах.'
-      ]} },
-    { id:'trader_dora', name:'Бронник Дора', title:'Торговец бронёй', type:'shop', np:[0.4274,0.4737], color:0xffaa66, scale:2.1, sprite:{body:'#996633',accent:'#553311',eyes:'#ffddaa'}, quests:['main_04_certification_craft','repair_02_window_zero','story_05_boiler_silence'], shop:[
-      // Исключительно No-Grade броня и щиты (Audit 38: D-ранг только крафт/дроп)
-      'circuit_robe_jacket','circuit_robe_pants',
-      'engineer_jacket_low','engineer_pants_low',
-      'devotion_jacket','devotion_pants',
-      'worker_overalls',
-      'wooden_breastplate','wooden_gaiters','wooden_helmet',
-      'leather_armor','leather_pants','leather_vest',
-      'copper_chainmail','copper_chainmail_gaiters','iron_helmet',
-      'bone_breastplate','bone_gaiters',
-      'ring_mail_breastplate','ring_mail_gaiters','ring_mail_boots','ring_mail_gloves',
-      'operator_gauntlets_low','goggles','leather_cap','leather_gloves','work_boots','copper_shield','copper_plate','steam_helmet','steam_boots','copper_earring','coral_earring'
-    ], dialogue:{idle:[
-      'Добротная кираса должна держать не только удар кувалды, но и струю перегретого пара. Примеряй, проверяй клепки — в моей броне вернешься из похода на своих двоих.',
-      'Легкие стеганые куртки для маневра или тяжелые литые латы? Выбирай с расчетом: броня — это граница между жизнью и утилизацией.'
-    ]} },
-    { id:'milly', name:'Торговец Милли', title:'Лавка площади (grocery)', type:'shop', np:[0.4698,0.5346], color:0xff44aa, scale:2.0, sprite:{body:'#aa3366',accent:'#662244',eyes:'#ffaacc'}, quests:['side_milly_parts','side_harbor_courier'], shop:['synthetic_oil','pressure_canister','wooden_arrow','iron_arrow','scroll_escape','scroll_resurrection','antidote','bandage','potion_alacrity','potion_wind_walk','emergency_repair_kit','high_pressure_tank','soulshot_no_grade','soulshot_d','spiritshot_no_grade','spiritshot_d','blessed_spiritshot_no_grade','blessed_spiritshot_d','pressure_amplifier','pressure_amplifier_d','blessed_pressure_amplifier','armor_pressure_amplifier','armor_pressure_amplifier_d','blessed_armor_pressure_amplifier','gear_fragment','copper_cable','iron_scrap','steam_valve','piston_ring','spark_plug'], dialogue:{idle:[
-      'О, новый клиент! Или доброволец для проверки конденсаторов? Шучу-шучу! У меня лучшее очищенное масло и оружейные заряды на всем рынке.',
-      'Не трогай вон тот синий тумблер! А, ладно, трогай... предохранитель вроде держал. Тебе соулшотов для боя отсыпать или запасных канистр?',
-      'Шестерни вертятся, клапаны свистят, поставки идут по плану. Запасайся припасами, пока реактор не чихнул!'
-    ]} },
-    { id:'grocer_spark', name:'Кладовщица Искра', title:'Лавка инженеров', type:'shop', np:[0.4826,0.5346], color:0x88ccff, scale:2.0, sprite:{body:'#4477aa',accent:'#223355',eyes:'#cceeff'}, quests:['side_spark_gardens','side_chem_leak','party_02_green_fog'], shop:['engineer_emitter_low','engineer_nano_bracelet','synthetic_oil','copper_cable','steam_valve','piston_ring','spark_plug','gear_fragment','iron_scrap','pressure_canister'], dialogue:{idle:[
-      'Тонкая механика требует уважения. Один заклинивший клапан или оплавленный провод — и паровая магистраль встанет намертво. Что нужно для сборки?',
-      'У меня есть редкие кабели, клапаны и прокладки из Затерянных Садов. Неси их Мастеровому — вещь, собранная в Цеху, никогда не подведет в бою.'
-    ]} },
-    { id:'intendant_rid', name:'Интендант Рид', title:'Снабжение операторов', type:'shop', np:[0.4274,0.4812], color:0xcc8844, scale:2.1, sprite:{body:'#885522',accent:'#442211',eyes:'#ffcc88',heavy:true}, quests:['repeatable_rezdiq_tags','story_03_monument_list'], shop:['operator_hammer_low','operator_compressor_low','operator_bracers_low','iron_hammer','copper_pipe','emergency_repair_kit','soulshot_no_grade','soulshot_d','wooden_breastplate','wooden_gaiters','leather_armor','leather_pants','leather_vest','copper_chainmail','copper_chainmail_gaiters','work_boots','copper_shield','operator_gauntlets_low','wooden_arrow','iron_arrow'], dialogue:{idle:[
-      'Каждому новобранцу — уставной молот и комплект брони. Покажи мне мозоли на ладонях, боец: здесь уважают тех, кто умеет работать инструментом.',
-      'Порядок в снаряжении — порядок в бою. Проверь затяжку ремней и запас выстрелов перед тем, как переступить порог ворот.'
-    ]} },
-    { id:'archivist_skrip', name:'Архивариус Скрип', title:'Чертежи и схемы', type:'quest', np:[0.5202,0.4689], color:0xddaa44, scale:2.0, sprite:{body:'#887722',accent:'#443311',eyes:'#ffeeaa'}, quests:['main_07_field_memory','path_to_constructor'], dialogue:{idle:[
-      'Знание — это чертеж, воплощенный в металле. Пока дилетанты крутят гайки наугад, мудрый мастер читает схемы и постигает законы пара.',
-      'Технологические карты Первой Эпохи не продаются — их вынимают из корпусов машин. Больше всех находит Мастеровой, что умеет вскрывать узлы.'
-    ]} },
-    { id:'instructor_thorn', name:'Мастер-Инструктор Торн', title:'Тренер бойцов', type:'trainer', np:[0.5202,0.4807], color:0x66dd66, scale:2.4, sprite:{body:'#338833',accent:'#225522',eyes:'#aaffaa',heavy:true}, quests:['path_to_constructor'],
-      dialogue:{idle:[
-        'Я обучал бойцов еще тогда, когда этот город только учился держать удар. Сила оператора — в выверенном гидроударе и дисциплине брони.',
-        'Боевой опыт преобразуется в мастерство. Покажи мне, чему научили тебя схватки в пустошах, и я открою новые приемы твоей боевой профессии.'
-      ], trainer:[
-        'Изучай каталог приемов передовой. Каждое умение требует выдержки, прокачки сервоприводов и надетого нагнетателя или наручей.',
-        'Не хватает SP для нового ранга? Сражайся с равными соперниками — в упорном бою боевое мастерство оттачивается быстрее всего.'
-      ]},
-      trainerClasses:['operator','mechanic','destroyer','gunner',
-        'repair_engineer','boiler_guardian','demolitionist','steam_berserker','pneumatic_sniper','artillery_engineer']
+      dialogue: {
+        idle: [
+          'Взгляни на баланс этих молотов и клинков. Каждый эфес и ствол подогнаны вручную: ни заусенца на рукояти, ни люфта в поршнях.',
+          'Добротную рабочую сталь найдешь на моих стойках. А вот реликтовые образцы Создателей... за ними придется поохотиться на древних гигантов в пустошах.'
+        ]
+      }
     },
-    { id:'magister_baulro', name:'Магистр Контура Баульро', title:'Тренер инженеров', type:'trainer', np:[0.4890,0.4290], color:0x44aaff, scale:2.3, sprite:{body:'#225599',accent:'#113366',eyes:'#88ddff'},
-      dialogue:{idle:[
-        'Контур не прощает погрешностей в расчетах. Сила инженера — в резонансе схем, контроле давления пара и точности команд для нанитов.',
-        'Школа Инженеров хранит чертежи и формулы Первого Котла. Накопи достаточный опыт (SP) — и я открою тебе новые контурные алгоритмы.'
-      ], trainer:[
-        'Выбирай схему для калибровки. Каждое умение требует стабильной несущей частоты резонатора или связи роя нано-браслетов.',
-        'Теория мертва без практики. Испытай импульсы на дефектных автоматонах в пустошах — и возвращайся за новыми формулами.'
-      ]},
-      trainerClasses:['engineer','constructor','technomancer',
-        'pressure_sorcerer','machine_warlock','circuit_necro','overhaul_master','protocol_prophet']
+    {
+      id: 'trader_dora', name: 'Бронник Дора', title: 'Торговец бронёй', type: 'shop', np: [0.4274, 0.4737], color: 0xffaa66, scale: 2.1, sprite: { body: '#996633', accent: '#553311', eyes: '#ffddaa' }, quests: ['main_04_certification_craft', 'repair_02_window_zero', 'story_05_boiler_silence'], shop: [
+        // Исключительно No-Grade броня и щиты (Audit 38: D-ранг только крафт/дроп)
+        'circuit_robe_jacket', 'circuit_robe_pants',
+        'engineer_jacket_low', 'engineer_pants_low',
+        'devotion_jacket', 'devotion_pants',
+        'worker_overalls',
+        'wooden_breastplate', 'wooden_gaiters', 'wooden_helmet',
+        'leather_armor', 'leather_pants', 'leather_vest',
+        'copper_chainmail', 'copper_chainmail_gaiters', 'iron_helmet',
+        'bone_breastplate', 'bone_gaiters',
+        'ring_mail_breastplate', 'ring_mail_gaiters', 'ring_mail_boots', 'ring_mail_gloves',
+        'operator_gauntlets_low', 'goggles', 'leather_cap', 'leather_gloves', 'work_boots', 'copper_shield', 'copper_plate', 'steam_helmet', 'steam_boots', 'copper_earring', 'coral_earring'
+      ], dialogue: {
+        idle: [
+          'Добротная кираса должна держать не только удар кувалды, но и струю перегретого пара. Примеряй, проверяй клепки — в моей броне вернешься из похода на своих двоих.',
+          'Легкие стеганые куртки для маневра или тяжелые литые латы? Выбирай с расчетом: броня — это граница между жизнью и утилизацией.'
+        ]
+      }
     },
-    { id:'biotin', name:'Старший Техник Биотин', title:'Хранитель Машинного Зала', type:'buff', np:[0.4842,0.4278], color:0x4488ff, scale:2.2, sprite:{body:'#3366aa',accent:'#224488',eyes:'#88ccff'}, quests:['main_03_machines','main_05_whisper','main_08_boiler_voice','main_04_certification_tech','side_audio_log_01','path_to_technomancer','repeatable_oblivion_collector','story_04_guard_protocol','repair_04_issue_window','party_03_boiler_voices'], buffs:[{id:'pressure_boost',name:'Повышенное давление',description:'+20% к атаке на 30 мин',cost:500,duration:1800,effect:{attackMult:1.2}},{id:'spark_blessing',name:'Благословение Искры',description:'+15% к опыту на 1 час',cost:800,duration:3600,effect:{expMult:1.15}},{id:'overclock',name:'Разгон',description:'+30% к скорости на 10 мин',cost:300,duration:600,effect:{speedMult:1.3}}], dialogue:{idle:[
-      'В каждом механизме бьется Искра. Нужно лишь уметь слушать мерный ритм ее биения.',
-      'Машины не виновны в безумии. Их древний протокол комфорта пережил создателей и заблудился в руинах.',
-      'Тик-так... слышишь ровный гул в стальных переборках? Это бьется сердце Острова.'
-    ]} },
-    { id:'warehouse_w7', name:'Складской Терминал W-7', title:'Склад', type:'warehouse', np:[0.4194,0.4307], color:0xaaaa44, scale:2.2, sprite:{body:'#777722',accent:'#444411',eyes:'#dddd88',heavy:true}, dialogue:{idle:[
-      'Пневмо-затворы хранилища W-7 приведены в действие. Протокол сохранности: абсолютный. Сдавай тяжелый груз — ни одна шестерня не потеряется.',
-      'Идентификация подтверждена. Складские ячейки герметичны и защищены от коррозии. Чем могу услужить, оператор?'
-    ]} },
-    { id:'dispatcher_roxy', name:'Диспетчер Телепортов Рокси', title:'Транспортная сеть', type:'teleport', np:[0.4762,0.4780], color:0x44ffff, scale:2.0, sprite:{body:'#2299aa',accent:'#115566',eyes:'#aaffff'}, quests:['side_roxy_echo'], teleports:[{name:'Вход в Док №3',u:0.87,v:0.36,cost:800},{name:'Каньоны Ржавого Лома',u:0.30,v:0.19,cost:600},{name:'Западный Периметр',u:0.22,v:0.47,cost:500},{name:'Восточный Полигон',u:0.66,v:0.33,cost:300},{name:'Гавань',u:0.50,v:0.86,cost:400}], dialogue:{idle:[
-      'Эфирный контур разогрет до рабочих частот! Маяки по всему острову поймали несущую волну. Назови координаты — и через миг ты на месте.',
-      'Главное во время скачка — не трогать заземляющие контуры и беречь припасы. Куда держишь путь, оператор?'
-    ]} },
-    { id:'darn', name:'Старатель Дарн', title:'Ежедневные поручения', type:'quest', np:[0.4676,0.4278], color:0xffcc44, scale:2.0, sprite:{body:'#998822',accent:'#554411',eyes:'#ffee88'}, quests:['daily_scrapper_hunt','repair_01_receipts'], dialogue:{idle:[
-      'У Синдиката простое правило: шестерни должны крутиться, а тропы вокруг крепости — быть чистыми от ржавого лома. Берешь контракт — получаешь звонкие детали.',
-      'Дефектные скрапперы плодятся быстрее, чем мы успеваем их переплавлять. Зачищай секторы каждый день — без работы и жалования не останешься.'
-    ]} },
-    { id:'elias', name:'Инженер Элиас', title:'Хранитель аудио-логов', type:'quest', np:[0.4719,0.4208], color:0xaa88ff, scale:2.0, sprite:{body:'#6644aa',accent:'#332266',eyes:'#ccaaff'}, quests:['main_06_zero_cycle','repair_03_repair_log','side_audio_log_01','path_to_technomancer','side_fallen_memory'], dialogue:{idle:[
-      'Тише... В эфире между третьей и пятой гармоникой звучит странное эхо. Это не простые помехи, это голоса ушедшей эпохи.',
-      'Если найдешь на полигонах уцелевший аудио-лог — неси мне. Но помни: правда о Сбое Нулевого Цикла может оказаться опаснее выстрела в упор.'
-    ]} },
-    { id:'bonna', name:'Механик Бонна', title:'Житель Узла', type:'flavor', np:[0.4816,0.4208], color:0xcccccc, scale:1.9, sprite:{body:'#777777',accent:'#444444',eyes:'#dddddd'}, quests:['path_to_technomancer'], dialogue:{idle:[
-      'Мой дед рассказывал, что до Великой Остановки паровые генераторы работали веками без единой осечки. Металл пел, а не скрежетал от ржавчины.',
-      'Когда пар течет по трубам ровно, в доме тепло и спокойно. Береги свой инструмент, боец: пока в руках есть разводной ключ, город будет жить.'
-    ]} },
+    {
+      id: 'milly', name: 'Торговец Милли', title: 'Лавка площади (grocery)', type: 'shop', np: [0.4698, 0.5346], color: 0xff44aa, scale: 2.0, sprite: { body: '#aa3366', accent: '#662244', eyes: '#ffaacc' }, quests: ['side_milly_parts', 'side_harbor_courier'], shop: ['synthetic_oil', 'pressure_canister', 'wooden_arrow', 'iron_arrow', 'scroll_escape', 'scroll_resurrection', 'antidote', 'bandage', 'potion_alacrity', 'potion_wind_walk', 'emergency_repair_kit', 'high_pressure_tank', 'soulshot_no_grade', 'soulshot_d', 'spiritshot_no_grade', 'spiritshot_d', 'blessed_spiritshot_no_grade', 'blessed_spiritshot_d', 'pressure_amplifier', 'pressure_amplifier_d', 'blessed_pressure_amplifier', 'armor_pressure_amplifier', 'armor_pressure_amplifier_d', 'blessed_armor_pressure_amplifier', 'gear_fragment', 'copper_cable', 'iron_scrap', 'steam_valve', 'piston_ring', 'spark_plug'], dialogue: {
+        idle: [
+          'О, новый клиент! Или доброволец для проверки конденсаторов? Шучу-шучу! У меня лучшее очищенное масло и оружейные заряды на всем рынке.',
+          'Не трогай вон тот синий тумблер! А, ладно, трогай... предохранитель вроде держал. Тебе соулшотов для боя отсыпать или запасных канистр?',
+          'Шестерни вертятся, клапаны свистят, поставки идут по плану. Запасайся припасами, пока реактор не чихнул!'
+        ]
+      }
+    },
+    {
+      id: 'grocer_spark', name: 'Кладовщица Искра', title: 'Лавка инженеров', type: 'shop', np: [0.4826, 0.5346], color: 0x88ccff, scale: 2.0, sprite: { body: '#4477aa', accent: '#223355', eyes: '#cceeff' }, quests: ['side_spark_gardens', 'side_chem_leak', 'party_02_green_fog'], shop: ['engineer_emitter_low', 'engineer_nano_bracelet', 'synthetic_oil', 'copper_cable', 'steam_valve', 'piston_ring', 'spark_plug', 'gear_fragment', 'iron_scrap', 'pressure_canister'], dialogue: {
+        idle: [
+          'Тонкая механика требует уважения. Один заклинивший клапан или оплавленный провод — и паровая магистраль встанет намертво. Что нужно для сборки?',
+          'У меня есть редкие кабели, клапаны и прокладки из Затерянных Садов. Неси их Мастеровому — вещь, собранная в Цеху, никогда не подведет в бою.'
+        ]
+      }
+    },
+    {
+      id: 'intendant_rid', name: 'Интендант Рид', title: 'Снабжение операторов', type: 'shop', np: [0.4274, 0.4812], color: 0xcc8844, scale: 2.1, sprite: { body: '#885522', accent: '#442211', eyes: '#ffcc88', heavy: true }, quests: ['repeatable_rezdiq_tags', 'story_03_monument_list'], shop: ['operator_hammer_low', 'operator_compressor_low', 'operator_bracers_low', 'iron_hammer', 'copper_pipe', 'emergency_repair_kit', 'soulshot_no_grade', 'soulshot_d', 'wooden_breastplate', 'wooden_gaiters', 'leather_armor', 'leather_pants', 'leather_vest', 'copper_chainmail', 'copper_chainmail_gaiters', 'work_boots', 'copper_shield', 'operator_gauntlets_low', 'wooden_arrow', 'iron_arrow'], dialogue: {
+        idle: [
+          'Каждому новобранцу — уставной молот и комплект брони. Покажи мне мозоли на ладонях, боец: здесь уважают тех, кто умеет работать инструментом.',
+          'Порядок в снаряжении — порядок в бою. Проверь затяжку ремней и запас выстрелов перед тем, как переступить порог ворот.'
+        ]
+      }
+    },
+    {
+      id: 'archivist_skrip', name: 'Архивариус Скрип', title: 'Чертежи и схемы', type: 'quest', np: [0.5202, 0.4689], color: 0xddaa44, scale: 2.0, sprite: { body: '#887722', accent: '#443311', eyes: '#ffeeaa' }, quests: ['main_07_field_memory', 'path_to_constructor'], dialogue: {
+        idle: [
+          'Знание — это чертеж, воплощенный в металле. Пока дилетанты крутят гайки наугад, мудрый мастер читает схемы и постигает законы пара.',
+          'Технологические карты Первой Эпохи не продаются — их вынимают из корпусов машин. Больше всех находит Мастеровой, что умеет вскрывать узлы.'
+        ]
+      }
+    },
+    {
+      id: 'instructor_thorn', name: 'Мастер-Инструктор Торн', title: 'Тренер бойцов', type: 'trainer', np: [0.5202, 0.4807], color: 0x66dd66, scale: 2.4, sprite: { body: '#338833', accent: '#225522', eyes: '#aaffaa', heavy: true }, quests: ['path_to_constructor'],
+      dialogue: {
+        idle: [
+          'Я обучал бойцов еще тогда, когда этот город только учился держать удар. Сила оператора — в выверенном гидроударе и дисциплине брони.',
+          'Боевой опыт преобразуется в мастерство. Покажи мне, чему научили тебя схватки в пустошах, и я открою новые приемы твоей боевой профессии.'
+        ], trainer: [
+          'Изучай каталог приемов передовой. Каждое умение требует выдержки, прокачки сервоприводов и надетого нагнетателя или наручей.',
+          'Не хватает SP для нового ранга? Сражайся с равными соперниками — в упорном бою боевое мастерство оттачивается быстрее всего.'
+        ]
+      },
+      trainerClasses: ['operator', 'mechanic', 'destroyer', 'gunner',
+        'repair_engineer', 'boiler_guardian', 'demolitionist', 'steam_berserker', 'pneumatic_sniper', 'artillery_engineer']
+    },
+    {
+      id: 'magister_baulro', name: 'Магистр Контура Баульро', title: 'Тренер инженеров', type: 'trainer', np: [0.4890, 0.4290], color: 0x44aaff, scale: 2.3, sprite: { body: '#225599', accent: '#113366', eyes: '#88ddff' },
+      dialogue: {
+        idle: [
+          'Контур не прощает погрешностей в расчетах. Сила инженера — в резонансе схем, контроле давления пара и точности команд для нанитов.',
+          'Школа Инженеров хранит чертежи и формулы Первого Котла. Накопи достаточный опыт (SP) — и я открою тебе новые контурные алгоритмы.'
+        ], trainer: [
+          'Выбирай схему для калибровки. Каждое умение требует стабильной несущей частоты резонатора или связи роя нано-браслетов.',
+          'Теория мертва без практики. Испытай импульсы на дефектных автоматонах в пустошах — и возвращайся за новыми формулами.'
+        ]
+      },
+      trainerClasses: ['engineer', 'constructor', 'technomancer',
+        'pressure_sorcerer', 'machine_warlock', 'circuit_necro', 'overhaul_master', 'protocol_prophet']
+    },
+    {
+      id: 'biotin', name: 'Старший Техник Биотин', title: 'Хранитель Машинного Зала', type: 'buff', np: [0.4842, 0.4278], color: 0x4488ff, scale: 2.2, sprite: { body: '#3366aa', accent: '#224488', eyes: '#88ccff' }, quests: ['main_03_machines', 'main_05_whisper', 'main_08_boiler_voice', 'main_04_certification_tech', 'side_audio_log_01', 'path_to_technomancer', 'repeatable_oblivion_collector', 'story_04_guard_protocol', 'repair_04_issue_window', 'party_03_boiler_voices'], buffs: [{ id: 'pressure_boost', name: 'Повышенное давление', description: '+20% к атаке на 30 мин', cost: 500, duration: 1800, effect: { attackMult: 1.2 } }, { id: 'spark_blessing', name: 'Благословение Искры', description: '+15% к опыту на 1 час', cost: 800, duration: 3600, effect: { expMult: 1.15 } }, { id: 'overclock', name: 'Разгон', description: '+30% к скорости на 10 мин', cost: 300, duration: 600, effect: { speedMult: 1.3 } }], dialogue: {
+        idle: [
+          'В каждом механизме бьется Искра. Нужно лишь уметь слушать мерный ритм ее биения.',
+          'Машины не виновны в безумии. Их древний протокол комфорта пережил создателей и заблудился в руинах.',
+          'Тик-так... слышишь ровный гул в стальных переборках? Это бьется сердце Острова.'
+        ]
+      }
+    },
+    {
+      id: 'warehouse_w7', name: 'Складской Терминал W-7', title: 'Склад', type: 'warehouse', np: [0.4194, 0.4307], color: 0xaaaa44, scale: 2.2, sprite: { body: '#777722', accent: '#444411', eyes: '#dddd88', heavy: true }, dialogue: {
+        idle: [
+          'Пневмо-затворы хранилища W-7 приведены в действие. Протокол сохранности: абсолютный. Сдавай тяжелый груз — ни одна шестерня не потеряется.',
+          'Идентификация подтверждена. Складские ячейки герметичны и защищены от коррозии. Чем могу услужить, оператор?'
+        ]
+      }
+    },
+    {
+      id: 'dispatcher_roxy', name: 'Диспетчер Телепортов Рокси', title: 'Транспортная сеть', type: 'teleport', np: [0.4762, 0.4780], color: 0x44ffff, scale: 2.0, sprite: { body: '#2299aa', accent: '#115566', eyes: '#aaffff' }, quests: ['side_roxy_echo'], teleports: [{ name: 'Вход в Док №3', u: 0.87, v: 0.36, cost: 800 }, { name: 'Каньоны Ржавого Лома', u: 0.30, v: 0.19, cost: 600 }, { name: 'Западный Периметр', u: 0.22, v: 0.47, cost: 500 }, { name: 'Восточный Полигон', u: 0.66, v: 0.33, cost: 300 }, { name: 'Гавань', u: 0.50, v: 0.86, cost: 400 }], dialogue: {
+        idle: [
+          'Эфирный контур разогрет до рабочих частот! Маяки по всему острову поймали несущую волну. Назови координаты — и через миг ты на месте.',
+          'Главное во время скачка — не трогать заземляющие контуры и беречь припасы. Куда держишь путь, оператор?'
+        ]
+      }
+    },
+    {
+      id: 'darn', name: 'Старатель Дарн', title: 'Ежедневные поручения', type: 'quest', np: [0.4676, 0.4278], color: 0xffcc44, scale: 2.0, sprite: { body: '#998822', accent: '#554411', eyes: '#ffee88' }, quests: ['daily_scrapper_hunt', 'repair_01_receipts'], dialogue: {
+        idle: [
+          'У Синдиката простое правило: шестерни должны крутиться, а тропы вокруг крепости — быть чистыми от ржавого лома. Берешь контракт — получаешь звонкие детали.',
+          'Дефектные скрапперы плодятся быстрее, чем мы успеваем их переплавлять. Зачищай секторы каждый день — без работы и жалования не останешься.'
+        ]
+      }
+    },
+    {
+      id: 'elias', name: 'Инженер Элиас', title: 'Хранитель аудио-логов', type: 'quest', np: [0.4719, 0.4208], color: 0xaa88ff, scale: 2.0, sprite: { body: '#6644aa', accent: '#332266', eyes: '#ccaaff' }, quests: ['main_06_zero_cycle', 'repair_03_repair_log', 'side_audio_log_01', 'path_to_technomancer', 'side_fallen_memory'], dialogue: {
+        idle: [
+          'Тише... В эфире между третьей и пятой гармоникой звучит странное эхо. Это не простые помехи, это голоса ушедшей эпохи.',
+          'Если найдешь на полигонах уцелевший аудио-лог — неси мне. Но помни: правда о Сбое Нулевого Цикла может оказаться опаснее выстрела в упор.'
+        ]
+      }
+    },
+    {
+      id: 'bonna', name: 'Механик Бонна', title: 'Житель Узла', type: 'flavor', np: [0.4816, 0.4208], color: 0xcccccc, scale: 1.9, sprite: { body: '#777777', accent: '#444444', eyes: '#dddddd' }, quests: ['path_to_technomancer'], dialogue: {
+        idle: [
+          'Мой дед рассказывал, что до Великой Остановки паровые генераторы работали веками без единой осечки. Металл пел, а не скрежетал от ржавчины.',
+          'Когда пар течет по трубам ровно, в доме тепло и спокойно. Береги свой инструмент, боец: пока в руках есть разводной ключ, город будет жить.'
+        ]
+      }
+    },
     // Окно выдачи у подножия Башни Круны (этап 7): конец следа Приёмщика. Сама Башня закрыта до своей фазы.
-    { id:'issue_window', name:'Окно выдачи', title:'Башня Круны · окно №0', type:'flavor', np:[0.150,0.388], color:0x777766, scale:2.0, sprite:{body:'#5a5a52',accent:'#d8c89a',eyes:'#ffcc33',heavy:true}, dialogue:{idle:[
-      'ТЕХНИЧЕСКИЙ ПЕРЕРЫВ 15 МИНУТ. (Табличка висит здесь с Великой Остановки.)',
-      'Ваш заказ ещё не готов. Приходите позже.',
-      'Приём и выдача — по предъявлении квитанции. Звоните завтра. — П.'
-    ]} },
-    { id:'krist', name:'Бар-Автомат Крист', title:'Раздатчик синт-масла', type:'flavor', np:[0.4762,0.5399], color:0xcccccc, scale:1.9, sprite:{body:'#666666',accent:'#333333',eyes:'#ffaa44'}, dialogue:{idle:[
-      'Добро пожаловать в таверну. У меня найдется порция чистого синт-дистиллята для остывших теплообменников и кружка крепкого конденсата для усталых путников.',
-      'В моем заведении не ломают стойки и не перегружают котлы. Опусти монетку в монетоприемник — и получи лучший напиток на побережье.'
-    ]} },
+    {
+      id: 'issue_window', name: 'Окно выдачи', title: 'Башня Круны · окно №0', type: 'flavor', np: [0.150, 0.388], color: 0x777766, scale: 2.0, sprite: { body: '#5a5a52', accent: '#d8c89a', eyes: '#ffcc33', heavy: true }, dialogue: {
+        idle: [
+          'ТЕХНИЧЕСКИЙ ПЕРЕРЫВ 15 МИНУТ. (Табличка висит здесь с Великой Остановки.)',
+          'Ваш заказ ещё не готов. Приходите позже.',
+          'Приём и выдача — по предъявлении квитанции. Звоните завтра. — П.'
+        ]
+      }
+    },
+    {
+      id: 'krist', name: 'Бар-Автомат Крист', title: 'Раздатчик синт-масла', type: 'flavor', np: [0.4762, 0.5399], color: 0xcccccc, scale: 1.9, sprite: { body: '#666666', accent: '#333333', eyes: '#ffaa44' }, dialogue: {
+        idle: [
+          'Добро пожаловать в таверну. У меня найдется порция чистого синт-дистиллята для остывших теплообменников и кружка крепкого конденсата для усталых путников.',
+          'В моем заведении не ломают стойки и не перегружают котлы. Опусти монетку в монетоприемник — и получи лучший напиток на побережье.'
+        ]
+      }
+    },
     // Таверна «Шестерня и кружка» на рыночной площади (scripts/market-square/build_tavern.py):
     // оба за барной стойкой; np — из layout_market.js (market-roads.json → tavern.npc)
-    { id:'innkeeper_greta', name:'Трактирщица Грета', title:'Ежедневные заказы таверны', type:'quest', np:[0.511281,0.507528], color:0xffaa55, scale:2.0, sprite:{body:'#8a4a2a',accent:'#4a2a18',eyes:'#ffd28a'}, quests:['daily_tavern_cellar','daily_tavern_boombox','daily_tavern_meter'], dialogue:{idle:[
-      'Добро пожаловать в «Шестерню и кружку»! Садись к огню — у нас тепло, пиво холодное, а котлы гудят ровно.',
-      'Работа для крепких рук всегда найдётся: каждый день новые заказы. Сделаешь — и кружка за счёт заведения.'
-    ]} },
-    { id:'barman_hopper', name:'Бармен Хоппер', title:'Расходники и снедь', type:'shop', np:[0.512031,0.506924], color:0xcc9944, scale:2.0, sprite:{body:'#5a3a22',accent:'#2a1a10',eyes:'#ffcc88'}, shop:['synthetic_oil','soulshot_no_grade','soulshot_d','spiritshot_no_grade','spiritshot_d','emergency_repair_kit','antidote','bandage','scroll_escape'], dialogue:{idle:[
-      'Заряды, масло, бинты, ремкомплекты — всё, что нужно в дорогу, и ни шестерёнки сверху.',
-      'Пиво варим сами: видишь котлы за стойкой? Манометры в зелёном — значит, к вечеру будет свежая партия.'
-    ]} },
-    { id:'arena_kettle', name:'Распорядитель Котёл', title:'Арена Котла (PvP)', type:'quest', np:[0.5282,0.5303], color:0xff5533, scale:2.3, sprite:{body:'#883322',accent:'#441111',eyes:'#ffaa66',heavy:true}, dialogue:{idle:[
-      'Песок Арены Котла помнит тысячи славных поединков! Здесь нет подлых ударов в спину — только твое мастерство против мастерства соперника.',
-      'Готов доказать, что твой молот бьет точнее, а щит держит удар крепче всех на острове? Вступай в круг и покажи, из какого металла ты отлит!'
-    ]} }
+    {
+      id: 'innkeeper_greta', name: 'Трактирщица Грета', title: 'Ежедневные заказы таверны', type: 'quest', np: [0.511281, 0.507528], color: 0xffaa55, scale: 2.0, sprite: { body: '#8a4a2a', accent: '#4a2a18', eyes: '#ffd28a' }, quests: ['daily_tavern_cellar', 'daily_tavern_boombox', 'daily_tavern_meter'], dialogue: {
+        idle: [
+          'Добро пожаловать в «Шестерню и кружку»! Садись к огню — у нас тепло, пиво холодное, а котлы гудят ровно.',
+          'Работа для крепких рук всегда найдётся: каждый день новые заказы. Сделаешь — и кружка за счёт заведения.'
+        ]
+      }
+    },
+    {
+      id: 'barman_hopper', name: 'Бармен Хоппер', title: 'Расходники и снедь', type: 'shop', np: [0.512031, 0.506924], color: 0xcc9944, scale: 2.0, sprite: { body: '#5a3a22', accent: '#2a1a10', eyes: '#ffcc88' }, shop: ['synthetic_oil', 'soulshot_no_grade', 'soulshot_d', 'spiritshot_no_grade', 'spiritshot_d', 'emergency_repair_kit', 'antidote', 'bandage', 'scroll_escape'], dialogue: {
+        idle: [
+          'Заряды, масло, бинты, ремкомплекты — всё, что нужно в дорогу, и ни шестерёнки сверху.',
+          'Пиво варим сами: видишь котлы за стойкой? Манометры в зелёном — значит, к вечеру будет свежая партия.'
+        ]
+      }
+    },
+    {
+      id: 'arena_kettle', name: 'Распорядитель Котёл', title: 'Арена Котла (PvP)', type: 'quest', np: [0.5282, 0.5303], color: 0xff5533, scale: 2.3, sprite: { body: '#883322', accent: '#441111', eyes: '#ffaa66', heavy: true }, dialogue: {
+        idle: [
+          'Песок Арены Котла помнит тысячи славных поединков! Здесь нет подлых ударов в спину — только твое мастерство против мастерства соперника.',
+          'Готов доказать, что твой молот бьет точнее, а щит держит удар крепче всех на острове? Вступай в круг и покажи, из какого металла ты отлит!'
+        ]
+      }
+    },
+    {
+      id: 'tp_master_kron', name: 'Мастер Телепортов Кронос', title: 'Узел шагоходов и телепорта', type: 'teleport', np: [0.536833, 0.469388], color: 0x44ffff, scale: 2.2, sprite: { body: '#226688', accent: '#b8893c', eyes: '#88ffff' }, teleports: [{ name: 'Центральная площадь', u: 0.4762, v: 0.4753, cost: 100 }, { name: 'Вход в Док №3', u: 0.87, v: 0.36, cost: 800 }, { name: 'Каньоны Ржавого Лома', u: 0.30, v: 0.19, cost: 600 }, { name: 'Западный Периметр', u: 0.22, v: 0.47, cost: 500 }, { name: 'Восточный Полигон', u: 0.66, v: 0.33, cost: 300 }, { name: 'Гавань', u: 0.50, v: 0.86, cost: 400 }], dialogue: {
+        idle: [
+          'Добро пожаловать на поворотный круг! Наш паровой паук-шагоход держит давление в котлах круглые сутки — поднимайся по трапу на палубу или выбирай точку прямого эфирного переноса.',
+          'Шестерни платформы смазаны, резонансные пилоны поют на частоте 440 герц. Куда отправимся сегодня, оператор?'
+        ]
+      }
+    }
   ];
   var REGION_NPCS = [
-    { id:'harbor_trader', name:'Старатель Грог', title:'Торговец Гавани', type:'shop', np:[0.48,0.86], color:0xff8844, scale:2.1, sprite:{body:'#995522',accent:'#553311',eyes:'#ffcc88'}, shop:['synthetic_oil','pressure_canister','soulshot_d','pressure_amplifier','armor_pressure_amplifier','emergency_repair_kit'], dialogue:{idle:[
-      'Да, доставка грузов на берег влетает в копеечку, зато мои ремкомплекты и смазка спасут твой котел, когда до города полдня пути по диким скалам.',
-      'Соленый морской бриз разъедает металл быстрее кислоты. Закупись соулшотами и защитными составами, пока стоишь на сухом причале.'
-    ]} },
-    { id:'harbor_teleport', name:'Телепорт-Буй А-2', title:'Возврат в Деревню', type:'teleport', np:[0.52,0.86], color:0x44ffff, scale:1.8, sprite:{body:'#2299aa',accent:'#115566',eyes:'#aaffff'}, teleports:[{name:'Деревня поющей стали',u:0.4762,v:0.4753,cost:400}], dialogue:{idle:[
-      'Аварийный телепорт-буй А-2 готов к запуску. Мгновенный перенос на центральную площадь Деревни Поющей Стали. Пристегните ремни... Предупреждение: ремни конструкцией не предусмотрены.'
-    ]} },
-    { id:'captain_sea_watch', name:'Капитан Морского Дозора', title:'Командор Гавани', type:'quest', np:[0.50,0.88], color:0x3366cc, scale:2.3, sprite:{body:'#113377',accent:'#002255',eyes:'#66ccff'}, quests:['epic_seven_cores','epic_colossus_slayer'], dialogue:{idle:[
-      'Куда прешь, салага? Дирижабли заблокированы карантином Синдиката! Пока на Острове бушуют исполины — небо закрыто намертво.',
-      'Хочешь на Материк? Собери 7 ядер Хранителей, открой Крепость стального предела и сокруши Стального Колосса!'
-    ]} },
-    { id:'op_commander_walter', name:'Командор Вальтер', title:'Глава Бастиона Операторов', type:'flavor', np:[0.59147,0.54716], color:0xd99b3c, scale:2.5, sprite:{body:'#7a291e',accent:'#c4923a',eyes:'#ffdf88',heavy:true}, sheet:{json:'assets/npc/gilbert_idle.json?v=gilbert-anim-1',image:'assets/npc/gilbert_idle.webp?v=gilbert-anim-1',fps:8.4,portrait:'assets/npc/gilbert_icon.webp?v=icon-3'}, portrait:'assets/npc/gilbert_icon.webp?v=icon-3', dialogue:{idle:[
-      'Добро пожаловать под своды Бастиона Операторов. Здесь не поклоняются призракам и не читают заклинаний — здесь куют характер, стойкость и точный удар.',
-      'В нашем уставе три строки: сначала стой, потом бей, потом чини. Поднимайся на полигон во дворе и докажи делом, что достоин брони Каркаса.'
-    ]} },
-    { id:'op_instructor_gard', name:'Наставник Гард', title:'Мастер Боевой Выучки', type:'trainer', np:[0.58947,0.54447], color:0xe07838, scale:2.4, sprite:{body:'#523020',accent:'#b88435',eyes:'#ffcc66',heavy:true}, sheet:{json:'assets/npc/11_guard_s_idle.json?v=anim-48-v3',image:'assets/npc/11_guard_s_idle.webp?v=anim-48-v3',fps:12}, trainerClasses:['operator','mechanic','destroyer','gunner'], dialogue:{idle:[
-      'Внутри зала мы разбираем стойки и уязвимые узлы паровых конструкций, а на плацу закрепляем удар на манекенах.',
-      'Помни: хороший Оператор держит давление в цилиндрах ровным и бьёт в такт выдоху пароотвода.'
-    ]} },
-    { id:'op_quartermaster_bron', name:'Квартирмейстер Брон', title:'Снабжение Бастиона', type:'flavor', np:[0.58844,0.54648], color:0xb8a27a, scale:2.3, sprite:{body:'#44484d',accent:'#9b7b3e',eyes:'#ffd27a',heavy:true}, sheet:{json:'assets/npc/12_guard_n_idle.json?v=anim-48-v3',image:'assets/npc/12_guard_n_idle.webp?v=anim-48-v3',fps:12}, dialogue:{idle:[
-      'Клёпаный нагрудник, запасные прокладки котла и тяжелые болты — всё учтено и разложено по ящикам. Раз в неделю прогоняем давление через главный котел.',
-      'Нужен торговец на выезде? Отправляйся в Деревню Поющей Стали к Вексу — там же у Торна примешь боевую выучку старших рангов.'
-    ]} },
-    { id:'op_drillmaster_rust', name:'Сержант Руст', title:'Инструктор Полигона', type:'flavor', np:[0.58305,0.53815], color:0xffaa44, scale:2.4, sprite:{body:'#6b3822',accent:'#3a3d42',eyes:'#ffbb55',heavy:true}, sheet:{json:'assets/npc/11_guard_s_idle.json?v=anim-48-v3',image:'assets/npc/11_guard_s_idle.webp?v=anim-48-v3',fps:12}, dialogue:{idle:[
-      'Выше щит, новичок! Манекен сдачи не даст, а вот стальной страж на руинах ждать твоего замаха не станет.',
-      'Если соберёшься в сторону Монумента Героя — вглядись в бронзовую плиту. Там имена тех, кто удержал периметр без магии, одной сталью и паром.'
-    ]} }
+    {
+      id: 'harbor_trader', name: 'Старатель Грог', title: 'Торговец Гавани', type: 'shop', np: [0.48, 0.86], color: 0xff8844, scale: 2.1, sprite: { body: '#995522', accent: '#553311', eyes: '#ffcc88' }, shop: ['synthetic_oil', 'pressure_canister', 'soulshot_d', 'pressure_amplifier', 'armor_pressure_amplifier', 'emergency_repair_kit'], dialogue: {
+        idle: [
+          'Да, доставка грузов на берег влетает в копеечку, зато мои ремкомплекты и смазка спасут твой котел, когда до города полдня пути по диким скалам.',
+          'Соленый морской бриз разъедает металл быстрее кислоты. Закупись соулшотами и защитными составами, пока стоишь на сухом причале.'
+        ]
+      }
+    },
+    {
+      id: 'harbor_teleport', name: 'Телепорт-Буй А-2', title: 'Возврат в Деревню', type: 'teleport', np: [0.52, 0.86], color: 0x44ffff, scale: 1.8, sprite: { body: '#2299aa', accent: '#115566', eyes: '#aaffff' }, teleports: [{ name: 'Деревня поющей стали', u: 0.4762, v: 0.4753, cost: 400 }], dialogue: {
+        idle: [
+          'Аварийный телепорт-буй А-2 готов к запуску. Мгновенный перенос на центральную площадь Деревни Поющей Стали. Пристегните ремни... Предупреждение: ремни конструкцией не предусмотрены.'
+        ]
+      }
+    },
+    {
+      id: 'captain_sea_watch', name: 'Капитан Морского Дозора', title: 'Командор Гавани', type: 'quest', np: [0.50, 0.88], color: 0x3366cc, scale: 2.3, sprite: { body: '#113377', accent: '#002255', eyes: '#66ccff' }, quests: ['epic_seven_cores', 'epic_colossus_slayer'], dialogue: {
+        idle: [
+          'Куда прешь, салага? Дирижабли заблокированы карантином Синдиката! Пока на Острове бушуют исполины — небо закрыто намертво.',
+          'Хочешь на Материк? Собери 7 ядер Хранителей, открой Крепость стального предела и сокруши Стального Колосса!'
+        ]
+      }
+    },
+    {
+      id: 'op_commander_walter', name: 'Командор Вальтер', title: 'Глава Бастиона Операторов', type: 'flavor', np: [0.59147, 0.54716], color: 0xd99b3c, scale: 2.5, sprite: { body: '#7a291e', accent: '#c4923a', eyes: '#ffdf88', heavy: true }, sheet: { json: 'assets/npc/gilbert_idle.json?v=gilbert-anim-1', image: 'assets/npc/gilbert_idle.webp?v=gilbert-anim-1', fps: 8.4, portrait: 'assets/npc/gilbert_icon.webp?v=icon-3' }, portrait: 'assets/npc/gilbert_icon.webp?v=icon-3', dialogue: {
+        idle: [
+          'Добро пожаловать под своды Бастиона Операторов. Здесь не поклоняются призракам и не читают заклинаний — здесь куют характер, стойкость и точный удар.',
+          'В нашем уставе три строки: сначала стой, потом бей, потом чини. Поднимайся на полигон во дворе и докажи делом, что достоин брони Каркаса.'
+        ]
+      }
+    },
+    {
+      id: 'op_instructor_gard', name: 'Наставник Гард', title: 'Мастер Боевой Выучки', type: 'trainer', np: [0.58947, 0.54447], color: 0xe07838, scale: 2.4, sprite: { body: '#523020', accent: '#b88435', eyes: '#ffcc66', heavy: true }, sheet: { json: 'assets/npc/11_guard_s_idle.json?v=anim-48-v3', image: 'assets/npc/11_guard_s_idle.webp?v=anim-48-v3', fps: 12 }, trainerClasses: ['operator', 'mechanic', 'destroyer', 'gunner'], dialogue: {
+        idle: [
+          'Внутри зала мы разбираем стойки и уязвимые узлы паровых конструкций, а на плацу закрепляем удар на манекенах.',
+          'Помни: хороший Оператор держит давление в цилиндрах ровным и бьёт в такт выдоху пароотвода.'
+        ]
+      }
+    },
+    {
+      id: 'op_quartermaster_bron', name: 'Квартирмейстер Брон', title: 'Снабжение Бастиона', type: 'flavor', np: [0.58844, 0.54648], color: 0xb8a27a, scale: 2.3, sprite: { body: '#44484d', accent: '#9b7b3e', eyes: '#ffd27a', heavy: true }, sheet: { json: 'assets/npc/12_guard_n_idle.json?v=anim-48-v3', image: 'assets/npc/12_guard_n_idle.webp?v=anim-48-v3', fps: 12 }, dialogue: {
+        idle: [
+          'Клёпаный нагрудник, запасные прокладки котла и тяжелые болты — всё учтено и разложено по ящикам. Раз в неделю прогоняем давление через главный котел.',
+          'Нужен торговец на выезде? Отправляйся в Деревню Поющей Стали к Вексу — там же у Торна примешь боевую выучку старших рангов.'
+        ]
+      }
+    },
+    {
+      id: 'op_drillmaster_rust', name: 'Сержант Руст', title: 'Инструктор Полигона', type: 'flavor', np: [0.58305, 0.53815], color: 0xffaa44, scale: 2.4, sprite: { body: '#6b3822', accent: '#3a3d42', eyes: '#ffbb55', heavy: true }, sheet: { json: 'assets/npc/11_guard_s_idle.json?v=anim-48-v3', image: 'assets/npc/11_guard_s_idle.webp?v=anim-48-v3', fps: 12 }, dialogue: {
+        idle: [
+          'Выше щит, новичок! Манекен сдачи не даст, а вот стальной страж на руинах ждать твоего замаха не станет.',
+          'Если соберёшься в сторону Монумента Героя — вглядись в бронзовую плиту. Там имена тех, кто удержал периметр без магии, одной сталью и паром.'
+        ]
+      }
+    }
   ];
 
   /** Районы крепости city-2: не даём editor-overrides вернуть NPC в кучу у площади. */
   var CITY_DISTRICT_NP = {
-    guard_n:[0.4859,0.3907], guard_s:[0.5073,0.5624], guard_w:[0.3926,0.4828], guard_e:[0.5577,0.5068],
-    gilbert:[0.4762,0.4673], bot_01:[0.4783,0.4769], guide_k9:[0.4741,0.4769],
-    smith_kran:[0.4655,0.4705], trader_vex:[0.4703,0.4705], trader_dora:[0.4703,0.4812],
-    milly:[0.4698,0.4855], grocer_spark:[0.4826,0.4855], intendant_rid:[0.4655,0.4807],
-    archivist_skrip:[0.4821,0.4705], instructor_thorn:[0.4821,0.4801], biotin:[0.4826,0.4673],
-    warehouse_w7:[0.4612,0.4678], dispatcher_roxy:[0.4762,0.4780],
-    darn:[0.4698,0.4673], elias:[0.4666,0.4652], bonna:[0.4826,0.4625],
-    krist:[0.4762,0.4897], arena_kettle:[0.4934,0.4956]
+    guard_n: [0.4859, 0.3907], guard_s: [0.5073, 0.5624], guard_w: [0.3926, 0.4828], guard_e: [0.5577, 0.5068],
+    gilbert: [0.4762, 0.4673], bot_01: [0.4783, 0.4769], guide_k9: [0.4741, 0.4769],
+    smith_kran: [0.4655, 0.4705], trader_vex: [0.4703, 0.4705], trader_dora: [0.4703, 0.4812],
+    milly: [0.4698, 0.4855], grocer_spark: [0.4826, 0.4855], intendant_rid: [0.4655, 0.4807],
+    archivist_skrip: [0.4821, 0.4705], instructor_thorn: [0.4821, 0.4801], biotin: [0.4826, 0.4673],
+    warehouse_w7: [0.4612, 0.4678], dispatcher_roxy: [0.4762, 0.4780],
+    darn: [0.4698, 0.4673], elias: [0.4666, 0.4652], bonna: [0.4826, 0.4625],
+    krist: [0.4762, 0.4897], arena_kettle: [0.4934, 0.4956],
+    tp_master_kron: [0.536833, 0.469388]
   };
   function applyCityDistrictLayout() {
     for (var i = 0; i < CITY_NPCS.length; i++) {
@@ -865,8 +1008,10 @@
   }
   function _npc(n) {
     var p = pos2(n.np);
-    var o = { id:n.id, name:n.name, title:n.title, type:n.type, position:{x:p.x,z:p.z},
-      color:n.color, scale:n.scale, sprite:n.sprite, dialogue:n.dialogue };
+    var o = {
+      id: n.id, name: n.name, title: n.title, type: n.type, position: { x: p.x, z: p.z },
+      color: n.color, scale: n.scale, sprite: n.sprite, dialogue: n.dialogue
+    };
     if (n.sheet) o.sheet = n.sheet;
     if (n.portrait) o.portrait = n.portrait;
     if (n.quests) o.quests = n.quests;
@@ -874,7 +1019,7 @@
     if (n.buffs) o.buffs = n.buffs;
     if (n.trainerClasses) o.trainerClasses = n.trainerClasses;
     if (n.forge) o.forge = true;
-    if (n.teleports) o.teleports = n.teleports.map(function (t) { var q = pos2([t.u,t.v]); return { name:t.name, x:q.x, z:q.z, cost:t.cost }; });
+    if (n.teleports) o.teleports = n.teleports.map(function (t) { var q = pos2([t.u, t.v]); return { name: t.name, x: q.x, z: q.z, cost: t.cost }; });
     return o;
   }
   function _npcDeleted(id) {
@@ -909,7 +1054,7 @@
     var t = [];
     CITY_NPCS.concat(REGION_NPCS).forEach(function (n) {
       if (_npcDeleted(n.id)) return;
-      if (n.type === 'teleport') { var p = pos2(n.np); t.push({ id:'tp_' + n.id, name:n.name, x:p.x, z:p.z }); }
+      if (n.type === 'teleport') { var p = pos2(n.np); t.push({ id: 'tp_' + n.id, name: n.name, x: p.x, z: p.z }); }
     });
     return t;
   }
@@ -917,9 +1062,9 @@
   function _polyAbs(poly) { return poly.map(function (pt) { return pos2(pt); }); }
   function buildRivers() { return RIVERS.map(_polyAbs); }
   function buildRoads() { return ROADS.map(_polyAbs); }
-  function buildLakes() { return LAKES.map(function (l) { var p = pos2([l.u,l.v]); return { x:p.x, z:p.z, r:l.r * W }; }); }
+  function buildLakes() { return LAKES.map(function (l) { var p = pos2([l.u, l.v]); return { x: p.x, z: p.z, r: l.r * W }; }); }
 
-  function worldBounds() { return { minX:MIN_X, maxX:MAX_X, minZ:MIN_Z, maxZ:MAX_Z, W:W, H:H, SEA:SEA }; }
+  function worldBounds() { return { minX: MIN_X, maxX: MAX_X, minZ: MIN_Z, maxZ: MAX_Z, W: W, H: H, SEA: SEA }; }
 
   /**
    * Приоритет:
@@ -1531,18 +1676,18 @@
     get MIN_Z() { return MIN_Z; },
     get MAX_Z() { return MAX_Z; },
     get SEA() { return SEA; },
-    applyBounds:applyBounds,
-    wx:wx, wz:wz, islandMask:islandMask,
-    roadMask:roadMask, riverMask:riverMask, rockMask:rockMask, mountainField:mountainField,
-    buildRegions:buildRegions, regionAt:regionAt, invalidateRegionCache:invalidateRegionCache,
-    rebuildMobSpotsFromEditor:rebuildMobSpotsFromEditor,
-    buildCityNPCs:buildCityNPCs, buildRegionNPCs:buildRegionNPCs,
-    buildSpots:buildSpots, buildTeleports:buildTeleports, buildDungeonAnchors:buildDungeonAnchors,
-    buildBridges:buildBridges,
-    buildRivers:buildRivers, buildRoads:buildRoads, buildLakes:buildLakes,
-    buildHuntZones:buildHuntZones, huntZoneAt:huntZoneAt,
-    addHuntZone:addHuntZone, updateHuntZone:updateHuntZone, markHuntZoneDeleted:markHuntZoneDeleted,
-    worldBounds:worldBounds, REGIONS_RAW:REGIONS,
+    applyBounds: applyBounds,
+    wx: wx, wz: wz, islandMask: islandMask,
+    roadMask: roadMask, riverMask: riverMask, rockMask: rockMask, mountainField: mountainField,
+    buildRegions: buildRegions, regionAt: regionAt, invalidateRegionCache: invalidateRegionCache,
+    rebuildMobSpotsFromEditor: rebuildMobSpotsFromEditor,
+    buildCityNPCs: buildCityNPCs, buildRegionNPCs: buildRegionNPCs,
+    buildSpots: buildSpots, buildTeleports: buildTeleports, buildDungeonAnchors: buildDungeonAnchors,
+    buildBridges: buildBridges,
+    buildRivers: buildRivers, buildRoads: buildRoads, buildLakes: buildLakes,
+    buildHuntZones: buildHuntZones, huntZoneAt: huntZoneAt,
+    addHuntZone: addHuntZone, updateHuntZone: updateHuntZone, markHuntZoneDeleted: markHuntZoneDeleted,
+    worldBounds: worldBounds, REGIONS_RAW: REGIONS,
     get CITY_NPCS() { return CITY_NPCS; },
     set CITY_NPCS(v) { CITY_NPCS = Array.isArray(v) ? v : []; },
     get REGION_NPCS() { return REGION_NPCS; },
@@ -1551,10 +1696,10 @@
     set MOB_SPOTS(v) { MOB_SPOTS = Array.isArray(v) ? v : []; },
     get HUNT_ZONES() { return HUNT_ZONES; },
     set HUNT_ZONES(v) { HUNT_ZONES = Array.isArray(v) ? v : []; },
-    applyEditorOverrides:applyEditorOverrides, exportEditorOverrides:exportEditorOverrides,
+    applyEditorOverrides: applyEditorOverrides, exportEditorOverrides: exportEditorOverrides,
     // данные мира (shared/world-data.json, запечённые scripts/bake-world.js) — та же схема
-    applyWorldData:applyEditorOverrides,
-    buildCustomProps:buildCustomProps,
+    applyWorldData: applyEditorOverrides,
+    buildCustomProps: buildCustomProps,
     get CUSTOM_PROPS() { return CUSTOM_PROPS; },
     set CUSTOM_PROPS(v) { CUSTOM_PROPS = Array.isArray(v) ? v : []; },
     get BSP_BRUSHES() { return BSP_BRUSHES; },
@@ -1563,15 +1708,15 @@
     set BUILD_SITES(v) { BUILD_SITES = Array.isArray(v) ? v : []; },
     get GROUND_MARKS() { return GROUND_MARKS; },
     set GROUND_MARKS(v) { GROUND_MARKS = Array.isArray(v) ? v : []; },
-    addBuildSite:addBuildSite, updateBuildSite:updateBuildSite,
-    markBuildSiteDeleted:markBuildSiteDeleted, listBuildSites:listBuildSites,
-    addGroundMark:addGroundMark, markGroundMarkDeleted:markGroundMarkDeleted, listGroundMarks:listGroundMarks,
-    setPlayerSpawn:setPlayerSpawn, getPlayerSpawn:getPlayerSpawn,
-    markNpcDeleted:markNpcDeleted, markMobSpotDeleted:markMobSpotDeleted,
-    isNpcDeleted:isNpcDeleted, isMobSpotDeleted:isMobSpotDeleted,
-    markWorldObjectDeleted:markWorldObjectDeleted, isWorldObjectDeleted:isWorldObjectDeleted,
-    markMeshDeleted:markMeshDeleted, isMeshDeleted:isMeshDeleted,
-    isProtectedWorldKey:isProtectedWorldKey, normalizeWorldKey:normalizeWorldKey,
+    addBuildSite: addBuildSite, updateBuildSite: updateBuildSite,
+    markBuildSiteDeleted: markBuildSiteDeleted, listBuildSites: listBuildSites,
+    addGroundMark: addGroundMark, markGroundMarkDeleted: markGroundMarkDeleted, listGroundMarks: listGroundMarks,
+    setPlayerSpawn: setPlayerSpawn, getPlayerSpawn: getPlayerSpawn,
+    markNpcDeleted: markNpcDeleted, markMobSpotDeleted: markMobSpotDeleted,
+    isNpcDeleted: isNpcDeleted, isMobSpotDeleted: isMobSpotDeleted,
+    markWorldObjectDeleted: markWorldObjectDeleted, isWorldObjectDeleted: isWorldObjectDeleted,
+    markMeshDeleted: markMeshDeleted, isMeshDeleted: isMeshDeleted,
+    isProtectedWorldKey: isProtectedWorldKey, normalizeWorldKey: normalizeWorldKey,
     get DELETED_NPC_IDS() { return DELETED_NPC_IDS; },
     set DELETED_NPC_IDS(v) { DELETED_NPC_IDS = Array.isArray(v) ? v : []; },
     get DELETED_MOB_SPOT_IDXS() { return DELETED_MOB_SPOT_IDXS; },

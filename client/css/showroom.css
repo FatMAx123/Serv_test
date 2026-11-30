@@ -177,6 +177,69 @@ html, body {
   font-size: 12px;
 }
 
+/* Showroom Category Tabs (Characters / Mobs) */
+.card-tabs {
+  padding: 8px;
+}
+
+.section-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.section-tab {
+  background: rgba(14, 17, 22, 0.85);
+  border: 1px solid rgba(224, 169, 83, 0.25);
+  color: var(--text-dim);
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.15s ease;
+}
+
+.section-tab:hover {
+  color: #fff;
+  border-color: var(--gold);
+  background: rgba(45, 55, 72, 0.75);
+}
+
+.section-tab.active {
+  background: linear-gradient(135deg, rgba(224, 169, 83, 0.32), rgba(184, 134, 11, 0.45));
+  border-color: var(--gold);
+  color: #fff;
+  box-shadow: 0 0 12px var(--gold-glow);
+}
+
+.mob-info-box {
+  margin-top: 10px;
+  padding: 10px;
+  background: rgba(14, 17, 22, 0.7);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  border-radius: 6px;
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--text-dim);
+}
+
+.mob-info-title {
+  color: var(--cyan);
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.mob-info-flavor {
+  margin-top: 6px;
+  color: #cbd5e1;
+  font-style: italic;
+}
+
 /* Form Controls */
 select, input[type="text"] {
   background: rgba(14, 17, 22, 0.9);

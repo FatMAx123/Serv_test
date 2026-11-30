@@ -11,7 +11,7 @@ const ROOT = path.join(__dirname, '..');
 const CLIENT_JS = path.join(ROOT, 'client', 'js');
 
 /** ES-модули (грузятся через type="module" / import) — их проверяем отдельно. */
-const ES_MODULES = new Set(['boot.module.js', 'char-model.js', 'char-select-room.js', 'showroom.js']);
+const ES_MODULES = new Set(['boot.module.js', 'char-model.js', 'char-select-room.js', 'mob-model.js', 'showroom.js']);
 
 function listClientJs() {
   return fs.readdirSync(CLIENT_JS)
@@ -869,5 +869,33 @@ module.exports = function (t) {
   t.ok(/case\s+'costume':/.test(iconsCode), 'l2-icon-assets отрисовывает силуэт костюма');
   t.ok(/_nameCanvas\.width\s*=\s*1024/.test(playerCode), 'плашка титула игрока в 1024x192 (высокая чёткость)');
   t.ok(/_nameTex\.generateMipmaps\s*=\s*true/.test(playerCode), 'мипмапы включены для предотвращения мыла на дистанции');
+
+  // 3D GPU-instanced loose_bolt with atlases & 3 LODs
+  t.suite('client: loose_bolt 3D instancing, atlases and LODs');
+  const mobDbSrc = fs.readFileSync(path.join(ROOT, 'shared', 'mob-db.js'), 'utf8');
+  const mobModelSrc = fs.readFileSync(path.join(CLIENT_JS, 'mob-model.js'), 'utf8');
+  const bootModSrc = fs.readFileSync(path.join(CLIENT_JS, 'boot.module.js'), 'utf8');
+  const netWsSrc = fs.readFileSync(path.join(CLIENT_JS, 'net-ws.js'), 'utf8');
+  const buildClientSrc = fs.readFileSync(path.join(ROOT, 'scripts', 'build-client.js'), 'utf8');
+  const boltDir = path.join(ROOT, 'client', 'assets', 'mobs', 'loose_bolt');
+
+  const mobDbMod = require(path.join(ROOT, 'shared', 'mob-db.js'));
+  const boltDef = mobDbMod && typeof mobDbMod.get === 'function' ? mobDbMod.get('loose_bolt') : null;
+  t.ok(boltDef && boltDef.model3d && boltDef.model3d.lod0 === 'loose_bolt.glb' && boltDef.model3d.lod1 === 'loose_bolt_lod1.glb' && boltDef.model3d.lod2 === 'loose_bolt_lod2.glb', 'MOB_DB.get("loose_bolt").model3d содержит LOD0/LOD1/LOD2');
+  t.ok(/loose_bolt_lod1\.glb/.test(mobDbSrc) && /loose_bolt_lod2\.glb/.test(mobDbSrc), 'MOB_DB содержит LOD1/LOD2 GLB для loose_bolt');
+  t.ok(/loose_bolt_atlas\.webp/.test(mobDbSrc), 'MOB_DB ссылается на 2x1 WebP атлас loose_bolt');
+  t.ok(/THREE\.InstancedMesh/.test(mobModelSrc) && /THREE\.DataTexture/.test(mobModelSrc), 'mob-model.js реализует GPU InstancedMesh + DataTexture скининг');
+  t.ok(/mergeGeometries/.test(mobModelSrc) && /customDepthMaterial/.test(mobModelSrc), 'mob-model.js объединяет меши атласа и настраивает customDepthMaterial');
+  t.ok(/window\.MobModel\s*=\s*MobModel/.test(bootModSrc), 'boot.module.js экспортирует window.MobModel');
+  t.ok(/MobModel\.syncAll/.test(netWsSrc) && /resolveEnemyHitKey/.test(netWsSrc), 'net-ws.js интегрирован с MobModel.syncAll и resolveEnemyHitKey');
+  t.ok(/\/assets\/mobs\/loose_bolt\//.test(buildClientSrc), 'build-client.js фильтрует ассеты loose_bolt на только 3D LOD GLB');
+
+  const lod0Size = fs.statSync(path.join(boltDir, 'loose_bolt.glb')).size;
+  const lod1Size = fs.statSync(path.join(boltDir, 'loose_bolt_lod1.glb')).size;
+  const lod2Size = fs.statSync(path.join(boltDir, 'loose_bolt_lod2.glb')).size;
+  t.ok(lod0Size > lod1Size && lod1Size > lod2Size && lod2Size > 10000, '3D LOD-файлы loose_bolt убывают по весу (LOD0 > LOD1 > LOD2)');
+  for (const af of ['loose_bolt_atlas.webp', 'loose_bolt_atlas_lod1.webp', 'loose_bolt_atlas_lod2.webp']) {
+    t.ok(fs.existsSync(path.join(boltDir, 'textures', af)), 'атлас присутствует: ' + af);
+  }
 };
 

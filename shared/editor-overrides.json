@@ -7216,7 +7216,393 @@
     "foliage_grass05_mt93l35z_l89a",
     "foliage_tree02_mtvz0ntf_fv7t",
     "foliage_matted_pratia_f_mt93l2vs_wxos",
-    "foliage_matted_pratia_c_mt93l2t3_c1pn"
+    "foliage_matted_pratia_c_mt93l2t3_c1pn",
+    "foliage_matted_pratia_g_mx0ri6bn_7scu",
+    "foliage_field_poppy_b_mx0ri6aa_shhu",
+    "foliage_field_poppy_b_mx0ri5rp_pec4",
+    "foliage_field_poppy_b_mx0ri6ec_2qcl",
+    "foliage_matted_pratia_g_mx0ri5v5_r5em",
+    "foliage_field_poppy_b_mx0ri5ug_xdej",
+    "foliage_matted_pratia_g_mx0ri6cz_69kk",
+    "foliage_matted_pratia_c_mx0ri6aa_kf6m",
+    "foliage_field_poppy_f_mx0ri5xw_iulu",
+    "foliage_field_poppy_b_mx0ri5wi_v6nx",
+    "foliage_field_poppy_f_mx0ri5sf_0t15",
+    "foliage_field_poppy_f_mx0ri5sf_ui7v",
+    "foliage_field_poppy_f_mx0ri5md_3e3m",
+    "foliage_field_poppy_b_mx0rigz1_m9o0",
+    "foliage_matted_pratia_g_mx0ri6bn_fkfi",
+    "foliage_matted_pratia_c_mx0ri5yl_20o5",
+    "foliage_field_poppy_f_mx0ri5ts_jy2c",
+    "foliage_matted_pratia_c_mx0ri5qe_pnnr",
+    "foliage_matted_pratia_g_mx0ri5qe_k526",
+    "foliage_field_poppy_b_mx0ri6ca_v5ho",
+    "foliage_field_poppy_b_mx0ri6bn_9mgj",
+    "foliage_field_poppy_f_mx0ri63p_hr66",
+    "foliage_field_poppy_f_mx0ri631_hf9g",
+    "foliage_matted_pratia_c_mx0ri61r_5av3",
+    "foliage_field_poppy_f_mx0ri5x7_wqh7",
+    "foliage_field_poppy_f_mx0ri5r1_2gc6",
+    "foliage_matted_pratia_g_mx0rigyb_hn42",
+    "foliage_field_poppy_f_mx0ri6ca_9tnu",
+    "foliage_matted_pratia_g_mx0ri6ay_sczx",
+    "foliage_matted_pratia_g_mx0ri5v5_grp9",
+    "foliage_matted_pratia_c_mx0ri6f0_ijpa",
+    "foliage_field_poppy_f_mx0ri6cz_pd20",
+    "foliage_matted_pratia_g_mx0ri6ay_amn5",
+    "foliage_field_poppy_f_mx0ri6aa_xvdb",
+    "foliage_field_poppy_f_mx0ri60o_lel6",
+    "foliage_field_poppy_b_mx0ri5za_8hxr",
+    "foliage_field_poppy_f_mx0ri5xw_1pll",
+    "foliage_field_poppy_b_mx0ri6f0_je7b",
+    "foliage_matted_pratia_c_mx0ri69m_q6v5",
+    "foliage_matted_pratia_g_mx0ri651_2eb9",
+    "foliage_field_poppy_f_mx0ri63p_yhfl",
+    "foliage_field_poppy_f_mx0ri5za_1qbr",
+    "foliage_matted_pratia_c_mx0ri5vu_gnmy",
+    "foliage_field_poppy_b_mx0ri5nn_fda8",
+    "foliage_matted_pratia_c_mx0ri6cz_7vj7",
+    "foliage_matted_pratia_g_mx0ri6aa_5lpt",
+    "foliage_field_poppy_b_mx0ri63q_bsg4",
+    "foliage_matted_pratia_c_mx0ri62e_ct73",
+    "foliage_matted_pratia_c_mx0ri60o_6zbj",
+    "foliage_matted_pratia_c_mx0ri5zy_wovq",
+    "foliage_field_poppy_f_mx0ri5zy_5mm5",
+    "foliage_matted_pratia_c_mx0ri5t3_6wvi",
+    "foliage_field_poppy_b_mx0ri5rp_044d",
+    "foliage_matted_pratia_c_mx0ri5sf_iqmf",
+    "foliage_field_poppy_b_mx0ri5wi_6c6h",
+    "foliage_field_poppy_f_mx0ri6fp_qp0v",
+    "foliage_matted_pratia_c_mx0ri6f1_fcra",
+    "foliage_matted_pratia_c_mx0ri5zy_rgf3",
+    "foliage_matted_pratia_g_mx0ri5ts_ws3w",
+    "foliage_field_poppy_f_mx0ri6f1_s5x9",
+    "foliage_field_poppy_b_mx0ri6ca_445b",
+    "foliage_matted_pratia_g_mx0ri6aa_tcog",
+    "foliage_field_poppy_b_mx0ri5za_dxql",
+    "foliage_field_poppy_f_mx0ri5yl_z2v2",
+    "foliage_matted_pratia_c_mx0ri5x7_y7np",
+    "foliage_matted_pratia_c_mx0ri5qe_prd0",
+    "foliage_matted_pratia_c_mx0ri5p4_lphn",
+    "foliage_field_poppy_b_mx0rigz1_ttec",
+    "foliage_matted_pratia_c_mx0ri68y_uhwj",
+    "foliage_matted_pratia_c_mx0ri66c_c93b",
+    "foliage_matted_pratia_c_mx0ri61r_wdgp",
+    "foliage_matted_pratia_g_mx0ri5kw_xcpa",
+    "foliage_field_poppy_b_mx0rigzo_twam",
+    "foliage_matted_pratia_g_mx0rigyb_hqso",
+    "foliage_field_poppy_b_mx0ri6aa_tdc6",
+    "foliage_matted_pratia_g_mx0ri60o_dg6r",
+    "foliage_matted_pratia_g_mx0ri631_oo43",
+    "foliage_field_poppy_b_mx0ri61r_yxct",
+    "foliage_matted_pratia_c_mx0ri5pq_7sac",
+    "foliage_matted_pratia_g_mx0ri68y_5atw",
+    "foliage_field_poppy_b_mx0ri631_lwgj",
+    "foliage_field_poppy_f_mx0rih1o_4atu",
+    "foliage_field_poppy_f_mx0ri5n0_mld5",
+    "foliage_field_poppy_f_mx0ri62e_4dq5",
+    "foliage_matted_pratia_c_mx0ri69m_mwu1",
+    "foliage_matted_pratia_g_mx0ri5md_xzsq",
+    "foliage_field_poppy_f_mx0ri651_v8js",
+    "foliage_matted_pratia_c_mx0ri5p4_qaaf",
+    "foliage_matted_pratia_c_mx0ri5r1_hj2c",
+    "foliage_field_poppy_f_mx0ri5n0_vizt",
+    "foliage_matted_pratia_c_mx0ri5rp_224s",
+    "foliage_field_poppy_b_mx0ri5r1_djoh",
+    "foliage_matted_pratia_c_mx0ri5yl_fuyv",
+    "foliage_field_poppy_b_mx0ri62e_lx9q",
+    "foliage_matted_pratia_c_mx0ri5md_va1y",
+    "foliage_matted_pratia_c_mx0ri5n0_ga58",
+    "foliage_field_poppy_f_mx0ri5pq_fk96",
+    "foliage_matted_pratia_c_mx0ri5lp_ctpk",
+    "foliage_field_poppy_f_mx0ri64d_xtbl",
+    "foliage_matted_pratia_c_mx0ri5pq_0675",
+    "foliage_matted_pratia_g_mx0ri5t3_bw75",
+    "foliage_matted_pratia_c_mx0ri5p4_72bn",
+    "foliage_tree26_mx0rmjkp_wtkg",
+    "foliage_tree043_mx0rmjjz_zwyp",
+    "foliage_matted_pratia_g_mx0rkxxm_tak3",
+    "foliage_matted_pratia_c_mx0rkxwy_9wfi",
+    "foliage_matted_pratia_c_mx0rkxw9_zknb",
+    "foliage_tree115_mx0rmjqz_jo9t",
+    "foliage_tree030_mx0rmjqy_abej",
+    "foliage_matted_pratia_g_mx0rkxw9_9k0c",
+    "foliage_field_poppy_f_mx0rkxyc_7qio",
+    "foliage_matted_pratia_g_mx0rkxw9_m42c",
+    "foliage_tree101_mx0rmjwx_uop8",
+    "foliage_tree080_mx0rmjru_wrsa",
+    "foliage_matted_pratia_g_mx0rkxjs_nb1o",
+    "foliage_tree084_mx0rmjru_dukf",
+    "foliage_tree062_mx0rmjix_0vnh",
+    "foliage_tree038_mx0rmjix_0hmw",
+    "foliage_field_poppy_f_mx0rkxw9_lomy",
+    "foliage_tree32_mx0rmjss_4mpa",
+    "foliage_tree046_mx0rmjru_wwrx",
+    "foliage_tree04_winter_mx0rmjkp_ktm7",
+    "foliage_field_poppy_f_mx0rkxyc_34ho",
+    "foliage_field_poppy_b_mx0rkxyc_f0uk",
+    "foliage_matted_pratia_g_mx0rkxxm_ah4o",
+    "foliage_tree001_mx0rmjlt_xhgz",
+    "foliage_tree15_mx0rmjjz_vg1r",
+    "foliage_matted_pratia_c_mx0rkxw9_55lw",
+    "foliage_tree112_mx0rmjvd_ipnx",
+    "foliage_tree095_mx0rmjjz_jpp0",
+    "foliage_field_poppy_f_mx0rkxjs_9v87",
+    "foliage_matted_pratia_c_mx0rkxjo_7byq",
+    "foliage_tree019_mx0rmjyn_ctxn",
+    "foliage_field_poppy_f_mx0rky0z_2jno",
+    "foliage_field_poppy_b_mx0rkxwy_azw6",
+    "foliage_matted_pratia_c_mx0rkxl3_0j0f",
+    "foliage_field_poppy_f_mx0rkxjs_165f",
+    "foliage_field_poppy_b_mx0rky0y_f8pz",
+    "foliage_matted_pratia_c_mx0rkxke_76fz",
+    "foliage_field_poppy_b_mx0ri5lp_r2bg",
+    "foliage_matted_pratia_g_mx0rkxwy_98mu",
+    "foliage_tree020_mx0rmjix_tq4k",
+    "foliage_matted_pratia_g_mx0rky0z_ms7y",
+    "foliage_field_poppy_f_mx0rkxzs_8aut",
+    "foliage_matted_pratia_g_mx0rkxzs_sruy",
+    "foliage_matted_pratia_g_mx0rkxzs_lxy8",
+    "foliage_field_poppy_f_mx0rkxzs_2682",
+    "foliage_field_poppy_f_mx0ri651_d6wm",
+    "foliage_matted_pratia_c_mx0rkxz0_vk25",
+    "foliage_field_poppy_f_mx0rkxzs_81pe",
+    "foliage_field_poppy_b_mx0rkxke_heac",
+    "foliage_field_poppy_b_mx0rkxz0_5491",
+    "foliage_matted_pratia_g_mx0rkxjo_e3hu",
+    "foliage_field_poppy_b_mx0ri68b_jx90",
+    "foliage_field_poppy_b_mx0ri5kw_uru1",
+    "foliage_matted_pratia_c_mx0rkxzs_wvos",
+    "foliage_tree008_mx0rmjyn_w85u",
+    "foliage_field_poppy_f_mx0rky0y_nz07",
+    "foliage_field_poppy_b_mx0ri5no_xkjc",
+    "foliage_matted_pratia_c_mx0ri69m_18qq",
+    "foliage_matted_pratia_g_mx0ri5l0_qya9",
+    "foliage_matted_pratia_c_mx0ri5l0_t593",
+    "foliage_field_poppy_b_mx0ri65o_n6y8",
+    "foliage_field_poppy_f_mx0rky1u_1qkl",
+    "foliage_matted_pratia_g_mx0ri69m_23pg",
+    "foliage_matted_pratia_c_mx0ri5kw_vn2c",
+    "foliage_tree054_mx0rmjxw_m716",
+    "foliage_field_poppy_b_mx0rky0y_xps4",
+    "foliage_matted_pratia_c_mx0ri64d_su6d",
+    "foliage_field_poppy_b_mx0ri65o_3hbq",
+    "foliage_matted_pratia_c_mx0ri65o_1s2a",
+    "foliage_matted_pratia_g_mx0rky0y_004a",
+    "foliage_field_poppy_f_mx0rky35_b7ky",
+    "foliage_field_poppy_f_mx0rkxvh_92n1",
+    "foliage_field_poppy_f_mx0rky4h_scz4",
+    "foliage_field_poppy_f_mx0rkxlq_r4rb",
+    "foliage_tree052_mx0rmjmt_ha3b",
+    "foliage_matted_pratia_c_mx0rky56_hb2g",
+    "foliage_tree01_mx0rmjov_4vjf",
+    "foliage_field_poppy_f_mx0rky2i_4daq",
+    "foliage_field_poppy_f_mx0rky4h_ykuw",
+    "foliage_field_poppy_b_mx0rkxw9_z14a",
+    "foliage_tree059_mx0rmjvd_rnns",
+    "foliage_matted_pratia_g_mx0rkxme_jg1e",
+    "foliage_matted_pratia_c_mx0rky36_u6su",
+    "foliage_field_poppy_b_mx0rky55_gw7h",
+    "foliage_matted_pratia_c_mx0rkxw9_dcpb",
+    "foliage_field_poppy_f_mx0rky4h_2zf4",
+    "foliage_matted_pratia_g_mx0rky3u_i3gp",
+    "foliage_tree023_mx0rmjmt_63yg",
+    "foliage_matted_pratia_c_mx0rkxw9_0h58",
+    "foliage_tree30_mx0rmjud_9ua2",
+    "foliage_matted_pratia_g_mx0rky3u_aozd",
+    "foliage_matted_pratia_c_mx0rkxod_tz9g",
+    "foliage_field_poppy_b_mx0rkxl3_gj2f",
+    "foliage_matted_pratia_g_mx0rkxke_q2k9",
+    "foliage_matted_pratia_c_mx0rkxu6_mss8",
+    "foliage_tree055_mx0rmjou_8cda",
+    "foliage_matted_pratia_g_mx0rky5t_em5b",
+    "foliage_tree086_mx0rmjss_ml1b",
+    "foliage_tree096_mx0rmjov_pyq3",
+    "foliage_tree008_mx0rmjmt_jg8e",
+    "foliage_field_poppy_f_mx0rky5t_zrnn",
+    "foliage_field_poppy_b_mx0rky56_nc8e",
+    "foliage_field_poppy_f_mx0rkxw9_b0bh",
+    "foliage_matted_pratia_c_mx0rkxuu_7yla",
+    "foliage_matted_pratia_c_mx0rkxsw_vzzh",
+    "foliage_tree030_mx0rmjyn_m47y",
+    "foliage_matted_pratia_g_mx0rky55_h51y",
+    "foliage_field_poppy_b_mx0rky55_9ufs",
+    "foliage_matted_pratia_g_mx0rkxqj_v1va",
+    "foliage_matted_pratia_c_mx0rky56_on4p",
+    "foliage_field_poppy_b_mx0rkxvh_8rtv",
+    "foliage_matted_pratia_g_mx0rkxvh_7v9u",
+    "foliage_matted_pratia_c_mx0rkxr6_c0lp",
+    "foliage_matted_pratia_c_mx0rkxvh_1hby",
+    "foliage_matted_pratia_c_mx0rkxvh_5qcs",
+    "foliage_matted_pratia_c_mx0rky56_ztdp",
+    "foliage_field_poppy_b_mx0rky5t_j4ru",
+    "foliage_field_poppy_b_mx0rky55_reyd",
+    "foliage_matted_pratia_c_mx0rkxrt_4p17",
+    "foliage_tree064_mx0rmjny_3rnb",
+    "foliage_field_poppy_b_mx0rkxn1_xbmo",
+    "foliage_field_poppy_b_mx0rkxme_y2rd",
+    "foliage_matted_pratia_g_mx0rkxlq_qlnz",
+    "foliage_matted_pratia_g_mx0rky2i_o3og",
+    "foliage_tree35_mx0rmjxv_nm34",
+    "foliage_field_poppy_f_mx0rkxl3_dhxz",
+    "foliage_matted_pratia_g_mx0rkxme_8043",
+    "foliage_matted_pratia_g_mx0rkxlq_ksqd",
+    "foliage_field_poppy_b_mx0rkxnp_w90l",
+    "foliage_field_poppy_b_mx0rkxn1_wobe",
+    "foliage_field_poppy_f_mx0rky4h_hopr",
+    "foliage_matted_pratia_c_mx0rky3u_e93d",
+    "foliage_field_poppy_b_mx0rky3t_fs9e",
+    "foliage_field_poppy_f_mx0rkxod_uk2f",
+    "foliage_field_poppy_b_mx0rky4h_3jmi",
+    "foliage_matted_pratia_g_mx0rkxn1_8as1",
+    "foliage_matted_pratia_c_mx0rkxqi_p4j0",
+    "foliage_matted_pratia_c_mx0rkxpv_rd9o",
+    "foliage_matted_pratia_g_mx0rky4h_seet",
+    "foliage_field_poppy_f_mx0rkxvh_7p23",
+    "foliage_field_poppy_f_mx0rkxti_u0di",
+    "foliage_matted_pratia_c_mx0rkxqi_xg8m",
+    "foliage_field_poppy_f_mx0rkxnp_maea",
+    "foliage_matted_pratia_c_mx0rkxrt_kc30",
+    "foliage_field_poppy_b_mx0rkxuu_wjb4",
+    "foliage_field_poppy_f_mx0rkxsw_tk6c",
+    "foliage_matted_pratia_g_mx0rkxuu_rw4l",
+    "foliage_matted_pratia_c_mx0rkxsw_c2lg",
+    "foliage_field_poppy_b_mx0rkxu6_1ncp",
+    "foliage_field_poppy_b_mx0rkxti_r0aw",
+    "foliage_field_poppy_b_mx0rkxu6_kddk",
+    "foliage_field_poppy_b_mx0rkxpv_8hpj",
+    "foliage_matted_pratia_c_mx0rkxp7_wukj",
+    "foliage_matted_pratia_g_mx0rky5t_ozl8",
+    "foliage_field_poppy_f_mx0rky6h_vuwm",
+    "foliage_field_poppy_f_mx0rky5t_9f4s",
+    "foliage_field_poppy_b_mx0rky5t_r3z8",
+    "foliage_matted_pratia_c_mx0rky5t_84ny",
+    "foliage_matted_pratia_c_mx0rky5t_8s1x",
+    "foliage_field_poppy_f_mx0rky5t_4r2v",
+    "foliage_matted_pratia_c_mx0rky5t_6njs",
+    "foliage_field_poppy_b_mx0rky5t_m18v",
+    "foliage_matted_pratia_c_mx0rky5t_6as1",
+    "foliage_field_poppy_b_mx0rky5t_ayf4",
+    "foliage_field_poppy_b_mx0rky55_xd8f",
+    "foliage_field_poppy_b_mx0rky5t_0viu",
+    "foliage_matted_pratia_g_mx0rky5t_gasz",
+    "foliage_matted_pratia_g_mx0rkyai_6arz",
+    "foliage_field_poppy_b_mx0rkxwy_ng25",
+    "foliage_matted_pratia_c_mx0rkxwy_gk0l",
+    "foliage_small_tree_rt_1_mx0rmjny_sx26",
+    "foliage_tree108_mx0rmjkp_rja3",
+    "foliage_field_poppy_b_mx0rky6h_i45m",
+    "foliage_field_poppy_f_mx0rky6h_d9a6",
+    "foliage_matted_pratia_c_mx0rky5t_0vdk",
+    "foliage_matted_pratia_g_mx0rky9u_75n2",
+    "foliage_matted_pratia_c_mx0rky6h_2s4y",
+    "foliage_field_poppy_f_mx0rky5t_h3lu",
+    "foliage_field_poppy_f_mx0rky5t_sbk9",
+    "foliage_matted_pratia_c_mx0rkyai_1whj",
+    "foliage_field_poppy_b_mx0rkyaj_qxq9",
+    "foliage_matted_pratia_g_mx0rkyai_6yil",
+    "foliage_field_poppy_b_mx0rkyai_feoa",
+    "foliage_field_poppy_f_mx0rky9u_04kh",
+    "foliage_field_poppy_f_mx0rkxxm_3wah",
+    "foliage_matted_pratia_g_mx0rkyai_9e17",
+    "foliage_matted_pratia_g_mx0rkyaj_bei4",
+    "foliage_matted_pratia_g_mx0rkxz0_p1qr",
+    "foliage_matted_pratia_c_mx0rkxwy_u3vc",
+    "foliage_matted_pratia_c_mx0rkxr6_fvj8",
+    "foliage_field_poppy_f_mx0rkxrt_just",
+    "foliage_matted_pratia_c_mx0rky3t_usfw",
+    "foliage_matted_pratia_c_mx0rky1u_wehh",
+    "foliage_field_poppy_f_mx0rky35_vmxc",
+    "foliage_field_poppy_f_mx0rky2i_008n",
+    "foliage_matted_pratia_c_mx0rky1u_5aho",
+    "foliage_matted_pratia_c_mx0rky35_bjh0",
+    "foliage_field_poppy_b_mx0rigzo_tcb5",
+    "foliage_matted_pratia_g_mx0ri69m_11uq",
+    "foliage_field_poppy_b_mx0rkxjo_xz8j",
+    "foliage_field_poppy_f_mx0rih0c_sxq7",
+    "foliage_field_poppy_f_mx0rih0c_7nna",
+    "foliage_matted_pratia_c_mx0ri69m_9u9a",
+    "foliage_field_poppy_b_mx0rky0z_yqxx",
+    "foliage_field_poppy_f_mx0ri68y_9j0e",
+    "foliage_matted_pratia_g_mx0ri5l0_uigg",
+    "foliage_field_poppy_b_mx0ri68b_ta37",
+    "foliage_matted_pratia_g_mx0ri67n_yxh6",
+    "foliage_matted_pratia_c_mx0rih1o_4bgh",
+    "foliage_field_poppy_b_mx0ri670_8h9f",
+    "foliage_field_poppy_b_mx0rigzo_noxw",
+    "foliage_matted_pratia_c_mx0rih11_g1w5",
+    "foliage_matted_pratia_c_mx0rih2c_fbum",
+    "foliage_field_poppy_b_mx0ri68b_lenn",
+    "foliage_matted_pratia_c_mx0rih11_18yk",
+    "foliage_field_poppy_f_mx0rigy7_tt4z",
+    "foliage_matted_pratia_g_mx0ri66c_9hnl",
+    "foliage_field_poppy_f_mx0ri66c_d4xp",
+    "foliage_matted_pratia_g_mx0ri67n_l71x",
+    "foliage_field_poppy_f_mx0rky36_ieed",
+    "foliage_field_poppy_f_mx0rih2c_kwja",
+    "foliage_matted_pratia_c_mx0rih1o_kajx",
+    "foliage_matted_pratia_c_mx0rih10_piss",
+    "foliage_field_poppy_f_mx0rky3t_r4tg",
+    "foliage_field_poppy_f_mx0rky36_sp6b",
+    "foliage_field_poppy_b_mx0rkxnp_a0p1",
+    "foliage_field_poppy_b_mx0rkxp7_hzdw",
+    "prop_field_poppy_e_1790016657242",
+    "foliage_tree14_mx0rn1g1_9wrz",
+    "foliage_tree047_mx0rn1g0_iapx",
+    "foliage_tree107_mx0rn1g1_dqbk",
+    "foliage_tree071_mx0rnyyn_btj1",
+    "foliage_tree069_mx0rnyno_0e1c",
+    "foliage_tree34_mx0rnyig_krxa",
+    "foliage_tree111_mx0rnxg7_y81i",
+    "foliage_tree093_mx0rnxct_sp0r",
+    "foliage_tree086_mx0rnxct_8itb",
+    "foliage_tree080_mx0rnwsi_1koe",
+    "foliage_tree109_mx0rnxe4_zsug",
+    "foliage_tree085_mx0rnyig_0e5z",
+    "foliage_tree082_mx0rnyrr_x52i",
+    "foliage_matted_pratia_c_mx0rit2u_y3xd",
+    "foliage_tree065_mx0rnyst_qx7y",
+    "foliage_tree110_mx0rnwps_kzhk",
+    "foliage_tree082_mx0rnwqi_6hb8",
+    "foliage_tree115_mx0rnwps_9w05",
+    "foliage_tree06_winter_mx0rnwps_h494",
+    "foliage_tree09_mx0rnwts_f792",
+    "foliage_tree033_mx0rnwpw_k0fe",
+    "foliage_tree080_mx0rnwt5_xhto",
+    "foliage_tree11_mx0rnwt5_yrbi",
+    "foliage_tree007_mx0rnwuo_0gjv",
+    "foliage_tree15_mx0rnxhe_x32n",
+    "foliage_tree101_mx0rnxct_w6jy",
+    "foliage_tree22_mx0rnxc3_438a",
+    "foliage_tree15_mx0rnxdf_o6oq",
+    "foliage_tree09_mx0rnxbh_wjoy",
+    "foliage_tree043_mx0rnxbh_90vf",
+    "foliage_tree093_mx0rnxc3_uuv8",
+    "foliage_tree098_mx0rnxap_qfdp",
+    "foliage_tree099_mx0rnx4y_vo9y",
+    "foliage_tree22_mx0rnx0y_zdfo",
+    "foliage_small_tree_rt_1_mx0rnx2a_e0hz",
+    "foliage_tree080_mx0rnx9l_a2bp",
+    "foliage_tree015_mx0rnx6m_37j0",
+    "foliage_tree014_mx0rnx4y_tc81",
+    "foliage_tree010_mx0rnx0c_eo9d",
+    "foliage_matted_pratia_c_mx0rit2v_tf2u",
+    "foliage_tree013_mx0rnwzq_kib3",
+    "foliage_tree01_winter_mx0rnwwc_09iy",
+    "foliage_tree054_mx0rnwz3_kwmq",
+    "foliage_tree093_mx0rnwvg_t62w",
+    "foliage_tree03_winter_mx0rnwuo_r6t5",
+    "foliage_tree092_mx0rnwvf_9qwe",
+    "foliage_tree26_mx0rnwuo_yqjh",
+    "foliage_tree_rt_1_mx0rnywd_ad8z",
+    "mkt_fol_matted_pratia_f_29",
+    "foliage_tree_rt_3_mx0ro9lm_jktc",
+    "foliage_tree047_mx0ro9fu_kjzo",
+    "foliage_tree099_mx0roca0_sga4",
+    "foliage_tree102_mx0roc42_kid5",
+    "foliage_tree091_mx0ro95r_0qiz",
+    "foliage_tree105_mx0roemt_mdm2",
+    "foliage_tree049_mx0roerh_7wfd"
   ],
   "cityNpcs": [
     {
@@ -7385,6 +7771,20 @@
       "np": [
         0.4762,
         0.4897
+      ]
+    },
+    {
+      "id": "innkeeper_greta",
+      "np": [
+        0.511281,
+        0.507528
+      ]
+    },
+    {
+      "id": "barman_hopper",
+      "np": [
+        0.512031,
+        0.506924
       ]
     },
     {
@@ -35953,38 +36353,6 @@
       "isFoliage": true
     },
     {
-      "id": "prop_field_poppy_e_1790016657242",
-      "meshType": "fbx",
-      "modelFile": "field_poppy_e.fbx",
-      "modelId": "field_poppy_e",
-      "name": "Мак полевой (Вариант E)",
-      "type": "prop",
-      "category": "bushes",
-      "position": {
-        "x": -47.571365660526794,
-        "y": 74.74948418060339,
-        "z": -6.3249876343987985
-      },
-      "rotation": {
-        "x": 0,
-        "y": 0,
-        "z": 0
-      },
-      "scale": {
-        "x": 0.0176,
-        "y": 0.0176,
-        "z": 0.0176
-      },
-      "collision": true,
-      "collisionShape": "box",
-      "collisionSize": {
-        "x": 3,
-        "y": 3,
-        "z": 3
-      },
-      "isFoliage": true
-    },
-    {
       "id": "prop_retro_bush1_fall_1793907535103",
       "meshType": "fbx",
       "modelFile": "retro_bush1_fall.fbx",
@@ -59310,7 +59678,9 @@
         "y": 0,
         "z": 0
       },
-      "walkable": true
+      "walkable": true,
+      "finger": "g|barrier_tav_building_01_col1|v0|s1_1_1",
+      "geoVerts": 0
     },
     {
       "id": "tav_building_01_col2",
@@ -59343,7 +59713,9 @@
         "x": 0,
         "y": 0,
         "z": 0
-      }
+      },
+      "finger": "g|barrier_tav_building_01_col2|v0|s1_1_1",
+      "geoVerts": 0
     },
     {
       "id": "tav_building_01_col3",
@@ -59376,7 +59748,9 @@
         "x": 0,
         "y": 0,
         "z": 0
-      }
+      },
+      "finger": "g|barrier_tav_building_01_col3|v0|s1_1_1",
+      "geoVerts": 0
     },
     {
       "id": "tav_building_01_col4",
@@ -59409,7 +59783,9 @@
         "x": 0,
         "y": 0,
         "z": 0
-      }
+      },
+      "finger": "g|barrier_tav_building_01_col4|v0|s1_1_1",
+      "geoVerts": 0
     },
     {
       "id": "tav_building_01_col5",
@@ -59442,7 +59818,9 @@
         "x": 0,
         "y": 0,
         "z": 0
-      }
+      },
+      "finger": "g|barrier_tav_building_01_col5|v0|s1_1_1",
+      "geoVerts": 0
     },
     {
       "id": "tav_building_01_col6",
@@ -59475,7 +59853,9 @@
         "x": 0,
         "y": 0,
         "z": 0
-      }
+      },
+      "finger": "g|barrier_tav_building_01_col6|v0|s1_1_1",
+      "geoVerts": 0
     },
     {
       "id": "tav_building_01_col7",
@@ -59508,7 +59888,9 @@
         "x": 0,
         "y": 0,
         "z": 0
-      }
+      },
+      "finger": "g|barrier_tav_building_01_col7|v0|s1_1_1",
+      "geoVerts": 0
     },
     {
       "id": "tav_building_01_col8",
@@ -59542,7 +59924,9 @@
         "y": 0,
         "z": 0
       },
-      "walkable": true
+      "walkable": true,
+      "finger": "g|barrier_tav_building_01_col8|v0|s1_1_1",
+      "geoVerts": 0
     },
     {
       "id": "tav_building_01_col9",
@@ -59575,7 +59959,9 @@
         "x": 0,
         "y": 0,
         "z": 0
-      }
+      },
+      "finger": "g|barrier_tav_building_01_col9|v0|s1_1_1",
+      "geoVerts": 0
     },
     {
       "id": "tav_building_01_col10",
@@ -59608,7 +59994,9 @@
         "x": 0,
         "y": 0,
         "z": 0
-      }
+      },
+      "finger": "g|barrier_tav_building_01_col10|v0|s1_1_1",
+      "geoVerts": 0
     },
     {
       "id": "tav_bar_01",
@@ -59673,7 +60061,9 @@
         "x": 0,
         "y": 0,
         "z": 0
-      }
+      },
+      "finger": "g|barrier_tav_bar_01_col1|v0|s1_1_1",
+      "geoVerts": 0
     },
     {
       "id": "tav_bar_01_col2",
@@ -59706,7 +60096,9 @@
         "x": 0,
         "y": 0,
         "z": 0
-      }
+      },
+      "finger": "g|barrier_tav_bar_01_col2|v0|s1_1_1",
+      "geoVerts": 0
     },
     {
       "id": "tav_bar_01_col3",
@@ -59739,7 +60131,9 @@
         "x": 0,
         "y": 0,
         "z": 0
-      }
+      },
+      "finger": "g|barrier_tav_bar_01_col3|v0|s1_1_1",
+      "geoVerts": 0
     },
     {
       "id": "tav_spiral_01",
@@ -61891,7 +62285,9 @@
         "axis": "x",
         "speed": -0.42,
         "pivotY": 3.735
-      }
+      },
+      "finger": "g|prop_tav_sitewheel_01|v0|s1_1_1",
+      "geoVerts": 0
     },
     {
       "id": "mkt_pavilion_01",
@@ -61957,7 +62353,9 @@
         "x": 0,
         "y": 0,
         "z": 0
-      }
+      },
+      "finger": "g|barrier_mkt_pavilion_01_col1|v0|s1_1_1",
+      "geoVerts": 0
     },
     {
       "id": "mkt_pavilion_01_col2",
@@ -61990,7 +62388,9 @@
         "x": 0,
         "y": 0,
         "z": 0
-      }
+      },
+      "finger": "g|barrier_mkt_pavilion_01_col2|v0|s1_1_1",
+      "geoVerts": 0
     },
     {
       "id": "mkt_stall_operator_01",
@@ -67236,7 +67636,9 @@
         "x": 0,
         "y": 0,
         "z": 0
-      }
+      },
+      "finger": "g|prop_mkt_airship_mooring_mast_01|v0|s0.24_0.24_0.24",
+      "geoVerts": 0
     },
     {
       "id": "mkt_airship_01",
@@ -67267,7 +67669,9 @@
         "amp": 0.8,
         "period": 9,
         "sway": 0.03
-      }
+      },
+      "finger": "g|prop_mkt_airship_01|v0|s0.13_0.13_0.13",
+      "geoVerts": 0
     },
     {
       "id": "mkt_house_red_01",
@@ -80789,30 +81193,6 @@
       "isFoliage": true
     },
     {
-      "id": "mkt_fol_matted_pratia_f_29",
-      "name": "Пратия стелющаяся (Ковер F) (Растительность) (Растительность) (Растительность) (Растительность) (Растительность) (Растительность) (Растительность) (Растительность) (Растительность) (Растительность) (Растительность) (Растительность) (Растительность) (Растительность) (Растительность) (Растительность) (Растительность) (Растительность)",
-      "type": "prop",
-      "meshType": "fbx",
-      "modelId": "matted_pratia_f",
-      "modelFile": "matted_pratia_f.fbx",
-      "position": {
-        "x": -2.082,
-        "y": 76.147,
-        "z": -27.584
-      },
-      "rotation": {
-        "x": 0,
-        "y": 3.6433,
-        "z": 0
-      },
-      "scale": {
-        "x": 0.03874,
-        "y": 0.03874,
-        "z": 0.03874
-      },
-      "isFoliage": true
-    },
-    {
       "id": "mkt_fol_matted_pratia_c_26",
       "name": "Пратия стелющаяся (Ковер C) (Растительность) (Растительность) (Растительность) (Растительность) (Растительность) (Растительность) (Растительность) (Растительность) (Растительность) (Растительность) (Растительность) (Растительность) (Растительность) (Растительность) (Растительность) (Растительность) (Растительность) (Растительность)",
       "type": "prop",
@@ -86787,6 +87167,6583 @@
         "z": 0.05326
       },
       "isFoliage": true
+    },
+    {
+      "id": "foliage_matted_pratia_g_mx0rjzh7_6n6a",
+      "name": "Пратия стелющаяся (Ковер G) (Растительность)",
+      "type": "prop",
+      "meshType": "fbx",
+      "modelId": "matted_pratia_g",
+      "modelFile": "matted_pratia_g.fbx",
+      "position": {
+        "x": -68.88742835409977,
+        "y": 74.00317467911174,
+        "z": 24.49839159988732
+      },
+      "rotation": {
+        "x": -0.05400799914172198,
+        "y": 3.423799075238633,
+        "z": -0.06176804544620454
+      },
+      "scale": {
+        "x": 0.09545169115387928,
+        "y": 0.09545169115387928,
+        "z": 0.09545169115387928
+      },
+      "isFoliage": true
+    },
+    {
+      "id": "foliage_matted_pratia_c_mx0rjzh7_x8bb",
+      "name": "Пратия стелющаяся (Ковер C) (Растительность)",
+      "type": "prop",
+      "meshType": "fbx",
+      "modelId": "matted_pratia_c",
+      "modelFile": "matted_pratia_c.fbx",
+      "position": {
+        "x": -82.49966402052927,
+        "y": 73.47188151946366,
+        "z": 38.02687982724899
+      },
+      "rotation": {
+        "x": 0.05768515447534213,
+        "y": 3.5409430625209057,
+        "z": -0.0014300208067873623
+      },
+      "scale": {
+        "x": 0.25080132197372945,
+        "y": 0.25080132197372945,
+        "z": 0.25080132197372945
+      },
+      "isFoliage": true
+    },
+    {
+      "id": "foliage_field_poppy_b_mx0rjzh7_qdkw",
+      "name": "Мак полевой (Вариант B) (Растительность)",
+      "type": "prop",
+      "meshType": "fbx",
+      "modelId": "field_poppy_b",
+      "modelFile": "field_poppy_b.fbx",
+      "position": {
+        "x": -59.923731068687175,
+        "y": 74.28980989018056,
+        "z": 34.27015781945893
+      },
+      "rotation": {
+        "x": -0.0653042520154149,
+        "y": 5.271195525694342,
+        "z": 0.04956949880127849
+      },
+      "scale": {
+        "x": 0.03061540553738162,
+        "y": 0.03061540553738162,
+        "z": 0.03061540553738162
+      },
+      "isFoliage": true
+    },
+    {
+      "id": "foliage_field_poppy_b_mx0rjzks_crmv",
+      "name": "Мак полевой (Вариант B) (Растительность)",
+      "type": "prop",
+      "meshType": "fbx",
+      "modelId": "field_poppy_b",
+      "modelFile": "field_poppy_b.fbx",
+      "position": {
+        "x": -69.9640565365903,
+        "y": 73.94843434517175,
+        "z": 35.894220527988416
+      },
+      "rotation": {
+        "x": 0.013322644502322565,
+        "y": 3.285253816386916,
+        "z": -0.014391927424878354
+      },
+      "scale": {
+        "x": 0.050281511637141105,
+        "y": 0.050281511637141105,
+        "z": 0.050281511637141105
+      },
+      "isFoliage": true
+    },
+    {
+      "id": "foliage_field_poppy_f_mx0rjzks_l8nq",
+      "name": "Мак полевой (Вариант F) (Растительность)",
+      "type": "prop",
+      "meshType": "fbx",
+      "modelId": "field_poppy_f",
+      "modelFile": "field_poppy_f.fbx",
+      "position": {
+        "x": -58.61469966239704,
+        "y": 74.33873904051241,
+        "z": 24.932531961343162
+      },
+      "rotation": {
+        "x": 0.01746792962371248,
+        "y": 0.26871235262432847,
+        "z": 0.04603481292147831
+      },
+      "scale": {
+        "x": 0.04235910779349116,
+        "y": 0.04235910779349116,
+        "z": 0.04235910779349116
+      },
+      "isFoliage": true
+    },
+    {
+      "id": "foliage_matted_pratia_g_mx0rjzks_wqzk",
+      "name": "Пратия стелющаяся (Ковер G) (Растительность)",
+      "type": "prop",
+      "meshType": "fbx",
+      "modelId": "matted_pratia_g",
+      "modelFile": "matted_pratia_g.fbx",
+      "position": {
+        "x": -75.25298128673373,
+        "y": 73.77965324935737,
+        "z": 33.276615687039595
+      },
+      "rotation": {
+        "x": 0.010250290276461226,
+        "y": 0.16280170282639397,
+        "z": -0.03190198850334822
+      },
+      "scale": {
+        "x": 0.1611421252428624,
+        "y": 0.1611421252428624,
+        "z": 0.1611421252428624
+      },
+      "isFoliage": true
+    },
+    {
+      "id": "foliage_tree100_mx0ro5l8_s41n",
+      "name": "Ретро дерево №100 (Растительность)",
+      "type": "prop",
+      "meshType": "fbx",
+      "modelId": "tree100",
+      "modelFile": "tree100.fbx",
+      "position": {
+        "x": -1.734718532601131,
+        "y": 76.1931234381312,
+        "z": -8.048474408022862
+      },
+      "rotation": {
+        "x": -0.05396710661984234,
+        "y": 0.9884561431010171,
+        "z": 0.04865376350328541
+      },
+      "scale": {
+        "x": 0.04102763145170031,
+        "y": 0.04102763145170031,
+        "z": 0.04102763145170031
+      },
+      "isFoliage": true
+    },
+    {
+      "id": "foliage_tree077_mx0ro5mc_5b0r",
+      "name": "Ретро дерево №077 (Растительность)",
+      "type": "prop",
+      "meshType": "fbx",
+      "modelId": "tree077",
+      "modelFile": "tree077.fbx",
+      "position": {
+        "x": -7.279124321408995,
+        "y": 76.00441188325625,
+        "z": -6.631548039548742
+      },
+      "rotation": {
+        "x": 0.0014475925236689215,
+        "y": 2.2798559821740225,
+        "z": 0.04299737105985248
+      },
+      "scale": {
+        "x": 0.04627983150559965,
+        "y": 0.04627983150559965,
+        "z": 0.04627983150559965
+      },
+      "isFoliage": true
+    },
+    {
+      "id": "foliage_tree035_mx0ro5o8_bsxl",
+      "name": "Ретро дерево №035 (Растительность)",
+      "type": "prop",
+      "meshType": "fbx",
+      "modelId": "tree035",
+      "modelFile": "tree035.fbx",
+      "position": {
+        "x": -6.239723767663285,
+        "y": 76.03434340775512,
+        "z": -11.868141725118967
+      },
+      "rotation": {
+        "x": 0.03643002234364806,
+        "y": 4.62836756416493,
+        "z": -0.06192170234132106
+      },
+      "scale": {
+        "x": 0.0241714248458837,
+        "y": 0.0241714248458837,
+        "z": 0.0241714248458837
+      },
+      "isFoliage": true
+    },
+    {
+      "id": "foliage_tree087_mx0ro5qn_cvmx",
+      "name": "Ретро дерево №087 (Растительность)",
+      "type": "prop",
+      "meshType": "fbx",
+      "modelId": "tree087",
+      "modelFile": "tree087.fbx",
+      "position": {
+        "x": -11.656763472893754,
+        "y": 75.85679614075558,
+        "z": -9.802477372361027
+      },
+      "rotation": {
+        "x": 0.011240917635060856,
+        "y": 4.019107252393008,
+        "z": 0.007908398495594418
+      },
+      "scale": {
+        "x": 0.04248231830801942,
+        "y": 0.04248231830801942,
+        "z": 0.04248231830801942
+      },
+      "isFoliage": true
+    },
+    {
+      "id": "foliage_tree062_mx0ro5za_q7e1",
+      "name": "Ретро дерево №062 (Растительность)",
+      "type": "prop",
+      "meshType": "fbx",
+      "modelId": "tree062",
+      "modelFile": "tree062.fbx",
+      "position": {
+        "x": -16.44058674136469,
+        "y": 75.70276530068102,
+        "z": -11.853302736639169
+      },
+      "rotation": {
+        "x": -0.053821337305149944,
+        "y": 1.6697821420658923,
+        "z": 0.007965589733955065
+      },
+      "scale": {
+        "x": 0.024422045546839286,
+        "y": 0.024422045546839286,
+        "z": 0.024422045546839286
+      },
+      "isFoliage": true
+    },
+    {
+      "id": "foliage_dead_tree_rt_1_mx0ro63d_075s",
+      "name": "Мертвое древо №1 (Растительность)",
+      "type": "prop",
+      "meshType": "fbx",
+      "modelId": "dead_tree_rt_1",
+      "modelFile": "dead_tree_rt_1.fbx",
+      "position": {
+        "x": -20.64390180873212,
+        "y": 75.5846554781692,
+        "z": -16.694921132811917
+      },
+      "rotation": {
+        "x": 0.05912344932673614,
+        "y": 1.5242509068139258,
+        "z": 0.05994479732970666
+      },
+      "scale": {
+        "x": 1.6062762802924282,
+        "y": 1.6062762802924282,
+        "z": 1.6062762802924282
+      },
+      "isFoliage": true
+    },
+    {
+      "id": "foliage_tree34_mx0ro69n_cxzp",
+      "name": "Дерево лесное №34 (Растительность)",
+      "type": "prop",
+      "meshType": "fbx",
+      "modelId": "tree34",
+      "modelFile": "tree34.fbx",
+      "position": {
+        "x": -16.049916120117132,
+        "y": 75.73314866327158,
+        "z": -20.079427568760444
+      },
+      "rotation": {
+        "x": 0.029697038828522,
+        "y": 1.1612905931153763,
+        "z": -0.04760815094545433
+      },
+      "scale": {
+        "x": 1.0857296700015013,
+        "y": 1.0857296700015013,
+        "z": 1.0857296700015013
+      },
+      "isFoliage": true
+    },
+    {
+      "id": "foliage_tree21_mx0ro6ca_7wg8",
+      "name": "Дерево лесное №21 (Растительность)",
+      "type": "prop",
+      "meshType": "fbx",
+      "modelId": "tree21",
+      "modelFile": "tree21.fbx",
+      "position": {
+        "x": -10.270733541669296,
+        "y": 75.90533189455135,
+        "z": -19.358823769939345
+      },
+      "rotation": {
+        "x": -0.016086926298640607,
+        "y": 0.5406179545243579,
+        "z": -0.06400386261304854
+      },
+      "scale": {
+        "x": 0.8234373581582873,
+        "y": 0.8234373581582873,
+        "z": 0.8234373581582873
+      },
+      "isFoliage": true
+    },
+    {
+      "id": "foliage_tree29_mx0ro6hd_81bk",
+      "name": "Дерево лесное №29 (Растительность)",
+      "type": "prop",
+      "meshType": "fbx",
+      "modelId": "tree29",
+      "modelFile": "tree29.fbx",
+      "position": {
+        "x": -5.3574693645568425,
+        "y": 76.05487911351584,
+        "z": -17.974025089627823
+      },
+      "rotation": {
+        "x": 0.020121891450985658,
+        "y": 2.3232983439070867,
+        "z": -0.06895104557065011
+      },
+      "scale": {
+        "x": 1.0322098058192732,
+        "y": 1.0322098058192732,
+        "z": 1.0322098058192732
+      },
+      "isFoliage": true
+    },
+    {
+      "id": "foliage_tree088_mx0ro837_qnq2",
+      "name": "Ретро дерево №088 (Растительность)",
+      "type": "prop",
+      "meshType": "fbx",
+      "modelId": "tree088",
+      "modelFile": "tree088.fbx",
+      "position": {
+        "x": 1.7556358930163594,
+        "y": 76.30850444558608,
+        "z": -15.013446010857919
+      },
+      "rotation": {
+        "x": 0.01781121189880972,
+        "y": 4.710256437266568,
+        "z": 0.03608796763858081
+      },
+      "scale": {
+        "x": 0.03266779821503977,
+        "y": 0.03266779821503977,
+        "z": 0.03266779821503977
+      },
+      "isFoliage": true
+    },
+    {
+      "id": "foliage_tree079_mx0ro8cd_rryl",
+      "name": "Ретро дерево №079 (Растительность)",
+      "type": "prop",
+      "meshType": "fbx",
+      "modelId": "tree079",
+      "modelFile": "tree079.fbx",
+      "position": {
+        "x": 3.9891513823160145,
+        "y": 76.39179580425163,
+        "z": -9.866044088066936
+      },
+      "rotation": {
+        "x": 0.04546108882452749,
+        "y": 0.6565145589870172,
+        "z": 0.032354581259801174
+      },
+      "scale": {
+        "x": 0.04671945732168922,
+        "y": 0.04671945732168922,
+        "z": 0.04671945732168922
+      },
+      "isFoliage": true
+    },
+    {
+      "id": "foliage_tree011_mx0roegu_vyo6",
+      "name": "Ретро дерево №011 (Растительность)",
+      "type": "prop",
+      "meshType": "fbx",
+      "modelId": "tree011",
+      "modelFile": "tree011.fbx",
+      "position": {
+        "x": 2.0625364439255893,
+        "y": 76.31072350451267,
+        "z": -23.409282642504742
+      },
+      "rotation": {
+        "x": -0.03415023762827747,
+        "y": 1.6257849992658486,
+        "z": 0.03379188836069046
+      },
+      "scale": {
+        "x": 0.029123746999213447,
+        "y": 0.029123746999213447,
+        "z": 0.029123746999213447
+      },
+      "isFoliage": true
+    },
+    {
+      "id": "foliage_tree098_mx0roej9_5l17",
+      "name": "Ретро дерево №098 (Растительность)",
+      "type": "prop",
+      "meshType": "fbx",
+      "modelId": "tree098",
+      "modelFile": "tree098.fbx",
+      "position": {
+        "x": -2.550996641423152,
+        "y": 76.15616813163902,
+        "z": -25.795313949377622
+      },
+      "rotation": {
+        "x": 0.03469267197948183,
+        "y": 0.007198904336926953,
+        "z": 0.01080392872331826
+      },
+      "scale": {
+        "x": 0.029832193137010594,
+        "y": 0.029832193137010594,
+        "z": 0.029832193137010594
+      },
+      "isFoliage": true
+    },
+    {
+      "id": "tp_plaza_01",
+      "name": "Круглая площадь телепорта с рельсами",
+      "type": "prop",
+      "meshType": "glb",
+      "modelId": "tp_plaza",
+      "modelFile": "teleport/tp_plaza.glb",
+      "category": "monuments",
+      "position": {
+        "x": 118,
+        "y": 77.362,
+        "z": -178
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "instanced": true,
+      "distClass": "building",
+      "drawDist": 320,
+      "lodDist": [
+        65,
+        150
+      ],
+      "castShadow": false,
+      "collision": false
+    },
+    {
+      "id": "tp_plaza_deck_1",
+      "name": "Коллизия: Палуба площади телепорта",
+      "type": "prop",
+      "meshType": "collision_box",
+      "position": {
+        "x": 111.68,
+        "y": 77.412,
+        "z": -178
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collision": true,
+      "collisionShape": "box",
+      "collisionSize": {
+        "x": 16.959,
+        "y": 2.3,
+        "z": 29.6
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "walkable": true
+    },
+    {
+      "id": "tp_plaza_deck_2",
+      "name": "Коллизия: Палуба площади телепорта",
+      "type": "prop",
+      "meshType": "collision_box",
+      "position": {
+        "x": 126.48,
+        "y": 77.412,
+        "z": -185.279
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collision": true,
+      "collisionShape": "box",
+      "collisionSize": {
+        "x": 12.641,
+        "y": 2.3,
+        "z": 15.043
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "walkable": true
+    },
+    {
+      "id": "tp_plaza_deck_3",
+      "name": "Коллизия: Палуба площади телепорта",
+      "type": "prop",
+      "meshType": "collision_box",
+      "position": {
+        "x": 121.397,
+        "y": 77.412,
+        "z": -169.703
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collision": true,
+      "collisionShape": "box",
+      "collisionSize": {
+        "x": 2.475,
+        "y": 2.3,
+        "z": 13.007
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "walkable": true
+    },
+    {
+      "id": "tp_plaza_deck_4",
+      "name": "Коллизия: Палуба площади телепорта",
+      "type": "prop",
+      "meshType": "collision_box",
+      "position": {
+        "x": 127.717,
+        "y": 77.412,
+        "z": -168.103
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collision": true,
+      "collisionShape": "box",
+      "collisionSize": {
+        "x": 10.166,
+        "y": 2.3,
+        "z": 9.807
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "walkable": true
+    },
+    {
+      "id": "tp_plaza_deck_5",
+      "name": "Коллизия: Палуба площади телепорта",
+      "type": "prop",
+      "meshType": "collision_box",
+      "position": {
+        "x": 128.417,
+        "y": 77.412,
+        "z": -175.382
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collision": true,
+      "collisionShape": "box",
+      "collisionSize": {
+        "x": 8.766,
+        "y": 2.3,
+        "z": 4.75
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "walkable": true
+    },
+    {
+      "id": "tp_plaza_rstep_1",
+      "name": "Коллизия: Пандус площади телепорта",
+      "type": "prop",
+      "meshType": "collision_box",
+      "position": {
+        "x": 133.325,
+        "y": 78.962,
+        "z": -178
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collision": true,
+      "collisionShape": "box",
+      "collisionSize": {
+        "x": 0.93,
+        "y": 0.5,
+        "z": 7.2
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "walkable": true
+    },
+    {
+      "id": "tp_plaza_rstep_2",
+      "name": "Коллизия: Пандус площади телепорта",
+      "type": "prop",
+      "meshType": "collision_box",
+      "position": {
+        "x": 118,
+        "y": 78.962,
+        "z": -193.325
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collision": true,
+      "collisionShape": "box",
+      "collisionSize": {
+        "x": 7.2,
+        "y": 0.5,
+        "z": 0.93
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "walkable": true
+    },
+    {
+      "id": "tp_plaza_rstep_3",
+      "name": "Коллизия: Пандус площади телепорта",
+      "type": "prop",
+      "meshType": "collision_box",
+      "position": {
+        "x": 118,
+        "y": 78.712,
+        "z": -194.075
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collision": true,
+      "collisionShape": "box",
+      "collisionSize": {
+        "x": 7.5,
+        "y": 0.5,
+        "z": 0.93
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "walkable": true
+    },
+    {
+      "id": "tp_plaza_rstep_4",
+      "name": "Коллизия: Пандус площади телепорта",
+      "type": "prop",
+      "meshType": "collision_box",
+      "position": {
+        "x": 118,
+        "y": 78.462,
+        "z": -194.825
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collision": true,
+      "collisionShape": "box",
+      "collisionSize": {
+        "x": 7.8,
+        "y": 0.5,
+        "z": 0.93
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "walkable": true
+    },
+    {
+      "id": "tp_plaza_rstep_5",
+      "name": "Коллизия: Пандус площади телепорта",
+      "type": "prop",
+      "meshType": "collision_box",
+      "position": {
+        "x": 118,
+        "y": 78.212,
+        "z": -195.575
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collision": true,
+      "collisionShape": "box",
+      "collisionSize": {
+        "x": 8.1,
+        "y": 0.5,
+        "z": 0.93
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "walkable": true
+    },
+    {
+      "id": "tp_plaza_rstep_6",
+      "name": "Коллизия: Пандус площади телепорта",
+      "type": "prop",
+      "meshType": "collision_box",
+      "position": {
+        "x": 118,
+        "y": 77.962,
+        "z": -196.325
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collision": true,
+      "collisionShape": "box",
+      "collisionSize": {
+        "x": 8.4,
+        "y": 0.5,
+        "z": 0.93
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "walkable": true
+    },
+    {
+      "id": "tp_plaza_rstep_7",
+      "name": "Коллизия: Пандус площади телепорта",
+      "type": "prop",
+      "meshType": "collision_box",
+      "position": {
+        "x": 118,
+        "y": 77.712,
+        "z": -197.075
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collision": true,
+      "collisionShape": "box",
+      "collisionSize": {
+        "x": 8.7,
+        "y": 0.5,
+        "z": 0.93
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "walkable": true
+    },
+    {
+      "id": "tp_plaza_rstep_8",
+      "name": "Коллизия: Пандус площади телепорта",
+      "type": "prop",
+      "meshType": "collision_box",
+      "position": {
+        "x": 102.675,
+        "y": 78.962,
+        "z": -178
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collision": true,
+      "collisionShape": "box",
+      "collisionSize": {
+        "x": 0.93,
+        "y": 0.5,
+        "z": 7.2
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "walkable": true
+    },
+    {
+      "id": "tp_plaza_rstep_9",
+      "name": "Коллизия: Пандус площади телепорта",
+      "type": "prop",
+      "meshType": "collision_box",
+      "position": {
+        "x": 101.925,
+        "y": 78.712,
+        "z": -178
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collision": true,
+      "collisionShape": "box",
+      "collisionSize": {
+        "x": 0.93,
+        "y": 0.5,
+        "z": 7.5
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "walkable": true
+    },
+    {
+      "id": "tp_plaza_rstep_10",
+      "name": "Коллизия: Пандус площади телепорта",
+      "type": "prop",
+      "meshType": "collision_box",
+      "position": {
+        "x": 101.175,
+        "y": 78.462,
+        "z": -178
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collision": true,
+      "collisionShape": "box",
+      "collisionSize": {
+        "x": 0.93,
+        "y": 0.5,
+        "z": 7.8
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "walkable": true
+    },
+    {
+      "id": "tp_plaza_rstep_11",
+      "name": "Коллизия: Пандус площади телепорта",
+      "type": "prop",
+      "meshType": "collision_box",
+      "position": {
+        "x": 100.425,
+        "y": 78.212,
+        "z": -178
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collision": true,
+      "collisionShape": "box",
+      "collisionSize": {
+        "x": 0.93,
+        "y": 0.5,
+        "z": 8.1
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "walkable": true
+    },
+    {
+      "id": "tp_plaza_rstep_12",
+      "name": "Коллизия: Пандус площади телепорта",
+      "type": "prop",
+      "meshType": "collision_box",
+      "position": {
+        "x": 99.675,
+        "y": 77.962,
+        "z": -178
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collision": true,
+      "collisionShape": "box",
+      "collisionSize": {
+        "x": 0.93,
+        "y": 0.5,
+        "z": 8.4
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "walkable": true
+    },
+    {
+      "id": "tp_spider_walker_01",
+      "name": "Паровой шагоход-телепорт «Паук»",
+      "type": "prop",
+      "meshType": "glb",
+      "modelId": "tp_spider_walker",
+      "modelFile": "teleport/tp_spider_walker.glb",
+      "category": "transport",
+      "position": {
+        "x": 118,
+        "y": 79.672,
+        "z": -178
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "instanced": true,
+      "distClass": "building",
+      "drawDist": 280,
+      "lodDist": [
+        48,
+        115
+      ],
+      "collision": false
+    },
+    {
+      "id": "tp_spider_walker_01_col1",
+      "name": "Коллизия: Паровой шагоход-телепорт «Паук»",
+      "type": "prop",
+      "meshType": "collision_box",
+      "position": {
+        "x": 120.314,
+        "y": 82.967,
+        "z": -176.977
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collision": true,
+      "collisionShape": "box",
+      "collisionSize": {
+        "x": 0.309,
+        "y": 0.45,
+        "z": 1.32
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "walkable": true
+    },
+    {
+      "id": "tp_spider_walker_01_col2",
+      "name": "Коллизия: Паровой шагоход-телепорт «Паук»",
+      "type": "prop",
+      "meshType": "collision_box",
+      "position": {
+        "x": 120.623,
+        "y": 82.732,
+        "z": -176.977
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collision": true,
+      "collisionShape": "box",
+      "collisionSize": {
+        "x": 0.309,
+        "y": 0.45,
+        "z": 1.32
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "walkable": true
+    },
+    {
+      "id": "tp_spider_walker_01_col3",
+      "name": "Коллизия: Паровой шагоход-телепорт «Паук»",
+      "type": "prop",
+      "meshType": "collision_box",
+      "position": {
+        "x": 120.933,
+        "y": 82.497,
+        "z": -176.977
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collision": true,
+      "collisionShape": "box",
+      "collisionSize": {
+        "x": 0.309,
+        "y": 0.45,
+        "z": 1.32
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "walkable": true
+    },
+    {
+      "id": "tp_spider_walker_01_col4",
+      "name": "Коллизия: Паровой шагоход-телепорт «Паук»",
+      "type": "prop",
+      "meshType": "collision_box",
+      "position": {
+        "x": 121.242,
+        "y": 82.262,
+        "z": -176.977
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collision": true,
+      "collisionShape": "box",
+      "collisionSize": {
+        "x": 0.309,
+        "y": 0.45,
+        "z": 1.32
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "walkable": true
+    },
+    {
+      "id": "tp_spider_walker_01_col5",
+      "name": "Коллизия: Паровой шагоход-телепорт «Паук»",
+      "type": "prop",
+      "meshType": "collision_box",
+      "position": {
+        "x": 121.552,
+        "y": 82.027,
+        "z": -176.977
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collision": true,
+      "collisionShape": "box",
+      "collisionSize": {
+        "x": 0.309,
+        "y": 0.45,
+        "z": 1.32
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "walkable": true
+    },
+    {
+      "id": "tp_spider_walker_01_col6",
+      "name": "Коллизия: Паровой шагоход-телепорт «Паук»",
+      "type": "prop",
+      "meshType": "collision_box",
+      "position": {
+        "x": 121.861,
+        "y": 81.792,
+        "z": -176.977
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collision": true,
+      "collisionShape": "box",
+      "collisionSize": {
+        "x": 0.309,
+        "y": 0.45,
+        "z": 1.32
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "walkable": true
+    },
+    {
+      "id": "tp_spider_walker_01_col7",
+      "name": "Коллизия: Паровой шагоход-телепорт «Паук»",
+      "type": "prop",
+      "meshType": "collision_box",
+      "position": {
+        "x": 122.17,
+        "y": 81.557,
+        "z": -176.977
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collision": true,
+      "collisionShape": "box",
+      "collisionSize": {
+        "x": 0.309,
+        "y": 0.45,
+        "z": 1.32
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "walkable": true
+    },
+    {
+      "id": "tp_spider_walker_01_col8",
+      "name": "Коллизия: Паровой шагоход-телепорт «Паук»",
+      "type": "prop",
+      "meshType": "collision_box",
+      "position": {
+        "x": 122.48,
+        "y": 81.322,
+        "z": -176.977
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collision": true,
+      "collisionShape": "box",
+      "collisionSize": {
+        "x": 0.309,
+        "y": 0.45,
+        "z": 1.32
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "walkable": true
+    },
+    {
+      "id": "tp_spider_walker_01_col9",
+      "name": "Коллизия: Паровой шагоход-телепорт «Паук»",
+      "type": "prop",
+      "meshType": "collision_box",
+      "position": {
+        "x": 118.484,
+        "y": 83.172,
+        "z": -177.157
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collision": true,
+      "collisionShape": "box",
+      "collisionSize": {
+        "x": 3.35,
+        "y": 0.48,
+        "z": 5.05
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "walkable": true
+    },
+    {
+      "id": "tp_spider_walker_01_col10",
+      "name": "Коллизия: Паровой шагоход-телепорт «Паук»",
+      "type": "prop",
+      "meshType": "collision_box",
+      "position": {
+        "x": 123.334,
+        "y": 81.292,
+        "z": -176.982
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collision": true,
+      "collisionShape": "box",
+      "collisionSize": {
+        "x": 1.4,
+        "y": 0.48,
+        "z": 1.55
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "walkable": true
+    },
+    {
+      "id": "tp_spider_walker_01_col11",
+      "name": "Коллизия: Паровой шагоход-телепорт «Паук»",
+      "type": "prop",
+      "meshType": "collision_box",
+      "position": {
+        "x": 123.334,
+        "y": 81.069,
+        "z": -176.007
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collision": true,
+      "collisionShape": "box",
+      "collisionSize": {
+        "x": 1.32,
+        "y": 0.45,
+        "z": 0.4
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "walkable": true
+    },
+    {
+      "id": "tp_spider_walker_01_col12",
+      "name": "Коллизия: Паровой шагоход-телепорт «Паук»",
+      "type": "prop",
+      "meshType": "collision_box",
+      "position": {
+        "x": 123.334,
+        "y": 80.817,
+        "z": -175.607
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collision": true,
+      "collisionShape": "box",
+      "collisionSize": {
+        "x": 1.32,
+        "y": 0.45,
+        "z": 0.4
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "walkable": true
+    },
+    {
+      "id": "tp_spider_walker_01_col13",
+      "name": "Коллизия: Паровой шагоход-телепорт «Паук»",
+      "type": "prop",
+      "meshType": "collision_box",
+      "position": {
+        "x": 123.334,
+        "y": 80.564,
+        "z": -175.207
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collision": true,
+      "collisionShape": "box",
+      "collisionSize": {
+        "x": 1.32,
+        "y": 0.45,
+        "z": 0.4
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "walkable": true
+    },
+    {
+      "id": "tp_spider_walker_01_col14",
+      "name": "Коллизия: Паровой шагоход-телепорт «Паук»",
+      "type": "prop",
+      "meshType": "collision_box",
+      "position": {
+        "x": 123.334,
+        "y": 80.312,
+        "z": -174.807
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collision": true,
+      "collisionShape": "box",
+      "collisionSize": {
+        "x": 1.32,
+        "y": 0.45,
+        "z": 0.4
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "walkable": true
+    },
+    {
+      "id": "tp_spider_walker_01_col15",
+      "name": "Коллизия: Паровой шагоход-телепорт «Паук»",
+      "type": "prop",
+      "meshType": "collision_box",
+      "position": {
+        "x": 123.334,
+        "y": 80.059,
+        "z": -174.407
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collision": true,
+      "collisionShape": "box",
+      "collisionSize": {
+        "x": 1.32,
+        "y": 0.45,
+        "z": 0.4
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "walkable": true
+    },
+    {
+      "id": "tp_spider_walker_01_col16",
+      "name": "Коллизия: Паровой шагоход-телепорт «Паук»",
+      "type": "prop",
+      "meshType": "collision_box",
+      "position": {
+        "x": 123.334,
+        "y": 79.807,
+        "z": -174.007
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collision": true,
+      "collisionShape": "box",
+      "collisionSize": {
+        "x": 1.32,
+        "y": 0.45,
+        "z": 0.4
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "walkable": true
+    },
+    {
+      "id": "tp_spider_walker_01_col17",
+      "name": "Коллизия: Паровой шагоход-телепорт «Паук»",
+      "type": "prop",
+      "meshType": "collision_box",
+      "position": {
+        "x": 123.334,
+        "y": 79.554,
+        "z": -173.607
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collision": true,
+      "collisionShape": "box",
+      "collisionSize": {
+        "x": 1.32,
+        "y": 0.45,
+        "z": 0.4
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "walkable": true
+    },
+    {
+      "id": "tp_spider_walker_01_col18",
+      "name": "Коллизия: Паровой шагоход-телепорт «Паук»",
+      "type": "prop",
+      "meshType": "collision_box",
+      "position": {
+        "x": 123.334,
+        "y": 79.302,
+        "z": -173.207
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collision": true,
+      "collisionShape": "box",
+      "collisionSize": {
+        "x": 1.32,
+        "y": 0.45,
+        "z": 0.4
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "walkable": true
+    },
+    {
+      "id": "tp_spider_walker_01_col19",
+      "name": "Коллизия: Паровой шагоход-телепорт «Паук»",
+      "type": "prop",
+      "meshType": "collision_box",
+      "position": {
+        "x": 118.484,
+        "y": 83.652,
+        "z": -175.007
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collision": true,
+      "collisionShape": "box",
+      "collisionSize": {
+        "x": 3.3,
+        "y": 1.2,
+        "z": 0.25
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "tp_spider_walker_01_col20",
+      "name": "Коллизия: Паровой шагоход-телепорт «Паук»",
+      "type": "prop",
+      "meshType": "collision_box",
+      "position": {
+        "x": 116.864,
+        "y": 83.652,
+        "z": -177.157
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collision": true,
+      "collisionShape": "box",
+      "collisionSize": {
+        "x": 0.25,
+        "y": 1.2,
+        "z": 4.3
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "tp_spider_walker_01_col21",
+      "name": "Коллизия: Паровой шагоход-телепорт «Паук»",
+      "type": "prop",
+      "meshType": "collision_box",
+      "position": {
+        "x": 118.484,
+        "y": 83.652,
+        "z": -179.007
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collision": true,
+      "collisionShape": "box",
+      "collisionSize": {
+        "x": 2.95,
+        "y": 3.8,
+        "z": 2.3
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "tp_spider_walker_01_col22",
+      "name": "Коллизия: Паровой шагоход-телепорт «Паук»",
+      "type": "prop",
+      "meshType": "collision_box",
+      "position": {
+        "x": 118.484,
+        "y": 79.732,
+        "z": -177.307
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collision": true,
+      "collisionShape": "cylinder",
+      "collisionSize": {
+        "x": 3.8,
+        "y": 2.65,
+        "z": 5
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "tp_spider_walker_01_col23",
+      "name": "Коллизия: Паровой шагоход-телепорт «Паук»",
+      "type": "prop",
+      "meshType": "collision_box",
+      "position": {
+        "x": 114.1,
+        "y": 79.732,
+        "z": -173.173
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collision": true,
+      "collisionShape": "cylinder",
+      "collisionSize": {
+        "x": 0.95,
+        "y": 2.2,
+        "z": 0.95
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "tp_spider_walker_01_col24",
+      "name": "Коллизия: Паровой шагоход-телепорт «Паук»",
+      "type": "prop",
+      "meshType": "collision_box",
+      "position": {
+        "x": 112.1,
+        "y": 79.732,
+        "z": -178.004
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collision": true,
+      "collisionShape": "cylinder",
+      "collisionSize": {
+        "x": 0.95,
+        "y": 2.2,
+        "z": 0.95
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "tp_spider_walker_01_col25",
+      "name": "Коллизия: Паровой шагоход-телепорт «Паук»",
+      "type": "prop",
+      "meshType": "collision_box",
+      "position": {
+        "x": 114.928,
+        "y": 79.732,
+        "z": -182.636
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collision": true,
+      "collisionShape": "cylinder",
+      "collisionSize": {
+        "x": 0.95,
+        "y": 2.2,
+        "z": 0.95
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "tp_spider_walker_01_col26",
+      "name": "Коллизия: Паровой шагоход-телепорт «Паук»",
+      "type": "prop",
+      "meshType": "collision_box",
+      "position": {
+        "x": 120.721,
+        "y": 79.732,
+        "z": -172.533
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collision": true,
+      "collisionShape": "cylinder",
+      "collisionSize": {
+        "x": 0.95,
+        "y": 2.2,
+        "z": 0.95
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "tp_spider_walker_01_col27",
+      "name": "Коллизия: Паровой шагоход-телепорт «Паук»",
+      "type": "prop",
+      "meshType": "collision_box",
+      "position": {
+        "x": 123.24,
+        "y": 79.732,
+        "z": -181.84
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collision": true,
+      "collisionShape": "cylinder",
+      "collisionSize": {
+        "x": 0.95,
+        "y": 2.2,
+        "z": 0.95
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "tp_spider_walker_01_col28",
+      "name": "Коллизия: Паровой шагоход-телепорт «Паук»",
+      "type": "prop",
+      "meshType": "collision_box",
+      "position": {
+        "x": 119.101,
+        "y": 79.732,
+        "z": -183.425
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collision": true,
+      "collisionShape": "cylinder",
+      "collisionSize": {
+        "x": 0.95,
+        "y": 2.2,
+        "z": 0.95
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "tp_bollard_chain_01",
+      "name": "Ограда тумб с цепью",
+      "type": "prop",
+      "meshType": "glb",
+      "modelId": "tp_bollard_chain",
+      "modelFile": "teleport/tp_bollard_chain.glb",
+      "category": "props",
+      "position": {
+        "x": 131.077,
+        "y": 79.262,
+        "z": -171.622
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.11701,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "instanced": true,
+      "distClass": "prop",
+      "drawDist": 180,
+      "lodDist": [
+        28,
+        70
+      ],
+      "collision": true,
+      "collisionShape": "box",
+      "collisionSize": {
+        "x": 4,
+        "y": 1.05,
+        "z": 0.65
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "tp_bollard_chain_02",
+      "name": "Ограда тумб с цепью",
+      "type": "prop",
+      "meshType": "glb",
+      "modelId": "tp_bollard_chain",
+      "modelFile": "teleport/tp_bollard_chain.glb",
+      "category": "props",
+      "position": {
+        "x": 128.288,
+        "y": 79.262,
+        "z": -167.712
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0.7854,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "instanced": true,
+      "distClass": "prop",
+      "drawDist": 180,
+      "lodDist": [
+        28,
+        70
+      ],
+      "collision": true,
+      "collisionShape": "box",
+      "collisionSize": {
+        "x": 4,
+        "y": 1.05,
+        "z": 0.65
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "tp_bollard_chain_03",
+      "name": "Ограда тумб с цепью",
+      "type": "prop",
+      "meshType": "glb",
+      "modelId": "tp_bollard_chain",
+      "modelFile": "teleport/tp_bollard_chain.glb",
+      "category": "props",
+      "position": {
+        "x": 124.378,
+        "y": 79.262,
+        "z": -164.923
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0.45379,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "instanced": true,
+      "distClass": "prop",
+      "drawDist": 180,
+      "lodDist": [
+        28,
+        70
+      ],
+      "collision": true,
+      "collisionShape": "box",
+      "collisionSize": {
+        "x": 4,
+        "y": 1.05,
+        "z": 0.65
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "tp_lantern_01",
+      "name": "Кованый фонарь станции",
+      "type": "prop",
+      "meshType": "glb",
+      "modelId": "tp_lantern",
+      "modelFile": "teleport/tp_lantern.glb",
+      "category": "props",
+      "position": {
+        "x": 131.474,
+        "y": 79.262,
+        "z": -173.361
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.90241,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "instanced": true,
+      "distClass": "prop",
+      "drawDist": 200,
+      "lodDist": [
+        30,
+        80
+      ],
+      "collision": true,
+      "collisionShape": "cylinder",
+      "collisionSize": {
+        "x": 0.85,
+        "y": 3.8,
+        "z": 0.85
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": -0.31
+      }
+    },
+    {
+      "id": "tp_lantern_02",
+      "name": "Кованый фонарь станции",
+      "type": "prop",
+      "meshType": "glb",
+      "modelId": "tp_lantern",
+      "modelFile": "teleport/tp_lantern.glb",
+      "category": "props",
+      "position": {
+        "x": 122.639,
+        "y": 79.262,
+        "z": -164.526
+      },
+      "rotation": {
+        "x": 0,
+        "y": -2.80998,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "instanced": true,
+      "distClass": "prop",
+      "drawDist": 200,
+      "lodDist": [
+        30,
+        80
+      ],
+      "collision": true,
+      "collisionShape": "cylinder",
+      "collisionSize": {
+        "x": 0.85,
+        "y": 3.8,
+        "z": 0.85
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": -0.31
+      }
+    },
+    {
+      "id": "tp_beacon_pylon_01",
+      "name": "Эфирный резонансный пилон",
+      "type": "prop",
+      "meshType": "glb",
+      "modelId": "tp_beacon_pylon",
+      "modelFile": "teleport/tp_beacon_pylon.glb",
+      "category": "monuments",
+      "position": {
+        "x": 131.294,
+        "y": 78.745,
+        "z": -164.706
+      },
+      "rotation": {
+        "x": 0,
+        "y": -2.35619,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "instanced": true,
+      "distClass": "building",
+      "drawDist": 260,
+      "lodDist": [
+        45,
+        110
+      ],
+      "collision": true,
+      "collisionShape": "cylinder",
+      "collisionSize": {
+        "x": 2.3,
+        "y": 9,
+        "z": 2.3
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0.05,
+        "z": 0
+      }
+    },
+    {
+      "id": "tp_bollard_chain_04",
+      "name": "Ограда тумб с цепью",
+      "type": "prop",
+      "meshType": "glb",
+      "modelId": "tp_bollard_chain",
+      "modelFile": "teleport/tp_bollard_chain.glb",
+      "category": "props",
+      "position": {
+        "x": 111.622,
+        "y": 79.262,
+        "z": -164.923
+      },
+      "rotation": {
+        "x": 0,
+        "y": -0.45379,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "instanced": true,
+      "distClass": "prop",
+      "drawDist": 180,
+      "lodDist": [
+        28,
+        70
+      ],
+      "collision": true,
+      "collisionShape": "box",
+      "collisionSize": {
+        "x": 4,
+        "y": 1.05,
+        "z": 0.65
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "tp_bollard_chain_05",
+      "name": "Ограда тумб с цепью",
+      "type": "prop",
+      "meshType": "glb",
+      "modelId": "tp_bollard_chain",
+      "modelFile": "teleport/tp_bollard_chain.glb",
+      "category": "props",
+      "position": {
+        "x": 107.712,
+        "y": 79.262,
+        "z": -167.712
+      },
+      "rotation": {
+        "x": 0,
+        "y": -0.7854,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "instanced": true,
+      "distClass": "prop",
+      "drawDist": 180,
+      "lodDist": [
+        28,
+        70
+      ],
+      "collision": true,
+      "collisionShape": "box",
+      "collisionSize": {
+        "x": 4,
+        "y": 1.05,
+        "z": 0.65
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "tp_bollard_chain_06",
+      "name": "Ограда тумб с цепью",
+      "type": "prop",
+      "meshType": "glb",
+      "modelId": "tp_bollard_chain",
+      "modelFile": "teleport/tp_bollard_chain.glb",
+      "category": "props",
+      "position": {
+        "x": 104.923,
+        "y": 79.262,
+        "z": -171.622
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.11701,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "instanced": true,
+      "distClass": "prop",
+      "drawDist": 180,
+      "lodDist": [
+        28,
+        70
+      ],
+      "collision": true,
+      "collisionShape": "box",
+      "collisionSize": {
+        "x": 4,
+        "y": 1.05,
+        "z": 0.65
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "tp_lantern_03",
+      "name": "Кованый фонарь станции",
+      "type": "prop",
+      "meshType": "glb",
+      "modelId": "tp_lantern",
+      "modelFile": "teleport/tp_lantern.glb",
+      "category": "props",
+      "position": {
+        "x": 113.361,
+        "y": 79.262,
+        "z": -164.526
+      },
+      "rotation": {
+        "x": 0,
+        "y": 2.80998,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "instanced": true,
+      "distClass": "prop",
+      "drawDist": 200,
+      "lodDist": [
+        30,
+        80
+      ],
+      "collision": true,
+      "collisionShape": "cylinder",
+      "collisionSize": {
+        "x": 0.85,
+        "y": 3.8,
+        "z": 0.85
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": -0.31
+      }
+    },
+    {
+      "id": "tp_lantern_04",
+      "name": "Кованый фонарь станции",
+      "type": "prop",
+      "meshType": "glb",
+      "modelId": "tp_lantern",
+      "modelFile": "teleport/tp_lantern.glb",
+      "category": "props",
+      "position": {
+        "x": 104.526,
+        "y": 79.262,
+        "z": -173.361
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.90241,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "instanced": true,
+      "distClass": "prop",
+      "drawDist": 200,
+      "lodDist": [
+        30,
+        80
+      ],
+      "collision": true,
+      "collisionShape": "cylinder",
+      "collisionSize": {
+        "x": 0.85,
+        "y": 3.8,
+        "z": 0.85
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": -0.31
+      }
+    },
+    {
+      "id": "tp_beacon_pylon_02",
+      "name": "Эфирный резонансный пилон",
+      "type": "prop",
+      "meshType": "glb",
+      "modelId": "tp_beacon_pylon",
+      "modelFile": "teleport/tp_beacon_pylon.glb",
+      "category": "monuments",
+      "position": {
+        "x": 104.706,
+        "y": 77.892,
+        "z": -164.706
+      },
+      "rotation": {
+        "x": 0,
+        "y": 2.35619,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "instanced": true,
+      "distClass": "building",
+      "drawDist": 260,
+      "lodDist": [
+        45,
+        110
+      ],
+      "collision": true,
+      "collisionShape": "cylinder",
+      "collisionSize": {
+        "x": 2.3,
+        "y": 9,
+        "z": 2.3
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0.05,
+        "z": 0
+      }
+    },
+    {
+      "id": "tp_bollard_chain_07",
+      "name": "Ограда тумб с цепью",
+      "type": "prop",
+      "meshType": "glb",
+      "modelId": "tp_bollard_chain",
+      "modelFile": "teleport/tp_bollard_chain.glb",
+      "category": "props",
+      "position": {
+        "x": 104.923,
+        "y": 79.262,
+        "z": -184.378
+      },
+      "rotation": {
+        "x": 0,
+        "y": -2.02458,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "instanced": true,
+      "distClass": "prop",
+      "drawDist": 180,
+      "lodDist": [
+        28,
+        70
+      ],
+      "collision": true,
+      "collisionShape": "box",
+      "collisionSize": {
+        "x": 4,
+        "y": 1.05,
+        "z": 0.65
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "tp_bollard_chain_08",
+      "name": "Ограда тумб с цепью",
+      "type": "prop",
+      "meshType": "glb",
+      "modelId": "tp_bollard_chain",
+      "modelFile": "teleport/tp_bollard_chain.glb",
+      "category": "props",
+      "position": {
+        "x": 107.712,
+        "y": 79.262,
+        "z": -188.288
+      },
+      "rotation": {
+        "x": 0,
+        "y": -2.35619,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "instanced": true,
+      "distClass": "prop",
+      "drawDist": 180,
+      "lodDist": [
+        28,
+        70
+      ],
+      "collision": true,
+      "collisionShape": "box",
+      "collisionSize": {
+        "x": 4,
+        "y": 1.05,
+        "z": 0.65
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "tp_bollard_chain_09",
+      "name": "Ограда тумб с цепью",
+      "type": "prop",
+      "meshType": "glb",
+      "modelId": "tp_bollard_chain",
+      "modelFile": "teleport/tp_bollard_chain.glb",
+      "category": "props",
+      "position": {
+        "x": 111.622,
+        "y": 79.262,
+        "z": -191.077
+      },
+      "rotation": {
+        "x": 0,
+        "y": -2.68781,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "instanced": true,
+      "distClass": "prop",
+      "drawDist": 180,
+      "lodDist": [
+        28,
+        70
+      ],
+      "collision": true,
+      "collisionShape": "box",
+      "collisionSize": {
+        "x": 4,
+        "y": 1.05,
+        "z": 0.65
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "tp_lantern_05",
+      "name": "Кованый фонарь станции",
+      "type": "prop",
+      "meshType": "glb",
+      "modelId": "tp_lantern",
+      "modelFile": "teleport/tp_lantern.glb",
+      "category": "props",
+      "position": {
+        "x": 104.526,
+        "y": 79.262,
+        "z": -182.639
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.23918,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "instanced": true,
+      "distClass": "prop",
+      "drawDist": 200,
+      "lodDist": [
+        30,
+        80
+      ],
+      "collision": true,
+      "collisionShape": "cylinder",
+      "collisionSize": {
+        "x": 0.85,
+        "y": 3.8,
+        "z": 0.85
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": -0.31
+      }
+    },
+    {
+      "id": "tp_lantern_06",
+      "name": "Кованый фонарь станции",
+      "type": "prop",
+      "meshType": "glb",
+      "modelId": "tp_lantern",
+      "modelFile": "teleport/tp_lantern.glb",
+      "category": "props",
+      "position": {
+        "x": 113.361,
+        "y": 79.262,
+        "z": -191.474
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0.33161,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "instanced": true,
+      "distClass": "prop",
+      "drawDist": 200,
+      "lodDist": [
+        30,
+        80
+      ],
+      "collision": true,
+      "collisionShape": "cylinder",
+      "collisionSize": {
+        "x": 0.85,
+        "y": 3.8,
+        "z": 0.85
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": -0.31
+      }
+    },
+    {
+      "id": "tp_beacon_pylon_03",
+      "name": "Эфирный резонансный пилон",
+      "type": "prop",
+      "meshType": "glb",
+      "modelId": "tp_beacon_pylon",
+      "modelFile": "teleport/tp_beacon_pylon.glb",
+      "category": "monuments",
+      "position": {
+        "x": 104.706,
+        "y": 76.837,
+        "z": -191.294
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0.7854,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "instanced": true,
+      "distClass": "building",
+      "drawDist": 260,
+      "lodDist": [
+        45,
+        110
+      ],
+      "collision": true,
+      "collisionShape": "cylinder",
+      "collisionSize": {
+        "x": 2.3,
+        "y": 9,
+        "z": 2.3
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0.05,
+        "z": 0
+      }
+    },
+    {
+      "id": "tp_bollard_chain_10",
+      "name": "Ограда тумб с цепью",
+      "type": "prop",
+      "meshType": "glb",
+      "modelId": "tp_bollard_chain",
+      "modelFile": "teleport/tp_bollard_chain.glb",
+      "category": "props",
+      "position": {
+        "x": 124.378,
+        "y": 79.262,
+        "z": -191.077
+      },
+      "rotation": {
+        "x": 0,
+        "y": -3.59538,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "instanced": true,
+      "distClass": "prop",
+      "drawDist": 180,
+      "lodDist": [
+        28,
+        70
+      ],
+      "collision": true,
+      "collisionShape": "box",
+      "collisionSize": {
+        "x": 4,
+        "y": 1.05,
+        "z": 0.65
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "tp_bollard_chain_11",
+      "name": "Ограда тумб с цепью",
+      "type": "prop",
+      "meshType": "glb",
+      "modelId": "tp_bollard_chain",
+      "modelFile": "teleport/tp_bollard_chain.glb",
+      "category": "props",
+      "position": {
+        "x": 128.288,
+        "y": 79.262,
+        "z": -188.288
+      },
+      "rotation": {
+        "x": 0,
+        "y": -3.92699,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "instanced": true,
+      "distClass": "prop",
+      "drawDist": 180,
+      "lodDist": [
+        28,
+        70
+      ],
+      "collision": true,
+      "collisionShape": "box",
+      "collisionSize": {
+        "x": 4,
+        "y": 1.05,
+        "z": 0.65
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "tp_bollard_chain_12",
+      "name": "Ограда тумб с цепью",
+      "type": "prop",
+      "meshType": "glb",
+      "modelId": "tp_bollard_chain",
+      "modelFile": "teleport/tp_bollard_chain.glb",
+      "category": "props",
+      "position": {
+        "x": 131.077,
+        "y": 79.262,
+        "z": -184.378
+      },
+      "rotation": {
+        "x": 0,
+        "y": -4.2586,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "instanced": true,
+      "distClass": "prop",
+      "drawDist": 180,
+      "lodDist": [
+        28,
+        70
+      ],
+      "collision": true,
+      "collisionShape": "box",
+      "collisionSize": {
+        "x": 4,
+        "y": 1.05,
+        "z": 0.65
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "tp_lantern_07",
+      "name": "Кованый фонарь станции",
+      "type": "prop",
+      "meshType": "glb",
+      "modelId": "tp_lantern",
+      "modelFile": "teleport/tp_lantern.glb",
+      "category": "props",
+      "position": {
+        "x": 122.639,
+        "y": 79.262,
+        "z": -191.474
+      },
+      "rotation": {
+        "x": 0,
+        "y": -0.33161,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "instanced": true,
+      "distClass": "prop",
+      "drawDist": 200,
+      "lodDist": [
+        30,
+        80
+      ],
+      "collision": true,
+      "collisionShape": "cylinder",
+      "collisionSize": {
+        "x": 0.85,
+        "y": 3.8,
+        "z": 0.85
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": -0.31
+      }
+    },
+    {
+      "id": "tp_lantern_08",
+      "name": "Кованый фонарь станции",
+      "type": "prop",
+      "meshType": "glb",
+      "modelId": "tp_lantern",
+      "modelFile": "teleport/tp_lantern.glb",
+      "category": "props",
+      "position": {
+        "x": 131.474,
+        "y": 79.262,
+        "z": -182.639
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.23918,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "instanced": true,
+      "distClass": "prop",
+      "drawDist": 200,
+      "lodDist": [
+        30,
+        80
+      ],
+      "collision": true,
+      "collisionShape": "cylinder",
+      "collisionSize": {
+        "x": 0.85,
+        "y": 3.8,
+        "z": 0.85
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": -0.31
+      }
+    },
+    {
+      "id": "tp_beacon_pylon_04",
+      "name": "Эфирный резонансный пилон",
+      "type": "prop",
+      "meshType": "glb",
+      "modelId": "tp_beacon_pylon",
+      "modelFile": "teleport/tp_beacon_pylon.glb",
+      "category": "monuments",
+      "position": {
+        "x": 131.294,
+        "y": 77.538,
+        "z": -191.294
+      },
+      "rotation": {
+        "x": 0,
+        "y": -0.7854,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "instanced": true,
+      "distClass": "building",
+      "drawDist": 260,
+      "lodDist": [
+        45,
+        110
+      ],
+      "collision": true,
+      "collisionShape": "cylinder",
+      "collisionSize": {
+        "x": 2.3,
+        "y": 9,
+        "z": 2.3
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0.05,
+        "z": 0
+      }
+    },
+    {
+      "id": "tp_gate_arch_01",
+      "name": "Арка-портал узла телепортации",
+      "type": "prop",
+      "meshType": "glb",
+      "modelId": "tp_gate_arch",
+      "modelFile": "teleport/tp_gate_arch.glb",
+      "category": "monuments",
+      "position": {
+        "x": 115.6,
+        "y": 78.637,
+        "z": -150.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0.14,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "instanced": true,
+      "distClass": "building",
+      "drawDist": 260,
+      "lodDist": [
+        45,
+        110
+      ],
+      "collision": false
+    },
+    {
+      "id": "tp_gate_arch_01_col1",
+      "name": "Коллизия: Арка-портал узла телепортации",
+      "type": "prop",
+      "meshType": "collision_box",
+      "position": {
+        "x": 110.995,
+        "y": 78.637,
+        "z": -149.851
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0.14,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collision": true,
+      "collisionShape": "box",
+      "collisionSize": {
+        "x": 1.95,
+        "y": 6.2,
+        "z": 2.35
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "tp_gate_arch_01_col2",
+      "name": "Коллизия: Арка-портал узла телепортации",
+      "type": "prop",
+      "meshType": "collision_box",
+      "position": {
+        "x": 120.205,
+        "y": 78.637,
+        "z": -151.149
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0.14,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collision": true,
+      "collisionShape": "box",
+      "collisionSize": {
+        "x": 1.95,
+        "y": 6.2,
+        "z": 2.35
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "tp_gate_arch_02",
+      "name": "Арка-портал узла телепортации",
+      "type": "prop",
+      "meshType": "glb",
+      "modelId": "tp_gate_arch",
+      "modelFile": "teleport/tp_gate_arch.glb",
+      "category": "monuments",
+      "position": {
+        "x": 86,
+        "y": 76.503,
+        "z": -181.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.7208,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "instanced": true,
+      "distClass": "building",
+      "drawDist": 260,
+      "lodDist": [
+        45,
+        110
+      ],
+      "collision": false
+    },
+    {
+      "id": "tp_gate_arch_02_col1",
+      "name": "Коллизия: Арка-портал узла телепортации",
+      "type": "prop",
+      "meshType": "collision_box",
+      "position": {
+        "x": 86.695,
+        "y": 76.503,
+        "z": -176.902
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.7208,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collision": true,
+      "collisionShape": "box",
+      "collisionSize": {
+        "x": 1.95,
+        "y": 6.2,
+        "z": 2.35
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "tp_gate_arch_02_col2",
+      "name": "Коллизия: Арка-портал узла телепортации",
+      "type": "prop",
+      "meshType": "collision_box",
+      "position": {
+        "x": 85.305,
+        "y": 76.503,
+        "z": -186.098
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.7208,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "collision": true,
+      "collisionShape": "box",
+      "collisionSize": {
+        "x": 1.95,
+        "y": 6.2,
+        "z": 2.35
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "tp_dispatcher_booth_01",
+      "name": "Киоск диспетчера телепорта",
+      "type": "prop",
+      "meshType": "glb",
+      "modelId": "tp_dispatcher_booth",
+      "modelFile": "teleport/tp_dispatcher_booth.glb",
+      "category": "shops_stalls",
+      "position": {
+        "x": 105.8,
+        "y": 78.258,
+        "z": -158
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0.78,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "instanced": true,
+      "distClass": "building",
+      "drawDist": 240,
+      "lodDist": [
+        40,
+        100
+      ],
+      "collision": true,
+      "collisionShape": "box",
+      "collisionSize": {
+        "x": 4.4,
+        "y": 5.2,
+        "z": 3.9
+      },
+      "collisionOffset": {
+        "x": 0.25,
+        "y": 0,
+        "z": -0.255
+      }
+    },
+    {
+      "id": "tp_notice_board_01",
+      "name": "Стенд расписания телепортов",
+      "type": "prop",
+      "meshType": "glb",
+      "modelId": "tp_notice_board",
+      "modelFile": "teleport/tp_notice_board.glb",
+      "category": "props",
+      "position": {
+        "x": 128.2,
+        "y": 79.418,
+        "z": -160.2
+      },
+      "rotation": {
+        "x": 0,
+        "y": -0.75,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "instanced": true,
+      "distClass": "doodad",
+      "drawDist": 180,
+      "lodDist": [
+        28,
+        75
+      ],
+      "collision": true,
+      "collisionShape": "box",
+      "collisionSize": {
+        "x": 2.6,
+        "y": 2.7,
+        "z": 0.9
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": -0.072
+      }
+    },
+    {
+      "id": "tp_station_house_01",
+      "name": "Вокзал станции телепорта",
+      "type": "prop",
+      "meshType": "glb",
+      "modelId": "tp_station_house",
+      "modelFile": "teleport/tp_station_house.glb",
+      "category": "houses",
+      "position": {
+        "x": 90,
+        "y": 75.486,
+        "z": -201
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0.88313,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "instanced": true,
+      "distClass": "building",
+      "drawDist": 280,
+      "lodDist": [
+        52,
+        125
+      ],
+      "collision": true,
+      "collisionShape": "box",
+      "collisionSize": {
+        "x": 11.2,
+        "y": 8.7,
+        "z": 8.7
+      },
+      "collisionOffset": {
+        "x": -0.137,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "tp_station_house_02",
+      "name": "Вокзал станции телепорта",
+      "type": "prop",
+      "meshType": "glb",
+      "modelId": "tp_station_house",
+      "modelFile": "teleport/tp_station_house.glb",
+      "category": "houses",
+      "position": {
+        "x": 148.5,
+        "y": 76.884,
+        "z": -198.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -0.97902,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "instanced": true,
+      "distClass": "building",
+      "drawDist": 280,
+      "lodDist": [
+        52,
+        125
+      ],
+      "collision": true,
+      "collisionShape": "box",
+      "collisionSize": {
+        "x": 11.2,
+        "y": 8.7,
+        "z": 8.7
+      },
+      "collisionOffset": {
+        "x": -0.137,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "tp_station_house_03",
+      "name": "Вокзал станции телепорта",
+      "type": "prop",
+      "meshType": "glb",
+      "modelId": "tp_station_house",
+      "modelFile": "teleport/tp_station_house.glb",
+      "category": "houses",
+      "position": {
+        "x": 152,
+        "y": 79.067,
+        "z": -154
+      },
+      "rotation": {
+        "x": 0,
+        "y": -2.18546,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "instanced": true,
+      "distClass": "building",
+      "drawDist": 280,
+      "lodDist": [
+        52,
+        125
+      ],
+      "collision": true,
+      "collisionShape": "box",
+      "collisionSize": {
+        "x": 11.2,
+        "y": 8.7,
+        "z": 8.7
+      },
+      "collisionOffset": {
+        "x": -0.137,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "tp_m_house_red_01",
+      "name": "Фахверковый дом (красная черепица)",
+      "type": "prop",
+      "meshType": "glb",
+      "modelId": "mkt_house_red",
+      "modelFile": "market/mkt_house_red.glb",
+      "category": "houses",
+      "position": {
+        "x": 86,
+        "y": 77.418,
+        "z": -138
+      },
+      "rotation": {
+        "x": 0,
+        "y": 2.35,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "instanced": true,
+      "distClass": "building",
+      "drawDist": 700,
+      "lodDist": [
+        80,
+        200
+      ],
+      "collision": true,
+      "collisionShape": "box",
+      "collisionSize": {
+        "x": 8,
+        "y": 5.75,
+        "z": 6.6
+      },
+      "collisionOffset": {
+        "x": -0.205,
+        "y": 1,
+        "z": -0.04
+      }
+    },
+    {
+      "id": "tp_m_house_blue_01",
+      "name": "Дом-лавка (синяя черепица)",
+      "type": "prop",
+      "meshType": "glb",
+      "modelId": "mkt_house_blue",
+      "modelFile": "market/mkt_house_blue.glb",
+      "category": "houses",
+      "position": {
+        "x": 173.5,
+        "y": 77.395,
+        "z": -184
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.55,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "instanced": true,
+      "distClass": "building",
+      "drawDist": 700,
+      "lodDist": [
+        80,
+        200
+      ],
+      "collision": true,
+      "collisionShape": "box",
+      "collisionSize": {
+        "x": 6.5,
+        "y": 5.75,
+        "z": 6.1
+      },
+      "collisionOffset": {
+        "x": -0.205,
+        "y": 1,
+        "z": -0.087
+      }
+    },
+    {
+      "id": "tp_m_house_green_01",
+      "name": "Торговый дом (зелёная черепица)",
+      "type": "prop",
+      "meshType": "glb",
+      "modelId": "mkt_house_green",
+      "modelFile": "market/mkt_house_green.glb",
+      "category": "houses",
+      "position": {
+        "x": 69,
+        "y": 76.032,
+        "z": -170
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.45,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "instanced": true,
+      "distClass": "building",
+      "drawDist": 700,
+      "lodDist": [
+        80,
+        200
+      ],
+      "collision": true,
+      "collisionShape": "box",
+      "collisionSize": {
+        "x": 11,
+        "y": 3.15,
+        "z": 6
+      },
+      "collisionOffset": {
+        "x": -0.205,
+        "y": 1,
+        "z": -0.217
+      }
+    },
+    {
+      "id": "tp_cargo_crane_01",
+      "name": "Погрузочный лебёдочный кран",
+      "type": "prop",
+      "meshType": "glb",
+      "modelId": "tp_cargo_crane",
+      "modelFile": "teleport/tp_cargo_crane.glb",
+      "category": "steampunk",
+      "position": {
+        "x": 158.5,
+        "y": 78.691,
+        "z": -181.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.25,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "instanced": true,
+      "distClass": "prop",
+      "drawDist": 220,
+      "lodDist": [
+        35,
+        90
+      ],
+      "collision": true,
+      "collisionShape": "box",
+      "collisionSize": {
+        "x": 2.3,
+        "y": 5.4,
+        "z": 3.2
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": -0.987
+      }
+    },
+    {
+      "id": "tp_m_steam_boiler_01",
+      "name": "Паровой котёл рынка",
+      "type": "prop",
+      "meshType": "glb",
+      "modelId": "mkt_steam_boiler",
+      "modelFile": "market/mkt_steam_boiler.glb",
+      "category": "steampunk",
+      "position": {
+        "x": 144.5,
+        "y": 78.494,
+        "z": -186.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.25,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "instanced": true,
+      "distClass": "building",
+      "drawDist": 520,
+      "lodDist": [
+        60,
+        150
+      ],
+      "collision": true,
+      "collisionShape": "cylinder",
+      "collisionSize": {
+        "x": 2.6,
+        "y": 4,
+        "z": 2.6
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": -0.266
+      }
+    },
+    {
+      "id": "tp_steam_conduit_01",
+      "name": "Паровая магистраль на опорах (8 м)",
+      "type": "prop",
+      "meshType": "glb",
+      "modelId": "tp_steam_conduit",
+      "modelFile": "teleport/tp_steam_conduit.glb",
+      "category": "steampunk",
+      "position": {
+        "x": 103.5,
+        "y": 76.986,
+        "z": -192.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -0.78,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "instanced": true,
+      "distClass": "prop",
+      "drawDist": 200,
+      "lodDist": [
+        32,
+        85
+      ],
+      "collision": true,
+      "collisionShape": "box",
+      "collisionSize": {
+        "x": 8,
+        "y": 1.3,
+        "z": 1.25
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "tp_steam_conduit_02",
+      "name": "Паровая магистраль на опорах (8 м)",
+      "type": "prop",
+      "meshType": "glb",
+      "modelId": "tp_steam_conduit",
+      "modelFile": "teleport/tp_steam_conduit.glb",
+      "category": "steampunk",
+      "position": {
+        "x": 139,
+        "y": 78.501,
+        "z": -183.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0.25,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "instanced": true,
+      "distClass": "prop",
+      "drawDist": 200,
+      "lodDist": [
+        32,
+        85
+      ],
+      "collision": true,
+      "collisionShape": "box",
+      "collisionSize": {
+        "x": 8,
+        "y": 1.3,
+        "z": 1.25
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "tp_luggage_cart_01",
+      "name": "Перронная тележка с сундуками",
+      "type": "prop",
+      "meshType": "glb",
+      "modelId": "tp_luggage_cart",
+      "modelFile": "teleport/tp_luggage_cart.glb",
+      "category": "transport",
+      "position": {
+        "x": 126.8,
+        "y": 79.712,
+        "z": -166.2
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0.35,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "instanced": true,
+      "distClass": "doodad",
+      "drawDist": 160,
+      "lodDist": [
+        25,
+        65
+      ],
+      "collision": true,
+      "collisionShape": "box",
+      "collisionSize": {
+        "x": 2.3,
+        "y": 1.3,
+        "z": 1.4
+      },
+      "collisionOffset": {
+        "x": 0.082,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "tp_luggage_cart_02",
+      "name": "Перронная тележка с сундуками",
+      "type": "prop",
+      "meshType": "glb",
+      "modelId": "tp_luggage_cart",
+      "modelFile": "teleport/tp_luggage_cart.glb",
+      "category": "transport",
+      "position": {
+        "x": 109.5,
+        "y": 79.712,
+        "z": -163.2
+      },
+      "rotation": {
+        "x": 0,
+        "y": -0.85,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "instanced": true,
+      "distClass": "doodad",
+      "drawDist": 160,
+      "lodDist": [
+        25,
+        65
+      ],
+      "collision": true,
+      "collisionShape": "box",
+      "collisionSize": {
+        "x": 2.3,
+        "y": 1.3,
+        "z": 1.4
+      },
+      "collisionOffset": {
+        "x": 0.082,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "tp_luggage_cart_03",
+      "name": "Перронная тележка с сундуками",
+      "type": "prop",
+      "meshType": "glb",
+      "modelId": "tp_luggage_cart",
+      "modelFile": "teleport/tp_luggage_cart.glb",
+      "category": "transport",
+      "position": {
+        "x": 149,
+        "y": 79.754,
+        "z": -173.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.15,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "instanced": true,
+      "distClass": "doodad",
+      "drawDist": 160,
+      "lodDist": [
+        25,
+        65
+      ],
+      "collision": true,
+      "collisionShape": "box",
+      "collisionSize": {
+        "x": 2.3,
+        "y": 1.3,
+        "z": 1.4
+      },
+      "collisionOffset": {
+        "x": 0.082,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "tp_m_bench_01",
+      "name": "Скамья у фонтана",
+      "type": "prop",
+      "meshType": "glb",
+      "modelId": "mkt_bench",
+      "modelFile": "market/mkt_bench.glb",
+      "category": "market",
+      "position": {
+        "x": 104.2,
+        "y": 79.712,
+        "z": -171.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.1,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "instanced": true,
+      "distClass": "doodad",
+      "drawDist": 150,
+      "lodDist": [
+        30,
+        70
+      ],
+      "castShadow": false,
+      "collision": false
+    },
+    {
+      "id": "tp_m_bench_02",
+      "name": "Скамья у фонтана",
+      "type": "prop",
+      "meshType": "glb",
+      "modelId": "mkt_bench",
+      "modelFile": "market/mkt_bench.glb",
+      "category": "market",
+      "position": {
+        "x": 104.2,
+        "y": 79.712,
+        "z": -184.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 2.05,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "instanced": true,
+      "distClass": "doodad",
+      "drawDist": 150,
+      "lodDist": [
+        30,
+        70
+      ],
+      "castShadow": false,
+      "collision": false
+    },
+    {
+      "id": "tp_m_bench_03",
+      "name": "Скамья у фонтана",
+      "type": "prop",
+      "meshType": "glb",
+      "modelId": "mkt_bench",
+      "modelFile": "market/mkt_bench.glb",
+      "category": "market",
+      "position": {
+        "x": 131.8,
+        "y": 79.712,
+        "z": -184.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -2.05,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "instanced": true,
+      "distClass": "doodad",
+      "drawDist": 150,
+      "lodDist": [
+        30,
+        70
+      ],
+      "castShadow": false,
+      "collision": false
+    },
+    {
+      "id": "tp_m_bench_04",
+      "name": "Скамья у фонтана",
+      "type": "prop",
+      "meshType": "glb",
+      "modelId": "mkt_bench",
+      "modelFile": "market/mkt_bench.glb",
+      "category": "market",
+      "position": {
+        "x": 112.5,
+        "y": 79.414,
+        "z": -155.8
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0.32,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "instanced": true,
+      "distClass": "doodad",
+      "drawDist": 150,
+      "lodDist": [
+        30,
+        70
+      ],
+      "castShadow": false,
+      "collision": false
+    },
+    {
+      "id": "tp_m_crates_stack_01",
+      "name": "Штабель ящиков с мешком",
+      "type": "prop",
+      "meshType": "glb",
+      "modelId": "mkt_crates_stack",
+      "modelFile": "market/mkt_crates_stack.glb",
+      "category": "warehouses",
+      "position": {
+        "x": 162,
+        "y": 79.619,
+        "z": -171.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0.4,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "instanced": true,
+      "distClass": "doodad",
+      "drawDist": 180,
+      "lodDist": [
+        35,
+        80
+      ],
+      "castShadow": false,
+      "collision": true,
+      "collisionShape": "box",
+      "collisionSize": {
+        "x": 1.7,
+        "y": 1.3,
+        "z": 0.85
+      },
+      "collisionOffset": {
+        "x": -0.036,
+        "y": 0,
+        "z": 0.046
+      }
+    },
+    {
+      "id": "tp_m_barrel_01",
+      "name": "Бочка",
+      "type": "prop",
+      "meshType": "glb",
+      "modelId": "mkt_barrel",
+      "modelFile": "market/mkt_barrel.glb",
+      "category": "warehouses",
+      "position": {
+        "x": 163.8,
+        "y": 79.562,
+        "z": -172.4
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0.9,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "instanced": true,
+      "distClass": "doodad",
+      "drawDist": 150,
+      "lodDist": [
+        30,
+        70
+      ],
+      "castShadow": false,
+      "collision": false
+    },
+    {
+      "id": "tp_m_sacks_01",
+      "name": "Мешки с зерном",
+      "type": "prop",
+      "meshType": "glb",
+      "modelId": "mkt_sacks",
+      "modelFile": "market/mkt_sacks.glb",
+      "category": "warehouses",
+      "position": {
+        "x": 160.5,
+        "y": 79.678,
+        "z": -170.4
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0.1,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "instanced": true,
+      "distClass": "doodad",
+      "drawDist": 140,
+      "lodDist": [
+        30,
+        70
+      ],
+      "castShadow": false,
+      "collision": false
+    },
+    {
+      "id": "tp_m_crates_stack_02",
+      "name": "Штабель ящиков с мешком",
+      "type": "prop",
+      "meshType": "glb",
+      "modelId": "mkt_crates_stack",
+      "modelFile": "market/mkt_crates_stack.glb",
+      "category": "warehouses",
+      "position": {
+        "x": 164,
+        "y": 79.49,
+        "z": -174.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.2,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "instanced": true,
+      "distClass": "doodad",
+      "drawDist": 180,
+      "lodDist": [
+        35,
+        80
+      ],
+      "castShadow": false,
+      "collision": true,
+      "collisionShape": "box",
+      "collisionSize": {
+        "x": 1.7,
+        "y": 1.3,
+        "z": 0.85
+      },
+      "collisionOffset": {
+        "x": -0.036,
+        "y": 0,
+        "z": 0.046
+      }
+    },
+    {
+      "id": "tp_m_barrel_02",
+      "name": "Бочка",
+      "type": "prop",
+      "meshType": "glb",
+      "modelId": "mkt_barrel",
+      "modelFile": "market/mkt_barrel.glb",
+      "category": "warehouses",
+      "position": {
+        "x": 165.8,
+        "y": 79.433,
+        "z": -175.4
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.7,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "instanced": true,
+      "distClass": "doodad",
+      "drawDist": 150,
+      "lodDist": [
+        30,
+        70
+      ],
+      "castShadow": false,
+      "collision": false
+    },
+    {
+      "id": "tp_m_sacks_02",
+      "name": "Мешки с зерном",
+      "type": "prop",
+      "meshType": "glb",
+      "modelId": "mkt_sacks",
+      "modelFile": "market/mkt_sacks.glb",
+      "category": "warehouses",
+      "position": {
+        "x": 162.5,
+        "y": 79.549,
+        "z": -173.4
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0.9,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "instanced": true,
+      "distClass": "doodad",
+      "drawDist": 140,
+      "lodDist": [
+        30,
+        70
+      ],
+      "castShadow": false,
+      "collision": false
+    },
+    {
+      "id": "tp_m_crates_stack_03",
+      "name": "Штабель ящиков с мешком",
+      "type": "prop",
+      "meshType": "glb",
+      "modelId": "mkt_crates_stack",
+      "modelFile": "market/mkt_crates_stack.glb",
+      "category": "warehouses",
+      "position": {
+        "x": 154,
+        "y": 78.849,
+        "z": -189
+      },
+      "rotation": {
+        "x": 0,
+        "y": -0.4,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "instanced": true,
+      "distClass": "doodad",
+      "drawDist": 180,
+      "lodDist": [
+        35,
+        80
+      ],
+      "castShadow": false,
+      "collision": true,
+      "collisionShape": "box",
+      "collisionSize": {
+        "x": 1.7,
+        "y": 1.3,
+        "z": 0.85
+      },
+      "collisionOffset": {
+        "x": -0.036,
+        "y": 0,
+        "z": 0.046
+      }
+    },
+    {
+      "id": "tp_m_barrel_03",
+      "name": "Бочка",
+      "type": "prop",
+      "meshType": "glb",
+      "modelId": "mkt_barrel",
+      "modelFile": "market/mkt_barrel.glb",
+      "category": "warehouses",
+      "position": {
+        "x": 155.8,
+        "y": 78.757,
+        "z": -189.9
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0.1,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "instanced": true,
+      "distClass": "doodad",
+      "drawDist": 150,
+      "lodDist": [
+        30,
+        70
+      ],
+      "castShadow": false,
+      "collision": false
+    },
+    {
+      "id": "tp_m_sacks_03",
+      "name": "Мешки с зерном",
+      "type": "prop",
+      "meshType": "glb",
+      "modelId": "mkt_sacks",
+      "modelFile": "market/mkt_sacks.glb",
+      "category": "warehouses",
+      "position": {
+        "x": 152.5,
+        "y": 78.945,
+        "z": -187.9
+      },
+      "rotation": {
+        "x": 0,
+        "y": -0.7,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "instanced": true,
+      "distClass": "doodad",
+      "drawDist": 140,
+      "lodDist": [
+        30,
+        70
+      ],
+      "castShadow": false,
+      "collision": false
+    },
+    {
+      "id": "tp_m_crates_stack_04",
+      "name": "Штабель ящиков с мешком",
+      "type": "prop",
+      "meshType": "glb",
+      "modelId": "mkt_crates_stack",
+      "modelFile": "market/mkt_crates_stack.glb",
+      "category": "warehouses",
+      "position": {
+        "x": 97.5,
+        "y": 77.463,
+        "z": -194.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0.8,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "instanced": true,
+      "distClass": "doodad",
+      "drawDist": 180,
+      "lodDist": [
+        35,
+        80
+      ],
+      "castShadow": false,
+      "collision": true,
+      "collisionShape": "box",
+      "collisionSize": {
+        "x": 1.7,
+        "y": 1.3,
+        "z": 0.85
+      },
+      "collisionOffset": {
+        "x": -0.036,
+        "y": 0,
+        "z": 0.046
+      }
+    },
+    {
+      "id": "tp_m_barrel_04",
+      "name": "Бочка",
+      "type": "prop",
+      "meshType": "glb",
+      "modelId": "mkt_barrel",
+      "modelFile": "market/mkt_barrel.glb",
+      "category": "warehouses",
+      "position": {
+        "x": 99.3,
+        "y": 77.473,
+        "z": -195.4
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.3,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "instanced": true,
+      "distClass": "doodad",
+      "drawDist": 150,
+      "lodDist": [
+        30,
+        70
+      ],
+      "castShadow": false,
+      "collision": false
+    },
+    {
+      "id": "tp_m_sacks_04",
+      "name": "Мешки с зерном",
+      "type": "prop",
+      "meshType": "glb",
+      "modelId": "mkt_sacks",
+      "modelFile": "market/mkt_sacks.glb",
+      "category": "warehouses",
+      "position": {
+        "x": 96,
+        "y": 77.468,
+        "z": -193.4
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0.5,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "instanced": true,
+      "distClass": "doodad",
+      "drawDist": 140,
+      "lodDist": [
+        30,
+        70
+      ],
+      "castShadow": false,
+      "collision": false
+    },
+    {
+      "id": "tp_m_crates_stack_05",
+      "name": "Штабель ящиков с мешком",
+      "type": "prop",
+      "meshType": "glb",
+      "modelId": "mkt_crates_stack",
+      "modelFile": "market/mkt_crates_stack.glb",
+      "category": "warehouses",
+      "position": {
+        "x": 139.5,
+        "y": 78.356,
+        "z": -196.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -0.6,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "instanced": true,
+      "distClass": "doodad",
+      "drawDist": 180,
+      "lodDist": [
+        35,
+        80
+      ],
+      "castShadow": false,
+      "collision": true,
+      "collisionShape": "box",
+      "collisionSize": {
+        "x": 1.7,
+        "y": 1.3,
+        "z": 0.85
+      },
+      "collisionOffset": {
+        "x": -0.036,
+        "y": 0,
+        "z": 0.046
+      }
+    },
+    {
+      "id": "tp_m_barrel_05",
+      "name": "Бочка",
+      "type": "prop",
+      "meshType": "glb",
+      "modelId": "mkt_barrel",
+      "modelFile": "market/mkt_barrel.glb",
+      "category": "warehouses",
+      "position": {
+        "x": 141.3,
+        "y": 78.335,
+        "z": -197.4
+      },
+      "rotation": {
+        "x": 0,
+        "y": -0.1,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "instanced": true,
+      "distClass": "doodad",
+      "drawDist": 150,
+      "lodDist": [
+        30,
+        70
+      ],
+      "castShadow": false,
+      "collision": false
+    },
+    {
+      "id": "tp_m_sacks_05",
+      "name": "Мешки с зерном",
+      "type": "prop",
+      "meshType": "glb",
+      "modelId": "mkt_sacks",
+      "modelFile": "market/mkt_sacks.glb",
+      "category": "warehouses",
+      "position": {
+        "x": 138,
+        "y": 78.391,
+        "z": -195.4
+      },
+      "rotation": {
+        "x": 0,
+        "y": -0.9,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "instanced": true,
+      "distClass": "doodad",
+      "drawDist": 140,
+      "lodDist": [
+        30,
+        70
+      ],
+      "castShadow": false,
+      "collision": false
+    },
+    {
+      "id": "tp_m_crates_stack_06",
+      "name": "Штабель ящиков с мешком",
+      "type": "prop",
+      "meshType": "glb",
+      "modelId": "mkt_crates_stack",
+      "modelFile": "market/mkt_crates_stack.glb",
+      "category": "warehouses",
+      "position": {
+        "x": 100.5,
+        "y": 78.956,
+        "z": -155.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0.2,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "instanced": true,
+      "distClass": "doodad",
+      "drawDist": 180,
+      "lodDist": [
+        35,
+        80
+      ],
+      "castShadow": false,
+      "collision": true,
+      "collisionShape": "box",
+      "collisionSize": {
+        "x": 1.7,
+        "y": 1.3,
+        "z": 0.85
+      },
+      "collisionOffset": {
+        "x": -0.036,
+        "y": 0,
+        "z": 0.046
+      }
+    },
+    {
+      "id": "tp_m_barrel_06",
+      "name": "Бочка",
+      "type": "prop",
+      "meshType": "glb",
+      "modelId": "mkt_barrel",
+      "modelFile": "market/mkt_barrel.glb",
+      "category": "warehouses",
+      "position": {
+        "x": 102.3,
+        "y": 78.995,
+        "z": -156.4
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0.7,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "instanced": true,
+      "distClass": "doodad",
+      "drawDist": 150,
+      "lodDist": [
+        30,
+        70
+      ],
+      "castShadow": false,
+      "collision": false
+    },
+    {
+      "id": "tp_m_sacks_06",
+      "name": "Мешки с зерном",
+      "type": "prop",
+      "meshType": "glb",
+      "modelId": "mkt_sacks",
+      "modelFile": "market/mkt_sacks.glb",
+      "category": "warehouses",
+      "position": {
+        "x": 99,
+        "y": 78.934,
+        "z": -154.4
+      },
+      "rotation": {
+        "x": 0,
+        "y": -0.1,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "instanced": true,
+      "distClass": "doodad",
+      "drawDist": 140,
+      "lodDist": [
+        30,
+        70
+      ],
+      "castShadow": false,
+      "collision": false
+    },
+    {
+      "id": "tp_m_handcart_01",
+      "name": "Ручная тележка с мешками",
+      "type": "prop",
+      "meshType": "glb",
+      "modelId": "mkt_handcart",
+      "modelFile": "market/mkt_handcart.glb",
+      "category": "transport",
+      "position": {
+        "x": 68.5,
+        "y": 77.929,
+        "z": -149.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0.65,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "instanced": true,
+      "distClass": "doodad",
+      "drawDist": 180,
+      "lodDist": [
+        35,
+        80
+      ],
+      "castShadow": false,
+      "collision": false
+    },
+    {
+      "id": "tp_m_banner_01",
+      "name": "Синий вымпел рынка",
+      "type": "prop",
+      "meshType": "glb",
+      "modelId": "mkt_banner",
+      "modelFile": "market/mkt_banner.glb",
+      "category": "market",
+      "position": {
+        "x": 110.2,
+        "y": 79.128,
+        "z": -151
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0.14,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "instanced": true,
+      "distClass": "prop",
+      "drawDist": 260,
+      "lodDist": [
+        45,
+        110
+      ],
+      "castShadow": false,
+      "collision": false
+    },
+    {
+      "id": "tp_m_banner_02",
+      "name": "Синий вымпел рынка",
+      "type": "prop",
+      "meshType": "glb",
+      "modelId": "mkt_banner",
+      "modelFile": "market/mkt_banner.glb",
+      "category": "market",
+      "position": {
+        "x": 121,
+        "y": 79.557,
+        "z": -150
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0.14,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "instanced": true,
+      "distClass": "prop",
+      "drawDist": 260,
+      "lodDist": [
+        45,
+        110
+      ],
+      "castShadow": false,
+      "collision": false
+    },
+    {
+      "id": "tp_lantern_09",
+      "name": "Кованый фонарь станции",
+      "type": "prop",
+      "meshType": "glb",
+      "modelId": "tp_lantern",
+      "modelFile": "teleport/tp_lantern.glb",
+      "category": "props",
+      "position": {
+        "x": 109.5,
+        "y": 79.071,
+        "z": -146
+      },
+      "rotation": {
+        "x": 0,
+        "y": 2.88196,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "instanced": true,
+      "distClass": "prop",
+      "drawDist": 200,
+      "lodDist": [
+        30,
+        80
+      ],
+      "collision": true,
+      "collisionShape": "cylinder",
+      "collisionSize": {
+        "x": 0.85,
+        "y": 3.8,
+        "z": 0.85
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": -0.31
+      }
+    },
+    {
+      "id": "tp_lantern_10",
+      "name": "Кованый фонарь станции",
+      "type": "prop",
+      "meshType": "glb",
+      "modelId": "tp_lantern",
+      "modelFile": "teleport/tp_lantern.glb",
+      "category": "props",
+      "position": {
+        "x": 120.5,
+        "y": 79.486,
+        "z": -145.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -3.06482,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "instanced": true,
+      "distClass": "prop",
+      "drawDist": 200,
+      "lodDist": [
+        30,
+        80
+      ],
+      "collision": true,
+      "collisionShape": "cylinder",
+      "collisionSize": {
+        "x": 0.85,
+        "y": 3.8,
+        "z": 0.85
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": -0.31
+      }
+    },
+    {
+      "id": "tp_lantern_11",
+      "name": "Кованый фонарь станции",
+      "type": "prop",
+      "meshType": "glb",
+      "modelId": "tp_lantern",
+      "modelFile": "teleport/tp_lantern.glb",
+      "category": "props",
+      "position": {
+        "x": 96,
+        "y": 77.782,
+        "z": -174.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.72857,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "instanced": true,
+      "distClass": "prop",
+      "drawDist": 200,
+      "lodDist": [
+        30,
+        80
+      ],
+      "collision": true,
+      "collisionShape": "cylinder",
+      "collisionSize": {
+        "x": 0.85,
+        "y": 3.8,
+        "z": 0.85
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": -0.31
+      }
+    },
+    {
+      "id": "tp_lantern_12",
+      "name": "Кованый фонарь станции",
+      "type": "prop",
+      "meshType": "glb",
+      "modelId": "tp_lantern",
+      "modelFile": "teleport/tp_lantern.glb",
+      "category": "props",
+      "position": {
+        "x": 76.5,
+        "y": 76.546,
+        "z": -188.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.32298,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "instanced": true,
+      "distClass": "prop",
+      "drawDist": 200,
+      "lodDist": [
+        30,
+        80
+      ],
+      "collision": true,
+      "collisionShape": "cylinder",
+      "collisionSize": {
+        "x": 0.85,
+        "y": 3.8,
+        "z": 0.85
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": -0.31
+      }
+    },
+    {
+      "id": "tp_lantern_13",
+      "name": "Кованый фонарь станции",
+      "type": "prop",
+      "meshType": "glb",
+      "modelId": "tp_lantern",
+      "modelFile": "teleport/tp_lantern.glb",
+      "category": "props",
+      "position": {
+        "x": 58.5,
+        "y": 75.803,
+        "z": -188
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.40429,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "instanced": true,
+      "distClass": "prop",
+      "drawDist": 200,
+      "lodDist": [
+        30,
+        80
+      ],
+      "collision": true,
+      "collisionShape": "cylinder",
+      "collisionSize": {
+        "x": 0.85,
+        "y": 3.8,
+        "z": 0.85
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": -0.31
+      }
+    },
+    {
+      "id": "tp_lantern_14",
+      "name": "Кованый фонарь станции",
+      "type": "prop",
+      "meshType": "glb",
+      "modelId": "tp_lantern",
+      "modelFile": "teleport/tp_lantern.glb",
+      "category": "props",
+      "position": {
+        "x": 112.5,
+        "y": 76.697,
+        "z": -209.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0.17286,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "instanced": true,
+      "distClass": "prop",
+      "drawDist": 200,
+      "lodDist": [
+        30,
+        80
+      ],
+      "collision": true,
+      "collisionShape": "cylinder",
+      "collisionSize": {
+        "x": 0.85,
+        "y": 3.8,
+        "z": 0.85
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": -0.31
+      }
+    },
+    {
+      "id": "tp_lantern_15",
+      "name": "Кованый фонарь станции",
+      "type": "prop",
+      "meshType": "glb",
+      "modelId": "tp_lantern",
+      "modelFile": "teleport/tp_lantern.glb",
+      "category": "props",
+      "position": {
+        "x": 124.5,
+        "y": 76.962,
+        "z": -209.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -0.20349,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "instanced": true,
+      "distClass": "prop",
+      "drawDist": 200,
+      "lodDist": [
+        30,
+        80
+      ],
+      "collision": true,
+      "collisionShape": "cylinder",
+      "collisionSize": {
+        "x": 0.85,
+        "y": 3.8,
+        "z": 0.85
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": -0.31
+      }
+    },
+    {
+      "id": "tp_lantern_16",
+      "name": "Кованый фонарь станции",
+      "type": "prop",
+      "meshType": "glb",
+      "modelId": "tp_lantern",
+      "modelFile": "teleport/tp_lantern.glb",
+      "category": "props",
+      "position": {
+        "x": 64,
+        "y": 77.44,
+        "z": -141
+      },
+      "rotation": {
+        "x": 0,
+        "y": 2.17151,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "instanced": true,
+      "distClass": "prop",
+      "drawDist": 200,
+      "lodDist": [
+        30,
+        80
+      ],
+      "collision": true,
+      "collisionShape": "cylinder",
+      "collisionSize": {
+        "x": 0.85,
+        "y": 3.8,
+        "z": 0.85
+      },
+      "collisionOffset": {
+        "x": 0,
+        "y": 0,
+        "z": -0.31
+      }
+    },
+    {
+      "id": "tp_fol_tree069_01",
+      "name": "Ретро дерево №069",
+      "type": "prop",
+      "meshType": "fbx",
+      "isFoliage": true,
+      "modelId": "tree069",
+      "modelFile": "tree069.fbx",
+      "category": "trees",
+      "position": {
+        "x": 140.895,
+        "y": 79.952,
+        "z": -158.582
+      },
+      "rotation": {
+        "x": 0,
+        "y": 2.7204,
+        "z": 0
+      },
+      "scale": {
+        "x": 0.05587,
+        "y": 0.05587,
+        "z": 0.05587
+      },
+      "collision": true,
+      "instanced": true,
+      "distClass": "tree"
+    },
+    {
+      "id": "tp_fol_matted_pratia_d_02",
+      "name": "Пратия стелющаяся (Ковер D)",
+      "type": "prop",
+      "meshType": "fbx",
+      "isFoliage": true,
+      "modelId": "matted_pratia_d",
+      "modelFile": "matted_pratia_d.fbx",
+      "category": "bushes",
+      "position": {
+        "x": 143.352,
+        "y": 80.058,
+        "z": -160.87
+      },
+      "rotation": {
+        "x": 0,
+        "y": 5.0635,
+        "z": 0
+      },
+      "scale": {
+        "x": 0.09603,
+        "y": 0.09603,
+        "z": 0.09603
+      },
+      "collision": false,
+      "instanced": true,
+      "distClass": "doodad"
+    },
+    {
+      "id": "tp_fol_matted_pratia_g_03",
+      "name": "Пратия стелющаяся (Ковер G)",
+      "type": "prop",
+      "meshType": "fbx",
+      "isFoliage": true,
+      "modelId": "matted_pratia_g",
+      "modelFile": "matted_pratia_g.fbx",
+      "category": "bushes",
+      "position": {
+        "x": 141.551,
+        "y": 80.002,
+        "z": -161.463
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0.1737,
+        "z": 0
+      },
+      "scale": {
+        "x": 0.08287,
+        "y": 0.08287,
+        "z": 0.08287
+      },
+      "collision": false,
+      "instanced": true,
+      "distClass": "doodad"
+    },
+    {
+      "id": "tp_fol_tree074_04",
+      "name": "Ретро дерево №074",
+      "type": "prop",
+      "meshType": "fbx",
+      "isFoliage": true,
+      "modelId": "tree074",
+      "modelFile": "tree074.fbx",
+      "category": "trees",
+      "position": {
+        "x": 135.699,
+        "y": 79.955,
+        "z": -155.165
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.8291,
+        "z": 0
+      },
+      "scale": {
+        "x": 0.05088,
+        "y": 0.05088,
+        "z": 0.05088
+      },
+      "collision": true,
+      "instanced": true,
+      "distClass": "tree"
+    },
+    {
+      "id": "tp_fol_matted_pratia_g_05",
+      "name": "Пратия стелющаяся (Ковер G)",
+      "type": "prop",
+      "meshType": "fbx",
+      "isFoliage": true,
+      "modelId": "matted_pratia_g",
+      "modelFile": "matted_pratia_g.fbx",
+      "category": "bushes",
+      "position": {
+        "x": 139.074,
+        "y": 80.118,
+        "z": -156.334
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.6959,
+        "z": 0
+      },
+      "scale": {
+        "x": 0.07801,
+        "y": 0.07801,
+        "z": 0.07801
+      },
+      "collision": false,
+      "instanced": true,
+      "distClass": "doodad"
+    },
+    {
+      "id": "tp_fol_field_poppy_f_06",
+      "name": "Мак полевой (Вариант F)",
+      "type": "prop",
+      "meshType": "fbx",
+      "isFoliage": true,
+      "modelId": "field_poppy_f",
+      "modelFile": "field_poppy_f.fbx",
+      "category": "bushes",
+      "position": {
+        "x": 139.046,
+        "y": 80.157,
+        "z": -155.109
+      },
+      "rotation": {
+        "x": 0,
+        "y": 4.1645,
+        "z": 0
+      },
+      "scale": {
+        "x": 0.03054,
+        "y": 0.03054,
+        "z": 0.03054
+      },
+      "collision": false,
+      "instanced": true,
+      "distClass": "doodad"
+    },
+    {
+      "id": "tp_fol_tree066_07",
+      "name": "Ретро дерево №066",
+      "type": "prop",
+      "meshType": "fbx",
+      "isFoliage": true,
+      "modelId": "tree066",
+      "modelFile": "tree066.fbx",
+      "category": "trees",
+      "position": {
+        "x": 138.057,
+        "y": 80.261,
+        "z": -139.442
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0.0657,
+        "z": 0
+      },
+      "scale": {
+        "x": 0.03739,
+        "y": 0.03739,
+        "z": 0.03739
+      },
+      "collision": true,
+      "instanced": true,
+      "distClass": "tree"
+    },
+    {
+      "id": "tp_fol_field_poppy_f_08",
+      "name": "Мак полевой (Вариант F)",
+      "type": "prop",
+      "meshType": "fbx",
+      "isFoliage": true,
+      "modelId": "field_poppy_f",
+      "modelFile": "field_poppy_f.fbx",
+      "category": "bushes",
+      "position": {
+        "x": 141.027,
+        "y": 80.433,
+        "z": -141.886
+      },
+      "rotation": {
+        "x": 0,
+        "y": 5.7551,
+        "z": 0
+      },
+      "scale": {
+        "x": 0.02397,
+        "y": 0.02397,
+        "z": 0.02397
+      },
+      "collision": false,
+      "instanced": true,
+      "distClass": "doodad"
+    },
+    {
+      "id": "tp_fol_matted_pratia_d_09",
+      "name": "Пратия стелющаяся (Ковер D)",
+      "type": "prop",
+      "meshType": "fbx",
+      "isFoliage": true,
+      "modelId": "matted_pratia_d",
+      "modelFile": "matted_pratia_d.fbx",
+      "category": "bushes",
+      "position": {
+        "x": 136.776,
+        "y": 80.335,
+        "z": -142.251
+      },
+      "rotation": {
+        "x": 0,
+        "y": 5.6007,
+        "z": 0
+      },
+      "scale": {
+        "x": 0.082,
+        "y": 0.082,
+        "z": 0.082
+      },
+      "collision": false,
+      "instanced": true,
+      "distClass": "doodad"
+    },
+    {
+      "id": "tp_fol_tree069_10",
+      "name": "Ретро дерево №069",
+      "type": "prop",
+      "meshType": "fbx",
+      "isFoliage": true,
+      "modelId": "tree069",
+      "modelFile": "tree069.fbx",
+      "category": "trees",
+      "position": {
+        "x": 132.849,
+        "y": 80.174,
+        "z": -136.934
+      },
+      "rotation": {
+        "x": 0,
+        "y": 2.3657,
+        "z": 0
+      },
+      "scale": {
+        "x": 0.04648,
+        "y": 0.04648,
+        "z": 0.04648
+      },
+      "collision": true,
+      "instanced": true,
+      "distClass": "tree"
+    },
+    {
+      "id": "tp_fol_matted_pratia_d_11",
+      "name": "Пратия стелющаяся (Ковер D)",
+      "type": "prop",
+      "meshType": "fbx",
+      "isFoliage": true,
+      "modelId": "matted_pratia_d",
+      "modelFile": "matted_pratia_d.fbx",
+      "category": "bushes",
+      "position": {
+        "x": 129.277,
+        "y": 80.25,
+        "z": -134.816
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0.5337,
+        "z": 0
+      },
+      "scale": {
+        "x": 0.07962,
+        "y": 0.07962,
+        "z": 0.07962
+      },
+      "collision": false,
+      "instanced": true,
+      "distClass": "doodad"
+    },
+    {
+      "id": "tp_fol_matted_pratia_f_12",
+      "name": "Пратия стелющаяся (Ковер F)",
+      "type": "prop",
+      "meshType": "fbx",
+      "isFoliage": true,
+      "modelId": "matted_pratia_f",
+      "modelFile": "matted_pratia_f.fbx",
+      "category": "bushes",
+      "position": {
+        "x": 130.173,
+        "y": 80.23,
+        "z": -138.794
+      },
+      "rotation": {
+        "x": 0,
+        "y": 2.231,
+        "z": 0
+      },
+      "scale": {
+        "x": 0.0733,
+        "y": 0.0733,
+        "z": 0.0733
+      },
+      "collision": false,
+      "instanced": true,
+      "distClass": "doodad"
+    },
+    {
+      "id": "tp_fol_tree066_13",
+      "name": "Ретро дерево №066",
+      "type": "prop",
+      "meshType": "fbx",
+      "isFoliage": true,
+      "modelId": "tree066",
+      "modelFile": "tree066.fbx",
+      "category": "trees",
+      "position": {
+        "x": 93.837,
+        "y": 78.94,
+        "z": -134.832
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.7589,
+        "z": 0
+      },
+      "scale": {
+        "x": 0.03404,
+        "y": 0.03404,
+        "z": 0.03404
+      },
+      "collision": true,
+      "instanced": true,
+      "distClass": "tree"
+    },
+    {
+      "id": "tp_fol_field_poppy_f_14",
+      "name": "Мак полевой (Вариант F)",
+      "type": "prop",
+      "meshType": "fbx",
+      "isFoliage": true,
+      "modelId": "field_poppy_f",
+      "modelFile": "field_poppy_f.fbx",
+      "category": "bushes",
+      "position": {
+        "x": 90.815,
+        "y": 78.979,
+        "z": -132.75
+      },
+      "rotation": {
+        "x": 0,
+        "y": 2.2603,
+        "z": 0
+      },
+      "scale": {
+        "x": 0.0292,
+        "y": 0.0292,
+        "z": 0.0292
+      },
+      "collision": false,
+      "instanced": true,
+      "distClass": "doodad"
+    },
+    {
+      "id": "tp_fol_tree071_15",
+      "name": "Ретро дерево №071",
+      "type": "prop",
+      "meshType": "fbx",
+      "isFoliage": true,
+      "modelId": "tree071",
+      "modelFile": "tree071.fbx",
+      "category": "trees",
+      "position": {
+        "x": 88.298,
+        "y": 77.955,
+        "z": -169.787
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0.2403,
+        "z": 0
+      },
+      "scale": {
+        "x": 0.05724,
+        "y": 0.05724,
+        "z": 0.05724
+      },
+      "collision": true,
+      "instanced": true,
+      "distClass": "tree"
+    },
+    {
+      "id": "tp_fol_bush04_16",
+      "name": "Кустарник №4",
+      "type": "prop",
+      "meshType": "fbx",
+      "isFoliage": true,
+      "modelId": "bush04",
+      "modelFile": "bush04.fbx",
+      "category": "bushes",
+      "position": {
+        "x": 91.471,
+        "y": 78.298,
+        "z": -166.657
+      },
+      "rotation": {
+        "x": 0,
+        "y": 2.0544,
+        "z": 0
+      },
+      "scale": {
+        "x": 0.3848,
+        "y": 0.3848,
+        "z": 0.3848
+      },
+      "collision": false,
+      "instanced": true,
+      "distClass": "doodad"
+    },
+    {
+      "id": "tp_fol_matted_pratia_g_17",
+      "name": "Пратия стелющаяся (Ковер G)",
+      "type": "prop",
+      "meshType": "fbx",
+      "isFoliage": true,
+      "modelId": "matted_pratia_g",
+      "modelFile": "matted_pratia_g.fbx",
+      "category": "bushes",
+      "position": {
+        "x": 84.7,
+        "y": 77.876,
+        "z": -172.817
+      },
+      "rotation": {
+        "x": 0,
+        "y": 5.1654,
+        "z": 0
+      },
+      "scale": {
+        "x": 0.09068,
+        "y": 0.09068,
+        "z": 0.09068
+      },
+      "collision": false,
+      "instanced": true,
+      "distClass": "doodad"
+    },
+    {
+      "id": "tp_fol_grass03_18",
+      "name": "Трава лесная №3",
+      "type": "prop",
+      "meshType": "fbx",
+      "isFoliage": true,
+      "modelId": "grass03",
+      "modelFile": "grass03.fbx",
+      "category": "bushes",
+      "position": {
+        "x": 86.596,
+        "y": 77.943,
+        "z": -172.793
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.7121,
+        "z": 0
+      },
+      "scale": {
+        "x": 0.02707,
+        "y": 0.02707,
+        "z": 0.02707
+      },
+      "collision": false,
+      "instanced": true,
+      "distClass": "doodad"
+    },
+    {
+      "id": "tp_fol_tree066_19",
+      "name": "Ретро дерево №066",
+      "type": "prop",
+      "meshType": "fbx",
+      "isFoliage": true,
+      "modelId": "tree066",
+      "modelFile": "tree066.fbx",
+      "category": "trees",
+      "position": {
+        "x": 76.577,
+        "y": 76.362,
+        "z": -199.749
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0.792,
+        "z": 0
+      },
+      "scale": {
+        "x": 0.0328,
+        "y": 0.0328,
+        "z": 0.0328
+      },
+      "collision": true,
+      "instanced": true,
+      "distClass": "tree"
+    },
+    {
+      "id": "tp_fol_retro_bush4_spring1_20",
+      "name": "Цветущий куст №4 (Цветы 1)",
+      "type": "prop",
+      "meshType": "fbx",
+      "isFoliage": true,
+      "modelId": "retro_bush4_spring1",
+      "modelFile": "retro_bush4_spring1.fbx",
+      "category": "bushes",
+      "position": {
+        "x": 73.865,
+        "y": 76.286,
+        "z": -202.037
+      },
+      "rotation": {
+        "x": 0,
+        "y": 4.3545,
+        "z": 0
+      },
+      "scale": {
+        "x": 0.02042,
+        "y": 0.02042,
+        "z": 0.02042
+      },
+      "collision": false,
+      "instanced": true,
+      "distClass": "doodad"
+    },
+    {
+      "id": "tp_fol_grass03_21",
+      "name": "Трава лесная №3",
+      "type": "prop",
+      "meshType": "fbx",
+      "isFoliage": true,
+      "modelId": "grass03",
+      "modelFile": "grass03.fbx",
+      "category": "bushes",
+      "position": {
+        "x": 73.029,
+        "y": 76.468,
+        "z": -197.29
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.9819,
+        "z": 0
+      },
+      "scale": {
+        "x": 0.02387,
+        "y": 0.02387,
+        "z": 0.02387
+      },
+      "collision": false,
+      "instanced": true,
+      "distClass": "doodad"
+    },
+    {
+      "id": "tp_fol_matted_pratia_d_22",
+      "name": "Пратия стелющаяся (Ковер D)",
+      "type": "prop",
+      "meshType": "fbx",
+      "isFoliage": true,
+      "modelId": "matted_pratia_d",
+      "modelFile": "matted_pratia_d.fbx",
+      "category": "bushes",
+      "position": {
+        "x": 74.526,
+        "y": 76.566,
+        "z": -196.381
+      },
+      "rotation": {
+        "x": 0,
+        "y": 4.7655,
+        "z": 0
+      },
+      "scale": {
+        "x": 0.10383,
+        "y": 0.10383,
+        "z": 0.10383
+      },
+      "collision": false,
+      "instanced": true,
+      "distClass": "doodad"
+    },
+    {
+      "id": "tp_fol_tree069_23",
+      "name": "Ретро дерево №069",
+      "type": "prop",
+      "meshType": "fbx",
+      "isFoliage": true,
+      "modelId": "tree069",
+      "modelFile": "tree069.fbx",
+      "category": "trees",
+      "position": {
+        "x": 76.868,
+        "y": 75.6,
+        "z": -213.534
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0.6134,
+        "z": 0
+      },
+      "scale": {
+        "x": 0.04815,
+        "y": 0.04815,
+        "z": 0.04815
+      },
+      "collision": true,
+      "instanced": true,
+      "distClass": "tree"
+    },
+    {
+      "id": "tp_fol_matted_pratia_f_24",
+      "name": "Пратия стелющаяся (Ковер F)",
+      "type": "prop",
+      "meshType": "fbx",
+      "isFoliage": true,
+      "modelId": "matted_pratia_f",
+      "modelFile": "matted_pratia_f.fbx",
+      "category": "bushes",
+      "position": {
+        "x": 73.194,
+        "y": 75.606,
+        "z": -213.701
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0.5536,
+        "z": 0
+      },
+      "scale": {
+        "x": 0.08275,
+        "y": 0.08275,
+        "z": 0.08275
+      },
+      "collision": false,
+      "instanced": true,
+      "distClass": "doodad"
+    },
+    {
+      "id": "tp_fol_tree074_25",
+      "name": "Ретро дерево №074",
+      "type": "prop",
+      "meshType": "fbx",
+      "isFoliage": true,
+      "modelId": "tree074",
+      "modelFile": "tree074.fbx",
+      "category": "trees",
+      "position": {
+        "x": 93.661,
+        "y": 76.514,
+        "z": -208.994
+      },
+      "rotation": {
+        "x": 0,
+        "y": 2.2395,
+        "z": 0
+      },
+      "scale": {
+        "x": 0.05396,
+        "y": 0.05396,
+        "z": 0.05396
+      },
+      "collision": true,
+      "instanced": true,
+      "distClass": "tree"
+    },
+    {
+      "id": "tp_fol_matted_pratia_f_26",
+      "name": "Пратия стелющаяся (Ковер F)",
+      "type": "prop",
+      "meshType": "fbx",
+      "isFoliage": true,
+      "modelId": "matted_pratia_f",
+      "modelFile": "matted_pratia_f.fbx",
+      "category": "bushes",
+      "position": {
+        "x": 90.638,
+        "y": 76.543,
+        "z": -208.767
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.7289,
+        "z": 0
+      },
+      "scale": {
+        "x": 0.07676,
+        "y": 0.07676,
+        "z": 0.07676
+      },
+      "collision": false,
+      "instanced": true,
+      "distClass": "doodad"
+    },
+    {
+      "id": "tp_fol_matted_pratia_g_27",
+      "name": "Пратия стелющаяся (Ковер G)",
+      "type": "prop",
+      "meshType": "fbx",
+      "isFoliage": true,
+      "modelId": "matted_pratia_g",
+      "modelFile": "matted_pratia_g.fbx",
+      "category": "bushes",
+      "position": {
+        "x": 96.899,
+        "y": 76.777,
+        "z": -208.675
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.4088,
+        "z": 0
+      },
+      "scale": {
+        "x": 0.07784,
+        "y": 0.07784,
+        "z": 0.07784
+      },
+      "collision": false,
+      "instanced": true,
+      "distClass": "doodad"
+    },
+    {
+      "id": "tp_fol_field_poppy_f_28",
+      "name": "Мак полевой (Вариант F)",
+      "type": "prop",
+      "meshType": "fbx",
+      "isFoliage": true,
+      "modelId": "field_poppy_f",
+      "modelFile": "field_poppy_f.fbx",
+      "category": "bushes",
+      "position": {
+        "x": 90.143,
+        "y": 76.506,
+        "z": -209.055
+      },
+      "rotation": {
+        "x": 0,
+        "y": 2.3178,
+        "z": 0
+      },
+      "scale": {
+        "x": 0.03259,
+        "y": 0.03259,
+        "z": 0.03259
+      },
+      "collision": false,
+      "instanced": true,
+      "distClass": "doodad"
+    },
+    {
+      "id": "tp_fol_tree066_29",
+      "name": "Ретро дерево №066",
+      "type": "prop",
+      "meshType": "fbx",
+      "isFoliage": true,
+      "modelId": "tree066",
+      "modelFile": "tree066.fbx",
+      "category": "trees",
+      "position": {
+        "x": 98.945,
+        "y": 76.532,
+        "z": -211.455
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.3059,
+        "z": 0
+      },
+      "scale": {
+        "x": 0.03468,
+        "y": 0.03468,
+        "z": 0.03468
+      },
+      "collision": true,
+      "instanced": true,
+      "distClass": "tree"
+    },
+    {
+      "id": "tp_fol_retro_bush4_spring1_30",
+      "name": "Цветущий куст №4 (Цветы 1)",
+      "type": "prop",
+      "meshType": "fbx",
+      "isFoliage": true,
+      "modelId": "retro_bush4_spring1",
+      "modelFile": "retro_bush4_spring1.fbx",
+      "category": "bushes",
+      "position": {
+        "x": 101.453,
+        "y": 76.559,
+        "z": -214.255
+      },
+      "rotation": {
+        "x": 0,
+        "y": 4.1256,
+        "z": 0
+      },
+      "scale": {
+        "x": 0.02713,
+        "y": 0.02713,
+        "z": 0.02713
+      },
+      "collision": false,
+      "instanced": true,
+      "distClass": "doodad"
+    },
+    {
+      "id": "tp_fol_field_poppy_f_31",
+      "name": "Мак полевой (Вариант F)",
+      "type": "prop",
+      "meshType": "fbx",
+      "isFoliage": true,
+      "modelId": "field_poppy_f",
+      "modelFile": "field_poppy_f.fbx",
+      "category": "bushes",
+      "position": {
+        "x": 100.668,
+        "y": 76.934,
+        "z": -207.848
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.3851,
+        "z": 0
+      },
+      "scale": {
+        "x": 0.03259,
+        "y": 0.03259,
+        "z": 0.03259
+      },
+      "collision": false,
+      "instanced": true,
+      "distClass": "doodad"
+    },
+    {
+      "id": "tp_fol_tree069_32",
+      "name": "Ретро дерево №069",
+      "type": "prop",
+      "meshType": "fbx",
+      "isFoliage": true,
+      "modelId": "tree069",
+      "modelFile": "tree069.fbx",
+      "category": "trees",
+      "position": {
+        "x": 102.98,
+        "y": 76.18,
+        "z": -218.925
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.4628,
+        "z": 0
+      },
+      "scale": {
+        "x": 0.05778,
+        "y": 0.05778,
+        "z": 0.05778
+      },
+      "collision": true,
+      "instanced": true,
+      "distClass": "tree"
+    },
+    {
+      "id": "tp_fol_field_poppy_f_33",
+      "name": "Мак полевой (Вариант F)",
+      "type": "prop",
+      "meshType": "fbx",
+      "isFoliage": true,
+      "modelId": "field_poppy_f",
+      "modelFile": "field_poppy_f.fbx",
+      "category": "bushes",
+      "position": {
+        "x": 105.218,
+        "y": 76.571,
+        "z": -215.809
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.3,
+        "z": 0
+      },
+      "scale": {
+        "x": 0.02501,
+        "y": 0.02501,
+        "z": 0.02501
+      },
+      "collision": false,
+      "instanced": true,
+      "distClass": "doodad"
+    },
+    {
+      "id": "tp_fol_grass03_34",
+      "name": "Трава лесная №3",
+      "type": "prop",
+      "meshType": "fbx",
+      "isFoliage": true,
+      "modelId": "grass03",
+      "modelFile": "grass03.fbx",
+      "category": "bushes",
+      "position": {
+        "x": 99.412,
+        "y": 76.238,
+        "z": -218.437
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0.1011,
+        "z": 0
+      },
+      "scale": {
+        "x": 0.02028,
+        "y": 0.02028,
+        "z": 0.02028
+      },
+      "collision": false,
+      "instanced": true,
+      "distClass": "doodad"
+    },
+    {
+      "id": "tp_fol_matted_pratia_d_35",
+      "name": "Пратия стелющаяся (Ковер D)",
+      "type": "prop",
+      "meshType": "fbx",
+      "isFoliage": true,
+      "modelId": "matted_pratia_d",
+      "modelFile": "matted_pratia_d.fbx",
+      "category": "bushes",
+      "position": {
+        "x": 99.276,
+        "y": 76.381,
+        "z": -216.088
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0.7128,
+        "z": 0
+      },
+      "scale": {
+        "x": 0.07737,
+        "y": 0.07737,
+        "z": 0.07737
+      },
+      "collision": false,
+      "instanced": true,
+      "distClass": "doodad"
+    },
+    {
+      "id": "tp_fol_tree074_36",
+      "name": "Ретро дерево №074",
+      "type": "prop",
+      "meshType": "fbx",
+      "isFoliage": true,
+      "modelId": "tree074",
+      "modelFile": "tree074.fbx",
+      "category": "trees",
+      "position": {
+        "x": 113.42,
+        "y": 76.012,
+        "z": -226.432
+      },
+      "rotation": {
+        "x": 0,
+        "y": 4.9523,
+        "z": 0
+      },
+      "scale": {
+        "x": 0.05169,
+        "y": 0.05169,
+        "z": 0.05169
+      },
+      "collision": true,
+      "instanced": true,
+      "distClass": "tree"
+    },
+    {
+      "id": "tp_fol_matted_pratia_f_37",
+      "name": "Пратия стелющаяся (Ковер F)",
+      "type": "prop",
+      "meshType": "fbx",
+      "isFoliage": true,
+      "modelId": "matted_pratia_f",
+      "modelFile": "matted_pratia_f.fbx",
+      "category": "bushes",
+      "position": {
+        "x": 112.423,
+        "y": 76.339,
+        "z": -222.831
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.5208,
+        "z": 0
+      },
+      "scale": {
+        "x": 0.07583,
+        "y": 0.07583,
+        "z": 0.07583
+      },
+      "collision": false,
+      "instanced": true,
+      "distClass": "doodad"
+    },
+    {
+      "id": "tp_fol_tree069_38",
+      "name": "Ретро дерево №069",
+      "type": "prop",
+      "meshType": "fbx",
+      "isFoliage": true,
+      "modelId": "tree069",
+      "modelFile": "tree069.fbx",
+      "category": "trees",
+      "position": {
+        "x": 125.4,
+        "y": 76.139,
+        "z": -228.597
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0.8347,
+        "z": 0
+      },
+      "scale": {
+        "x": 0.05675,
+        "y": 0.05675,
+        "z": 0.05675
+      },
+      "collision": true,
+      "instanced": true,
+      "distClass": "tree"
+    },
+    {
+      "id": "tp_fol_retro_bush8_summer_39",
+      "name": "Кустарник №8 (Летний)",
+      "type": "prop",
+      "meshType": "fbx",
+      "isFoliage": true,
+      "modelId": "retro_bush8_summer",
+      "modelFile": "retro_bush8_summer.fbx",
+      "category": "bushes",
+      "position": {
+        "x": 128.321,
+        "y": 76.453,
+        "z": -225.649
+      },
+      "rotation": {
+        "x": 0,
+        "y": 4.9574,
+        "z": 0
+      },
+      "scale": {
+        "x": 0.02546,
+        "y": 0.02546,
+        "z": 0.02546
+      },
+      "collision": false,
+      "instanced": true,
+      "distClass": "doodad"
+    },
+    {
+      "id": "tp_fol_matted_pratia_g_40",
+      "name": "Пратия стелющаяся (Ковер G)",
+      "type": "prop",
+      "meshType": "fbx",
+      "isFoliage": true,
+      "modelId": "matted_pratia_g",
+      "modelFile": "matted_pratia_g.fbx",
+      "category": "bushes",
+      "position": {
+        "x": 121.797,
+        "y": 76.408,
+        "z": -225.888
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.5229,
+        "z": 0
+      },
+      "scale": {
+        "x": 0.08354,
+        "y": 0.08354,
+        "z": 0.08354
+      },
+      "collision": false,
+      "instanced": true,
+      "distClass": "doodad"
+    },
+    {
+      "id": "tp_fol_tree074_41",
+      "name": "Ретро дерево №074",
+      "type": "prop",
+      "meshType": "fbx",
+      "isFoliage": true,
+      "modelId": "tree074",
+      "modelFile": "tree074.fbx",
+      "category": "trees",
+      "position": {
+        "x": 129.327,
+        "y": 77.463,
+        "z": -207.392
+      },
+      "rotation": {
+        "x": 0,
+        "y": 5.8842,
+        "z": 0
+      },
+      "scale": {
+        "x": 0.05135,
+        "y": 0.05135,
+        "z": 0.05135
+      },
+      "collision": true,
+      "instanced": true,
+      "distClass": "tree"
+    },
+    {
+      "id": "tp_fol_grass03_42",
+      "name": "Трава лесная №3",
+      "type": "prop",
+      "meshType": "fbx",
+      "isFoliage": true,
+      "modelId": "grass03",
+      "modelFile": "grass03.fbx",
+      "category": "bushes",
+      "position": {
+        "x": 131.94,
+        "y": 77.398,
+        "z": -210.622
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.5346,
+        "z": 0
+      },
+      "scale": {
+        "x": 0.02742,
+        "y": 0.02742,
+        "z": 0.02742
+      },
+      "collision": false,
+      "instanced": true,
+      "distClass": "doodad"
+    },
+    {
+      "id": "tp_fol_matted_pratia_d_43",
+      "name": "Пратия стелющаяся (Ковер D)",
+      "type": "prop",
+      "meshType": "fbx",
+      "isFoliage": true,
+      "modelId": "matted_pratia_d",
+      "modelFile": "matted_pratia_d.fbx",
+      "category": "bushes",
+      "position": {
+        "x": 129.148,
+        "y": 77.845,
+        "z": -203.753
+      },
+      "rotation": {
+        "x": 0,
+        "y": 5.4156,
+        "z": 0
+      },
+      "scale": {
+        "x": 0.08718,
+        "y": 0.08718,
+        "z": 0.08718
+      },
+      "collision": false,
+      "instanced": true,
+      "distClass": "doodad"
+    },
+    {
+      "id": "tp_fol_tree066_44",
+      "name": "Ретро дерево №066",
+      "type": "prop",
+      "meshType": "fbx",
+      "isFoliage": true,
+      "modelId": "tree066",
+      "modelFile": "tree066.fbx",
+      "category": "trees",
+      "position": {
+        "x": 133.85,
+        "y": 77.745,
+        "z": -204.348
+      },
+      "rotation": {
+        "x": 0,
+        "y": 2.1036,
+        "z": 0
+      },
+      "scale": {
+        "x": 0.03669,
+        "y": 0.03669,
+        "z": 0.03669
+      },
+      "collision": true,
+      "instanced": true,
+      "distClass": "tree"
+    },
+    {
+      "id": "tp_fol_tree069_45",
+      "name": "Ретро дерево №069",
+      "type": "prop",
+      "meshType": "fbx",
+      "isFoliage": true,
+      "modelId": "tree069",
+      "modelFile": "tree069.fbx",
+      "category": "trees",
+      "position": {
+        "x": 141.622,
+        "y": 77.714,
+        "z": -206.309
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.5725,
+        "z": 0
+      },
+      "scale": {
+        "x": 0.04949,
+        "y": 0.04949,
+        "z": 0.04949
+      },
+      "collision": true,
+      "instanced": true,
+      "distClass": "tree"
+    },
+    {
+      "id": "tp_fol_matted_pratia_f_46",
+      "name": "Пратия стелющаяся (Ковер F)",
+      "type": "prop",
+      "meshType": "fbx",
+      "isFoliage": true,
+      "modelId": "matted_pratia_f",
+      "modelFile": "matted_pratia_f.fbx",
+      "category": "bushes",
+      "position": {
+        "x": 139.407,
+        "y": 77.648,
+        "z": -208.609
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.8555,
+        "z": 0
+      },
+      "scale": {
+        "x": 0.06927,
+        "y": 0.06927,
+        "z": 0.06927
+      },
+      "collision": false,
+      "instanced": true,
+      "distClass": "doodad"
+    },
+    {
+      "id": "tp_fol_matted_pratia_g_47",
+      "name": "Пратия стелющаяся (Ковер G)",
+      "type": "prop",
+      "meshType": "fbx",
+      "isFoliage": true,
+      "modelId": "matted_pratia_g",
+      "modelFile": "matted_pratia_g.fbx",
+      "category": "bushes",
+      "position": {
+        "x": 142.939,
+        "y": 77.605,
+        "z": -209.904
+      },
+      "rotation": {
+        "x": 0,
+        "y": 4.7748,
+        "z": 0
+      },
+      "scale": {
+        "x": 0.08638,
+        "y": 0.08638,
+        "z": 0.08638
+      },
+      "collision": false,
+      "instanced": true,
+      "distClass": "doodad"
+    },
+    {
+      "id": "tp_fol_field_poppy_f_48",
+      "name": "Мак полевой (Вариант F)",
+      "type": "prop",
+      "meshType": "fbx",
+      "isFoliage": true,
+      "modelId": "field_poppy_f",
+      "modelFile": "field_poppy_f.fbx",
+      "category": "bushes",
+      "position": {
+        "x": 138.461,
+        "y": 78.034,
+        "z": -202.663
+      },
+      "rotation": {
+        "x": 0,
+        "y": 2.1982,
+        "z": 0
+      },
+      "scale": {
+        "x": 0.0245,
+        "y": 0.0245,
+        "z": 0.0245
+      },
+      "collision": false,
+      "instanced": true,
+      "distClass": "doodad"
+    },
+    {
+      "id": "tp_fol_tree066_49",
+      "name": "Ретро дерево №066",
+      "type": "prop",
+      "meshType": "fbx",
+      "isFoliage": true,
+      "modelId": "tree066",
+      "modelFile": "tree066.fbx",
+      "category": "trees",
+      "position": {
+        "x": 164.466,
+        "y": 77.395,
+        "z": -207.243
+      },
+      "rotation": {
+        "x": 0,
+        "y": 6.0995,
+        "z": 0
+      },
+      "scale": {
+        "x": 0.03047,
+        "y": 0.03047,
+        "z": 0.03047
+      },
+      "collision": true,
+      "instanced": true,
+      "distClass": "tree"
+    },
+    {
+      "id": "tp_fol_matted_pratia_d_50",
+      "name": "Пратия стелющаяся (Ковер D)",
+      "type": "prop",
+      "meshType": "fbx",
+      "isFoliage": true,
+      "modelId": "matted_pratia_d",
+      "modelFile": "matted_pratia_d.fbx",
+      "category": "bushes",
+      "position": {
+        "x": 161.41,
+        "y": 77.423,
+        "z": -209.559
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0.9425,
+        "z": 0
+      },
+      "scale": {
+        "x": 0.08083,
+        "y": 0.08083,
+        "z": 0.08083
+      },
+      "collision": false,
+      "instanced": true,
+      "distClass": "doodad"
+    },
+    {
+      "id": "tp_fol_matted_pratia_f_51",
+      "name": "Пратия стелющаяся (Ковер F)",
+      "type": "prop",
+      "meshType": "fbx",
+      "isFoliage": true,
+      "modelId": "matted_pratia_f",
+      "modelFile": "matted_pratia_f.fbx",
+      "category": "bushes",
+      "position": {
+        "x": 161.697,
+        "y": 77.382,
+        "z": -210.027
+      },
+      "rotation": {
+        "x": 0,
+        "y": 4.0521,
+        "z": 0
+      },
+      "scale": {
+        "x": 0.08358,
+        "y": 0.08358,
+        "z": 0.08358
+      },
+      "collision": false,
+      "instanced": true,
+      "distClass": "doodad"
     }
   ],
   "bspBrushes": [],
@@ -87721,7 +94678,7 @@
     "turbulence": 1.7,
     "angle": 10
   },
-  "rev": 147,
-  "savedAt": 1795889801662,
-  "hash": "b2aa6fc206727632"
+  "rev": 188,
+  "savedAt": 1795902716027,
+  "hash": "bfcaae9d8ddac971"
 }

@@ -657,6 +657,8 @@
       sprite: v.sprite || { body: '#777777', accent: '#555555', eyes: '#44ff44', legs: 4 },
       // optional 2D sprite sheets (Imagine pipeline → assets/mobs/<id>/)
       sheets: v.sheets || null,
+      // optional 3D instanced GLB/LOD/atlas pipeline (assets/mobs/<id>/)
+      model3d: v.model3d || null,
       // legacy spawn.js ranges (приближение вокруг mid)
       hp: [Math.floor(st.hp * 0.92), Math.floor(st.hp * 1.08)],
       damage: [Math.floor(st.pAtk * 0.15), Math.floor(st.pAtk * 0.22)],
@@ -755,6 +757,16 @@
     ai: { fleeAtHp: 0, attackRange: 1.2, moveSpeed: 4.5 },
     visual: {
       color: 0xaaaaaa, scale: 1.35,
+      model3d: {
+        basePath: 'assets/mobs/loose_bolt',
+        lod0: 'loose_bolt.glb',
+        lod1: 'loose_bolt_lod1.glb',
+        lod2: 'loose_bolt_lod2.glb',
+        atlas: 'textures/loose_bolt_atlas.webp',
+        atlasLod1: 'textures/loose_bolt_atlas_lod1.webp',
+        atlasLod2: 'textures/loose_bolt_atlas_lod2.webp',
+        nativeHeight: 1.35
+      },
       sprite: { body: '#bbbbbb', accent: '#888888', eyes: '#ffff00' },
       sheets: {
         base: 'assets/mobs/loose_bolt',

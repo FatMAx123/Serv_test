@@ -68,9 +68,12 @@ class Game {
     this.setShadowQuality(this.shadowQuality);
     this.createWorld();
 
-    // Preload 3D character models and textures early in background
+    // Preload 3D character and mob models and textures early in background
     if (window.CharModel && typeof window.CharModel.preloadAssets === 'function') {
       window.CharModel.preloadAssets();
+    }
+    if (window.MobModel && typeof window.MobModel.preloadAssets === 'function') {
+      window.MobModel.preloadAssets();
     }
 
     this.player = new Player(this.scene);
@@ -591,6 +594,11 @@ class Game {
             console.warn('[boot] CharModel warmup:', eWarm);
           });
         }
+        if (window.MobModel && typeof window.MobModel.warmupPipeline === 'function') {
+          window.MobModel.warmupPipeline(this.renderer, this.camera, this.scene).catch((eMobWarm) => {
+            console.warn('[boot] MobModel warmup:', eMobWarm);
+          });
+        }
         if (this.worldContent && typeof this.worldContent.warmupPipeline === 'function') {
           this.worldContent.warmupPipeline(this.renderer, this.camera, this.scene).catch((eWorld) => {
             console.warn('[boot] WorldContent warmup:', eWorld);
@@ -666,6 +674,9 @@ class Game {
         : Promise.resolve(),
       (this.player && this.player._modelReadyPromise)
         ? withTimeout(this.player._modelReadyPromise, 12000)
+        : Promise.resolve(),
+      (window.MobModel && typeof window.MobModel.preloadAssets === 'function')
+        ? withTimeout(window.MobModel.preloadAssets(), 12000)
         : Promise.resolve(),
       (this.worldContent && typeof this.worldContent.waitUntilReady === 'function')
         ? withTimeout(this.worldContent.waitUntilReady({ center: pp, radius: 420, timeoutMs: 18000 }), 18500)
@@ -787,6 +798,9 @@ class Game {
     }
     if (this.editor && this.editor._foliageInstancer && typeof this.editor._foliageInstancer.updateShadowQuality === 'function') {
       this.editor._foliageInstancer.updateShadowQuality(this.shadowQuality);
+    }
+    if (window.MobModel && typeof window.MobModel.updateShadowQuality === 'function') {
+      window.MobModel.updateShadowQuality(this.shadowQuality);
     }
 
     // Обновляем материалы сцены, чтобы Three.js перекомпилировал USE_SHADOWMAP при динамическом переключении
@@ -958,11 +972,11 @@ class Game {
       this._setCombatCursor(false);
       return;
     }
-    const mesh = hits[0].object;
-    // remoteKey may be on parent (skinned mesh children)
-    let key = mesh.userData && mesh.userData.remoteKey;
+    const hit0 = hits[0];
+    const hitMesh = hit0.object;
+    let key = this.net.resolveEnemyHitKey ? this.net.resolveEnemyHitKey(hit0) : null;
     if (key == null) {
-      let p = mesh.parent;
+      let p = hitMesh;
       while (p && key == null) {
         if (p.userData && p.userData.remoteKey != null) key = p.userData.remoteKey;
         p = p.parent;
@@ -970,8 +984,8 @@ class Game {
     }
     const r = key != null && this.net.enemyByKey ? this.net.enemyByKey(key) : null;
     let overTarget = !!(r && t.mid != null && r.mid === t.mid);
-    if (!overTarget && t.mesh) {
-      let p = mesh;
+    if (!overTarget && t.mesh && !(hitMesh && hitMesh.isInstancedMesh)) {
+      let p = hitMesh;
       while (p) {
         if (p === t.mesh) { overTarget = true; break; }
         p = p.parent;
@@ -1354,9 +1368,13 @@ class Game {
     if (meshes && meshes.length) {
       const hit = this.raycaster.intersectObjects(meshes, true);
       if (hit.length) {
-        const mesh = hit[0].object;
-        const r = this.net.enemyByKey(mesh.userData && mesh.userData.remoteKey);
+        const hit0 = hit[0];
+        const hitKey = this.net.resolveEnemyHitKey
+          ? this.net.resolveEnemyHitKey(hit0)
+          : (hit0.object && hit0.object.userData && hit0.object.userData.remoteKey);
+        const r = this.net.enemyByKey(hitKey);
         if (r) {
+          const mesh = r.mesh || r.meshGroup || r.sprite || hit0.object;
           const prevTarget = this.player.target;
           const isSameTarget = prevTarget && (prevTarget.mid === r.mid || prevTarget.mesh === mesh);
           const mobName = (this.net.mobDisplayName

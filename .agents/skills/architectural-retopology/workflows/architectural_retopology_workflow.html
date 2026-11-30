@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Кодекс Гильдии Зодчих — Workflow Архитектурной Ретопологии</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Cormorant+SC:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Monomakh&family=Ruslan+Display&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --obsidian: #0e0b09;
+      --oak-dark: #17120e;
+      --oak-mid: #231b15;
+      --oak-light: #31251c;
+      --vellum: #f3e6cb;
+      --vellum-deep: #e2cca2;
+      --vellum-edge: #c8ad7c;
+      --ink: #221710;
+      --ink-soft: #4d3929;
+      --gold: #d6a44e;
+      --gold-bright: #f2c874;
+      --gold-dim: #8c6326;
+      --crimson: #8b1e16;
+      --crimson-wax: #6d1510;
+      --emerald: #265c42;
+      --emerald-glow: #4ca375;
+      --prussian: #1b384b;
+      --border-bronze: rgba(214, 164, 78, 0.35);
+      --shadow-deep: 0 24px 64px rgba(0, 0, 0, 0.72);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--obsidian);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% 0%, rgba(214, 164, 78, 0.11), transparent 70%),
+        radial-gradient(circle at 18% 35%, rgba(139, 30, 22, 0.08), transparent 45%),
+        radial-gradient(circle at 85% 65%, rgba(27, 56, 75, 0.14), transparent 45%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60' viewBox='0 0 120 60'%3E%3Crect width='120' height='60' fill='%230e0b09'/%3E%3Cpath d='M0 30h120M60 0v30M0 30v30M120 30v30' stroke='%23201812' stroke-width='1' opacity='0.55'/%3E%3C/svg%3E");
+      color: #e8dac0;
+      font-family: 'Cormorant Garamond', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+      font-size: 19px;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    /* Subtle paper grain & vignette */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 50%, transparent 55%, rgba(5, 3, 2, 0.65) 100%);
+      z-index: 90;
+    }
+
+    .codex-shell {
+      position: relative;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 28px 24px 80px;
+      z-index: 2;
+    }
+
+    /* Navigation Ribbon */
+    .guild-nav {
+      position: sticky;
+      top: 12px;
+      z-index: 40;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 22px;
+      margin-bottom: 28px;
+      background: linear-gradient(180deg, rgba(28, 21, 16, 0.96), rgba(18, 14, 10, 0.96));
+      border: 1px solid var(--border-bronze);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(242, 200, 116, 0.14);
+      backdrop-filter: blur(8px);
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Ruslan Display', 'Cormorant SC', serif;
+      font-size: 1.08rem;
+      letter-spacing: 0.06em;
+      color: var(--gold-bright);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #d8c7a8;
+      font-family: 'Cormorant SC', serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.07em;
+      padding: 6px 12px;
+      border: 1px solid rgba(214, 164, 78, 0.2);
+      background: rgba(49, 37, 28, 0.45);
+      transition: all 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--obsidian);
+      background: var(--gold);
+      border-color: var(--gold-bright);
+    }
+
+    /* Illuminated Hero Banner */
+    .illuminated-header {
+      position: relative;
+      background: linear-gradient(155deg, #211913 0%, #15100c 52%, #1d1610 100%);
+      border: 2px solid var(--gold-dim);
+      box-shadow: var(--shadow-deep), inset 0 0 0 6px #120e0b, inset 0 0 0 7px rgba(214, 164, 78, 0.28);
+      padding: 46px 38px 38px;
+      margin-bottom: 34px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .corner-ornament {
+      position: absolute;
+      width: 68px;
+      height: 68px;
+      pointer-events: none;
+      opacity: 0.85;
+    }
+
+    .corner-tl {
+      top: 10px;
+      left: 10px;
+    }
+
+    .corner-tr {
+      top: 10px;
+      right: 10px;
+      transform: scaleX(-1);
+    }
+
+    .corner-bl {
+      bottom: 10px;
+      left: 10px;
+      transform: scaleY(-1);
+    }
+
+    .corner-br {
+      bottom: 10px;
+      right: 10px;
+      transform: scale(-1);
+    }
+
+    .guild-subtitle {
+      font-family: 'Cormorant SC', serif;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-size: 0.88rem;
+      margin-bottom: 10px;
+    }
+
+    .guild-title {
+      font-family: 'Ruslan Display', 'Monomakh', 'Cormorant SC', serif;
+      font-size: clamp(2.1rem, 4.3vw, 3.45rem);
+      font-weight: 400;
+      margin: 6px 0 14px;
+      line-height: 1.15;
+      color: #f7e4bc;
+      text-shadow: 0 3px 16px rgba(0, 0, 0, 0.85), 0 0 32px rgba(214, 164, 78, 0.22);
+    }
+
+    .guild-lead {
+      max-width: 820px;
+      margin: 0 auto 26px;
+      color: #d7c7aa;
+      font-size: 1.18rem;
+      font-style: italic;
+    }
+
+    .hero-seals {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .seal-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 16px;
+      background: linear-gradient(180deg, rgba(45, 34, 24, 0.9), rgba(26, 20, 15, 0.95));
+      border: 1px solid rgba(214, 164, 78, 0.42);
+      font-family: 'Cormorant SC', serif;
+      font-size: 0.92rem;
+      color: var(--gold-bright);
+      letter-spacing: 0.05em;
+    }
+
+    .seal-pill strong {
+      color: #fff2d6;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.86rem;
+    }
+
+    /* Section Frames */
+    .folio-section {
+      margin-bottom: 38px;
+    }
+
+    .section-banner {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .section-banner::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, var(--gold-dim), transparent);
+    }
+
+    .section-num {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      background: radial-gradient(circle at 35% 30%, #a8281e, var(--crimson-wax));
+      border: 2px solid var(--gold);
+      border-radius: 50%;
+      font-family: 'Monomakh', 'Cormorant SC', serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: #fbe8c2;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+      flex-shrink: 0;
+    }
+
+    .section-heading {
+      margin: 0;
+      font-family: 'Ruslan Display', 'Cormorant SC', serif;
+      font-weight: 400;
+      font-size: clamp(1.5rem, 2.5vw, 2.1rem);
+      color: var(--gold-bright);
+      letter-spacing: 0.04em;
+    }
+
+    /* Aged Vellum Folio Sheet */
+    .vellum-sheet {
+      position: relative;
+      background:
+        radial-gradient(circle at 12% 14%, rgba(255, 249, 234, 0.55), transparent 45%),
+        radial-gradient(circle at 90% 85%, rgba(168, 132, 74, 0.24), transparent 50%),
+        linear-gradient(165deg, var(--vellum) 0%, #ebd8b4 55%, var(--vellum-deep) 100%);
+      color: var(--ink);
+      border: 2px solid #7d5b2d;
+      box-shadow: var(--shadow-deep), inset 0 0 38px rgba(102, 68, 28, 0.22);
+      padding: 30px 32px;
+    }
+
+    .vellum-sheet::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(125, 91, 45, 0.4);
+      pointer-events: none;
+    }
+
+    .dropcap::first-letter {
+      float: left;
+      font-family: 'Ruslan Display', 'Monomakh', serif;
+      font-size: 3.1rem;
+      line-height: 0.78;
+      padding: 4px 6px 0 0;
+      margin-bottom: -2px;
+      color: var(--crimson);
+      text-shadow: 1px 1px 0 rgba(214, 164, 78, 0.5);
+    }
+
+    /* Interactive Phase Guild Trail */
+    .phase-rail {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(120px, 1fr));
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 1020px) {
+      .phase-rail {
+        grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      }
+    }
+
+    .phase-tab {
+      position: relative;
+      cursor: pointer;
+      text-align: left;
+      padding: 14px 12px 12px;
+      background: linear-gradient(180deg, #241b15, #18120d);
+      border: 1px solid rgba(214, 164, 78, 0.3);
+      color: #d7c5a5;
+      font-family: inherit;
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .phase-tab:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+    }
+
+    .phase-tab.active {
+      background: linear-gradient(180deg, #4b1812, #2b120e);
+      border: 1px solid var(--gold-bright);
+      color: #fff3da;
+      box-shadow: 0 8px 20px rgba(139, 30, 22, 0.45), inset 0 0 12px rgba(214, 164, 78, 0.18);
+    }
+
+    .phase-tab .pt-roman {
+      display: block;
+      font-family: 'Monomakh', 'Cormorant SC', serif;
+      font-size: 0.82rem;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+    }
+
+    .phase-tab .pt-name {
+      display: block;
+      font-family: 'Cormorant SC', serif;
+      font-weight: 700;
+      font-size: 1rem;
+      line-height: 1.2;
+      margin-top: 4px;
+    }
+
+    .phase-detail-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .phase-detail-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .phase-meta-box {
+      background: rgba(34, 23, 16, 0.08);
+      border-left: 4px solid var(--crimson);
+      padding: 14px 18px;
+      margin: 14px 0;
+    }
+
+    .phase-meta-box h4 {
+      margin: 0 0 6px;
+      font-family: 'Cormorant SC', serif;
+      color: var(--crimson);
+      font-size: 1rem;
+      letter-spacing: 0.06em;
+    }
+
+    .scroll-code-wrap {
+      position: relative;
+      background: #17120e;
+      color: #f0dfbe;
+      border: 1px solid var(--gold-dim);
+      padding: 16px 18px 14px;
+      box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.65);
+    }
+
+    .scroll-code-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(214, 164, 78, 0.25);
+      font-family: 'Cormorant SC', serif;
+      font-size: 0.85rem;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+    }
+
+    .copy-btn {
+      cursor: pointer;
+      background: linear-gradient(180deg, #9f7531, #75521d);
+      color: #fff6e2;
+      border: 1px solid var(--gold-bright);
+      padding: 4px 12px;
+      font-family: 'Cormorant SC', serif;
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      transition: filter 0.15s ease;
+    }
+
+    .copy-btn:hover {
+      filter: brightness(1.15);
+    }
+
+    pre.cli-code {
+      margin: 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: 'JetBrains Mono', Consolas, monospace;
+      font-size: 0.8rem;
+      line-height: 1.5;
+      color: #ecdcb9;
+    }
+
+    /* Blueprint Schematic Panels */
+    .blueprint-board {
+      background:
+        radial-gradient(circle at 50% 45%, #204258, #122634 80%);
+      border: 2px solid var(--gold-dim);
+      padding: 26px;
+      box-shadow: var(--shadow-deep), inset 0 0 40px rgba(0, 0, 0, 0.55);
+      color: #e6eff4;
+    }
+
+    .blueprint-caption {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px dashed rgba(214, 164, 78, 0.45);
+      padding-bottom: 10px;
+    }
+
+    .blueprint-caption h3 {
+      margin: 0;
+      font-family: 'Ruslan Display', 'Cormorant SC', serif;
+      font-weight: 400;
+      font-size: 1.35rem;
+      color: var(--gold-bright);
+    }
+
+    .blueprint-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .bp-card {
+      background: rgba(12, 24, 34, 0.75);
+      border: 1px solid rgba(167, 212, 238, 0.25);
+      padding: 15px 16px;
+    }
+
+    .bp-card h4 {
+      margin: 0 0 6px;
+      font-family: 'Cormorant SC', serif;
+      color: var(--gold-bright);
+      font-size: 1.02rem;
+    }
+
+    .bp-card .bad {
+      color: #ff8e83;
+      font-size: 0.94rem;
+    }
+
+    .bp-card .good {
+      color: #8be0b2;
+      font-size: 0.94rem;
+      margin-top: 4px;
+    }
+
+    /* Showcase Relic Gallery (Gothic Arch Frames) */
+    .oak-chamber {
+      background: linear-gradient(180deg, #1b140f, #130e0b);
+      border: 2px solid var(--gold-dim);
+      padding: 28px;
+      box-shadow: var(--shadow-deep);
+    }
+
+    .gallery-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .g-tab {
+      cursor: pointer;
+      padding: 8px 16px;
+      background: #241b15;
+      border: 1px solid rgba(214, 164, 78, 0.35);
+      color: #d8c6a6;
+      font-family: 'Cormorant SC', serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.05em;
+    }
+
+    .g-tab.active {
+      background: var(--gold);
+      color: var(--obsidian);
+      border-color: var(--gold-bright);
+    }
+
+    .gallery-stage {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 18px;
+      align-items: start;
+    }
+
+    .arch-frame {
+      background: #0b0907;
+      border: 2px solid var(--gold-dim);
+      padding: 10px;
+      box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.85);
+    }
+
+    .arch-frame-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4px 6px 10px;
+      font-family: 'Cormorant SC', serif;
+      color: var(--gold-bright);
+      font-size: 0.92rem;
+    }
+
+    .arch-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid rgba(214, 164, 78, 0.25);
+    }
+
+    .telemetry-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .stat-tile {
+      background: rgba(41, 31, 22, 0.72);
+      border: 1px solid rgba(214, 164, 78, 0.28);
+      padding: 12px 14px;
+      text-align: center;
+    }
+
+    .stat-tile .st-val {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: var(--gold-bright);
+    }
+
+    .stat-tile .st-lbl {
+      display: block;
+      font-family: 'Cormorant SC', serif;
+      font-size: 0.82rem;
+      color: #c9b798;
+      margin-top: 2px;
+    }
+
+    /* Tables & Lists on Vellum */
+    table.guild-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 4px;
+      font-size: 0.98rem;
+    }
+
+    table.guild-table th {
+      text-align: left;
+      padding: 10px 12px;
+      background: rgba(34, 23, 16, 0.9);
+      color: var(--gold-bright);
+      font-family: 'Cormorant SC', serif;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      border-bottom: 2px solid var(--gold-dim);
+    }
+
+    table.guild-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(102, 68, 28, 0.28);
+    }
+
+    table.guild-table tr:nth-child(even) td {
+      background: rgba(139, 98, 43, 0.08);
+    }
+
+    /* Interactive Wax Seal Quality Gate Checklist */
+    .gate-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .gate-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+      padding: 12px 14px;
+      background: rgba(255, 248, 232, 0.55);
+      border: 1px solid rgba(125, 91, 45, 0.45);
+      transition: all 0.18s ease;
+      user-select: none;
+    }
+
+    .gate-item.checked {
+      background: rgba(38, 92, 66, 0.14);
+      border-color: var(--emerald);
+    }
+
+    .wax-box {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid var(--crimson);
+      background: rgba(139, 30, 22, 0.12);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #fff6e6;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .gate-item.checked .wax-box {
+      background: radial-gradient(circle at 35% 30%, #3d8f66, var(--emerald));
+      border-color: #1c4732;
+      box-shadow: 0 2px 8px rgba(38, 92, 66, 0.4);
+    }
+
+    .master-seal-bar {
+      margin-top: 20px;
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border: 2px solid var(--crimson);
+      background: rgba(139, 30, 22, 0.1);
+    }
+
+    .master-seal-bar.approved {
+      border-color: var(--emerald);
+      background: rgba(38, 92, 66, 0.16);
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', Consolas, monospace;
+      font-size: 0.84em;
+      background: rgba(34, 23, 16, 0.12);
+      padding: 1px 5px;
+      border-radius: 2px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 95;
+      padding: 10px 18px;
+      background: #1b140f;
+      border: 1px solid var(--gold-bright);
+      color: var(--gold-bright);
+      font-family: 'Cormorant SC', serif;
+      font-weight: 700;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.22s ease;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    footer.colophon {
+      margin-top: 44px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(214, 164, 78, 0.28);
+      text-align: center;
+      color: #a99779;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="codex-shell">
+    <!-- Top Sticky Guild Bar -->
+    <nav class="guild-nav" aria-label="Навигация по кодексу">
+      <div class="nav-brand">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 2L4 7v6c0 5 3.4 8.7 8 9.9 4.6-1.2 8-4.9 8-9.9V7l-8-5z" stroke="#f2c874" stroke-width="1.6"
+            fill="#5e1914" />
+          <path d="M12 5.5v12M8.5 10.5L12 7l3.5 3.5" stroke="#f2c874" stroke-width="1.4" stroke-linecap="round" />
+        </svg>
+        КОДЕКС ГИЛЬДИИ ЗОДЧИХ
+      </div>
+      <div class="nav-links">
+        <a href="#pipeline">Семь Ступеней</a>
+        <a href="#blueprint">Чертёж Инвариантов</a>
+        <a href="#relic">Эталон в Сетке</a>
+        <a href="#budgets">Бюджеты &amp; Воркфлоу</a>
+        <a href="#seal-check">Печать Качества</a>
+      </div>
+    </nav>
+
+    <!-- Illuminated Header -->
+    <header class="illuminated-header">
+      <!-- Corner Gothic Filigree SVG -->
+      <svg class="corner-ornament corner-tl" viewBox="0 0 64 64" fill="none">
+        <path d="M4 60V18C4 10 10 4 18 4h42" stroke="#d6a44e" stroke-width="2" />
+        <path d="M12 52V20c0-4.4 3.6-8 8-8h32" stroke="#8c6326" stroke-width="1.2" />
+        <circle cx="14" cy="14" r="4" fill="#8b1e16" stroke="#f2c874" stroke-width="1.3" />
+      </svg>
+      <svg class="corner-ornament corner-tr" viewBox="0 0 64 64" fill="none">
+        <use href="#corner-shape" />
+      </svg>
+      <svg class="corner-ornament corner-bl" viewBox="0 0 64 64" fill="none">
+        <use href="#corner-shape" />
+      </svg>
+      <svg class="corner-ornament corner-br" viewBox="0 0 64 64" fill="none">
+        <use href="#corner-shape" />
+      </svg>
+      <svg width="0" height="0" style="position:absolute">
+        <defs>
+          <g id="corner-shape">
+            <path d="M4 60V18C4 10 10 4 18 4h42" stroke="#d6a44e" stroke-width="2" />
+            <path d="M12 52V20c0-4.4 3.6-8 8-8h32" stroke="#8c6326" stroke-width="1.2" />
+            <circle cx="14" cy="14" r="4" fill="#8b1e16" stroke="#f2c874" stroke-width="1.3" />
+          </g>
+        </defs>
+      </svg>
+
+      <!-- Heraldic Architect Crest -->
+      <svg width="110" height="84" viewBox="0 0 110 84" fill="none" style="margin-bottom:8px" aria-hidden="true">
+        <!-- Compass / Calipers + Gothic Arch + Guild Banner -->
+        <path d="M55 6 L83 22 L83 49 C83 64 70 75 55 80 C40 75 27 64 27 49 L27 22 Z" fill="#1b384b" stroke="#f2c874"
+          stroke-width="2.2" />
+        <path d="M55 12 L77 25 L77 48 C77 60 66 69 55 73 C44 69 33 60 33 48 L33 25 Z" fill="none" stroke="#8c6326"
+          stroke-width="1" />
+        <!-- Crossed Architect Dividers & Mason Square -->
+        <path d="M55 18 L39 62 M55 18 L71 62" stroke="#f2c874" stroke-width="2.2" stroke-linecap="round" />
+        <circle cx="55" cy="18" r="4.5" fill="#8b1e16" stroke="#f2c874" stroke-width="1.5" />
+        <path d="M43 44 Q55 32 67 44" stroke="#f2c874" stroke-width="1.8" fill="none" />
+        <path d="M47 54 H63" stroke="#d6a44e" stroke-width="1.4" stroke-dasharray="3 2" />
+        <!-- Flourishes -->
+        <path d="M6 42 H22 M88 42 H104" stroke="#d6a44e" stroke-width="1.5" />
+        <circle cx="12" cy="42" r="2.2" fill="#f2c874" />
+        <circle cx="98" cy="42" r="2.2" fill="#f2c874" />
+      </svg>
+
+      <div class="guild-subtitle">Project Steam · Lineage 2 Classic WebGL Architecture</div>
+      <h1 class="guild-title">Манускрипт Конструктивной Ретопологии</h1>
+      <p class="guild-lead">
+        Полный инженерный воркфлоу превращения тяжёлых скульптов <span style="color:#f2c874">Tripo / Meshy / ZBrush
+          (2M–5M tris)</span>
+        в водонепроницаемые игровые здания уровня Lineage 2 Classic с 1-мм соответствием проёмов, конформным UV,
+        Color-Only запеканием, 3 LOD и сжатием Draco + WebP.
+      </p>
+
+      <div class="hero-seals">
+        <div class="seal-pill">Эталон редукции: <strong>4,810,066 → 3,170 tris (1517.4×)</strong></div>
+        <div class="seal-pill">Целостность: <strong>0 дыр / 0 non-manifold</strong></div>
+        <div class="seal-pill">Развёртка LOD0: <strong>0 degen UV · 0 fail</strong></div>
+        <div class="seal-pill">Вес на диске: <strong>GLB 413.5 KB · WebP 505 KB</strong></div>
+      </div>
+    </header>
+
+    <!-- SECTION I: 7-PHASE PIPELINE -->
+    <section id="pipeline" class="folio-section">
+      <div class="section-banner">
+        <div class="section-num">I</div>
+        <h2 class="section-heading">Семь Ступеней Возведения Здания</h2>
+      </div>
+
+      <div class="phase-rail" id="phaseRail" role="tablist"></div>
+
+      <div class="vellum-sheet" id="phaseDetail" role="tabpanel">
+        <!-- Populated interactively by JS -->
+      </div>
+    </section>
+
+    <!-- SECTION II: ARCHITECTURAL BLUEPRINT OF INVARIANTS -->
+    <section id="blueprint" class="folio-section">
+      <div class="section-banner">
+        <div class="section-num">II</div>
+        <h2 class="section-heading">Чертёж Инженерных Инвариантов</h2>
+      </div>
+
+      <div class="blueprint-board">
+        <div class="blueprint-caption">
+          <h3>Схема предотвращения гео-дефектов (извлечено из Medieval House)</h3>
+          <span style="font-family:'JetBrains Mono',monospace; font-size:0.82rem; color:#9ec8e2">
+            Единицы: 1 мм = 0.001 m · Z-Up · ArchMesh Manifold
+          </span>
+        </div>
+
+        <!-- Crisp Interactive Technical Cross-Section SVG -->
+        <svg viewBox="0 0 1120 380" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img"
+          aria-label="Чертёж конструктивных узлов ретопологии">
+          <defs>
+            <pattern id="bpGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+              <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(148, 206, 238, 0.14)" stroke-width="0.8" />
+            </pattern>
+            <marker id="arrowGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M0 1 L10 5 L0 9 z" fill="#f2c874" />
+            </marker>
+          </defs>
+          <rect x="0" y="0" width="1120" height="380" fill="url(#bpGrid)" stroke="rgba(214,164,78,0.35)" />
+
+          <!-- Panel 1: Roof Soffit Weld -->
+          <g transform="translate(24, 24)">
+            <rect width="340" height="332" fill="rgba(10, 22, 32, 0.55)" stroke="rgba(158,200,226,0.3)" />
+            <text x="16" y="26" fill="#f2c874" font-family="Cormorant SC, serif" font-size="16" font-weight="700">1.
+              СОПРЯЖЕНИЕ СВЕСА И СТЕНЫ</text>
+            <!-- Roof slab -->
+            <polygon points="48,145 268,68 268,94 60,166" fill="rgba(158, 200, 226, 0.18)" stroke="#9ec8e2"
+              stroke-width="2" />
+            <!-- Wall top -->
+            <polygon points="150,136 150,280 280,280 280,104" fill="rgba(214, 164, 78, 0.14)" stroke="#d6a44e"
+              stroke-width="2" />
+            <!-- Highlight exact weld node -->
+            <circle cx="150" cy="136" r="7" fill="#265c42" stroke="#8be0b2" stroke-width="2" />
+            <line x1="60" y1="166" x2="150" y2="136" stroke="#8be0b2" stroke-width="3.2" />
+            <path d="M150 144 L156 174 L172 174" stroke="#8be0b2" stroke-width="1.2" fill="none" />
+            <rect x="172" y="160" width="152" height="22" rx="2" fill="rgba(10, 22, 32, 0.9)"
+              stroke="rgba(139, 224, 178, 0.45)" />
+            <text x="178" y="175" fill="#8be0b2" font-family="JetBrains Mono, monospace" font-size="11">bridge_strip()
+              0.0 мм</text>
+            <text x="16" y="218" fill="#ff9e94" font-family="Cormorant Garamond, serif" font-size="15">✗ Ошибка ранее:
+              софит на -4 мм внутрь стены</text>
+            <text x="16" y="240" fill="#8be0b2" font-family="Cormorant Garamond, serif" font-size="15">✓ Правило: общие
+              вершины кромки + weld</text>
+            <text x="16" y="308" fill="#9ec8e2" font-family="JetBrains Mono, monospace" font-size="11">snap_roof_z:
+              фильтр min_z=0.468 от провала</text>
+          </g>
+
+          <!-- Panel 2: Window Sill Zero Z-Fighting -->
+          <g transform="translate(390, 24)">
+            <rect width="340" height="332" fill="rgba(10, 22, 32, 0.55)" stroke="rgba(158,200,226,0.3)" />
+            <text x="16" y="26" fill="#f2c874" font-family="Cormorant SC, serif" font-size="16" font-weight="700">2.
+              ПОДОКОННИК И РАМА (0 Z-FIGHT)</text>
+            <!-- Wall cross section -->
+            <rect x="64" y="72" width="36" height="202" fill="rgba(214,164,78,0.16)" stroke="#d6a44e"
+              stroke-width="1.8" />
+            <!-- Recessed glass plane -->
+            <line x1="76" y1="86" x2="76" y2="170" stroke="#7fd1ff" stroke-width="3" />
+            <text x="14" y="130" fill="#7fd1ff" font-family="JetBrains Mono, monospace" font-size="11">Стекло</text>
+            <!-- Inner opening floor (z_sill) -->
+            <line x1="76" y1="170" x2="144" y2="170" stroke="#8be0b2" stroke-width="2.5" />
+            <text x="150" y="168" fill="#8be0b2" font-family="JetBrains Mono, monospace" font-size="11">z_sill (m_b →
+              m_f)</text>
+            <!-- Proud Frame Bottom Bar (fw_zb = 3mm) -->
+            <rect x="100" y="170" width="28" height="16" fill="rgba(242, 200, 116, 0.25)" stroke="#f2c874"
+              stroke-width="1.8" />
+            <line x1="128" y1="178" x2="146" y2="186" stroke="#f2c874" stroke-width="1" />
+            <text x="150" y="191" fill="#f2c874" font-family="JetBrains Mono, monospace" font-size="11">fw_zb = 3.0 мм
+              (0-area=0)</text>
+            <!-- Sill top 2.8mm below z_sill -->
+            <rect x="94" y="185" width="84" height="36" fill="rgba(158, 200, 226, 0.22)" stroke="#9ec8e2"
+              stroke-width="2" />
+            <text x="184" y="210" fill="#9ec8e2" font-family="JetBrains Mono, monospace" font-size="11">sz1 = z_sill -
+              2.8 мм</text>
+            <text x="16" y="260" fill="#8be0b2" font-family="Cormorant Garamond, serif" font-size="15">✓ 0.2 мм внутрь
+              рамы, 2.8 мм от z_sill</text>
+            <text x="16" y="282" fill="#8be0b2" font-family="Cormorant Garamond, serif" font-size="15">✓ Исключены
+              чёрные полосы в Cycles AO</text>
+          </g>
+
+          <!-- Panel 3: Corner Z-Sync + Dormer Analytica -->
+          <g transform="translate(756, 24)">
+            <rect width="340" height="332" fill="rgba(10, 22, 32, 0.55)" stroke="rgba(158,200,226,0.3)" />
+            <text x="16" y="26" fill="#f2c874" font-family="Cormorant SC, serif" font-size="16" font-weight="700">3.
+              УГЛЫ ЦОКОЛЯ &amp; ДОРМЕР</text>
+            <!-- Corner plinth Z stops -->
+            <line x1="64" y1="74" x2="64" y2="210" stroke="#f2c874" stroke-width="2.5" />
+            <line x1="64" y1="210" x2="146" y2="210" stroke="#9ec8e2" stroke-width="1.5" />
+            <line x1="64" y1="176" x2="146" y2="176" stroke="#9ec8e2" stroke-width="1.2" stroke-dasharray="4 3" />
+            <line x1="64" y1="142" x2="146" y2="142" stroke="#9ec8e2" stroke-width="1.2" stroke-dasharray="4 3" />
+            <line x1="64" y1="108" x2="146" y2="108" stroke="#9ec8e2" stroke-width="1.2" stroke-dasharray="4 3" />
+            <line x1="64" y1="74" x2="146" y2="74" stroke="#9ec8e2" stroke-width="1.5" />
+            <circle cx="64" cy="176" r="4" fill="#8be0b2" />
+            <circle cx="64" cy="142" r="4" fill="#8be0b2" />
+            <circle cx="64" cy="108" r="4" fill="#8be0b2" />
+            <circle cx="64" cy="74" r="4" fill="#8be0b2" />
+            <text x="154" y="96" fill="#8be0b2" font-family="JetBrains Mono, monospace" font-size="11">Z-stops: [0,
+              .032,</text>
+            <text x="154" y="114" fill="#8be0b2" font-family="JetBrains Mono, monospace" font-size="11">.064, .102,
+              .1185, .132]</text>
+            <text x="154" y="148" fill="#f2c874" font-family="Cormorant Garamond, serif" font-size="15">Оба фасада и
+              corner_specs</text>
+            <text x="154" y="168" fill="#f2c874" font-family="Cormorant Garamond, serif" font-size="15">делят те же
+              узлы</text>
+            <!-- Dormer bisection note -->
+            <line x1="16" y1="226" x2="324" y2="226" stroke="rgba(214,164,78,0.35)" />
+            <text x="16" y="252" fill="#f2c874" font-family="Cormorant SC, serif" font-size="14"
+              font-weight="700">ДОРМЕР И UV-ШВЫ:</text>
+            <text x="16" y="274" fill="#e6eff4" font-family="Cormorant Garamond, serif" font-size="15">• Луч в дормер
+              спереди бьёт сам дормер →</text>
+            <text x="16" y="294" fill="#8be0b2" font-family="Cormorant Garamond, serif" font-size="15"> решаем бисекцией
+              чистых скатов (dormer_roof_y)</text>
+            <text x="16" y="314" fill="#8be0b2" font-family="Cormorant Garamond, serif" font-size="15">• Швы на гранях
+              &gt; 66° (1.15 rad) → 0 UV fails</text>
+          </g>
+        </svg>
+
+        <div class="blueprint-cards">
+          <div class="bp-card">
+            <h4>Кривизна готических арок (probe_arch_curve)</h4>
+            <div class="bad">✗ Хардкод 0.78 / 0.42 ломал ширину плеч окон.</div>
+            <div class="good">✓ Raycast 64 лучами на 40% и 74% высоты арки ставит петлю строго по витражу.</div>
+          </div>
+          <div class="bp-card">
+            <h4>Фронтоны и выносные балки</h4>
+            <div class="bad">✗ Накладные рейки и длинный флагшток протыкали скат.</div>
+            <div class="good">✓ Плоский фахверк (±4 мм) идёт в альбедо; упор флагштока обрезан строго внутри ската.
+            </div>
+          </div>
+          <div class="bp-card">
+            <h4>Wireframe-критик без артефактов</h4>
+            <div class="bad">✗ use_even_offset=True раздувал пороги в серые плашки.</div>
+            <div class="good">✓ use_even_offset=False даёт бритвенно тонкий каркас 0.5 мм на всех углах.</div>
+          </div>
+          <div class="bp-card">
+            <h4>WeightedNormal &amp; Multi-Object Edit</h4>
+            <div class="bad">✗ Edit-режим при активном high-poly вешает Blender на развёртке.</div>
+            <div class="good">✓ Всегда select_all('DESELECT') перед UV; WeightedNormal ставить строго ПОСЛЕ запекания.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION III: CASE STUDY RELIC GALLERY -->
+    <section id="relic" class="folio-section">
+      <div class="section-banner">
+        <div class="section-num">III</div>
+        <h2 class="section-heading">Скрижаль Эталона: Medieval House</h2>
+      </div>
+
+      <div class="oak-chamber">
+        <div class="gallery-tabs" id="galleryTabs">
+          <button class="g-tab active" data-view="compare">Оригинал vs Ретопология</button>
+          <button class="g-tab" data-view="orthos">Орто-проекции (4 фасада)</button>
+          <button class="g-tab" data-view="wireuv">Топология &amp; UV-атлас</button>
+          <button class="g-tab" data-view="closeups">Контрольные кропы (6 узлов)</button>
+        </div>
+
+        <div class="gallery-stage" id="galleryStage"></div>
+
+        <div class="telemetry-strip">
+          <div class="stat-tile"><span class="st-val">4,810,066 → 3,170</span><span class="st-lbl">Трианглы LOD0
+              (1517.4×)</span></div>
+          <div class="stat-tile"><span class="st-val">2,536 / 1,890</span><span class="st-lbl">LOD1 / LOD2
+              Трианглы</span></div>
+          <div class="stat-tile"><span class="st-val">0 / 0 / 0</span><span class="st-lbl">Дыры / Non-Manifold /
+              0-Area</span></div>
+          <div class="stat-tile"><span class="st-val">0 / 49.3%</span><span class="st-lbl">Degen UV / Покрытие
+              атласа</span></div>
+          <div class="stat-tile"><span class="st-val">413.5 KB</span><span class="st-lbl">Финальный Draco .GLB (3
+              LOD)</span></div>
+          <div class="stat-tile"><span class="st-val">505.0 KB</span><span class="st-lbl">2048px Альбедо WebP
+              (q85)</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION IV: BUDGETS & LAUNCH SCROLLS -->
+    <section id="budgets" class="folio-section">
+      <div class="section-banner">
+        <div class="section-num">IV</div>
+        <h2 class="section-heading">Бюджеты MMORPG &amp; Свитки Запуска</h2>
+      </div>
+
+      <div class="vellum-sheet">
+        <p class="dropcap">
+          Скрипты навыка <span class="mono">.agents/skills/architectural-retopology/</span> готовы к мгновенному
+          применению для любого следующего здания (таверны, кузницы, лавки, башни, храмы) с сохранением 60 FPS на
+          мобильных браузерах и укладыванием дистрибутива Яндекс Игр в лимит до 100 МБ.
+        </p>
+
+        <table class="guild-table">
+          <thead>
+            <tr>
+              <th>Класс постройки</th>
+              <th>LOD0 (0–25 м)</th>
+              <th>LOD1 (25–65 м)</th>
+              <th>LOD2 (65–160 м)</th>
+              <th>Текстура &amp; Материалы</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Малая постройка</strong> (лачуга, сторожка, беседка)</td>
+              <td><span class="mono">1,200 – 2,500</span></td>
+              <td><span class="mono">800 – 1,500</span></td>
+              <td><span class="mono">400 – 800</span></td>
+              <td>1 атлас · Color-Only · 1024 WebP</td>
+            </tr>
+            <tr>
+              <td><strong>Типовой дом</strong> (фахверк, мастерская, дом купца)</td>
+              <td><span class="mono">2,500 – 4,500</span></td>
+              <td><span class="mono">1,600 – 3,000</span></td>
+              <td><span class="mono">900 – 1,900</span></td>
+              <td>1 атлас · Color-Only · 1024/2048 WebP</td>
+            </tr>
+            <tr>
+              <td><strong>Сложный дом</strong> (кузница с навесом, таверна)</td>
+              <td><span class="mono">4,500 – 8,000</span></td>
+              <td><span class="mono">2,800 – 5,000</span></td>
+              <td><span class="mono">1,400 – 2,800</span></td>
+              <td>1–2 атласа · Draco level 6</td>
+            </tr>
+            <tr>
+              <td><strong>Монументальный узел</strong> (гильдия, замок, храм)</td>
+              <td><span class="mono">8,000 – 18,000</span></td>
+              <td><span class="mono">4,500 – 9,500</span></td>
+              <td><span class="mono">2,000 – 4,500</span></td>
+              <td>2–3 материала · Модульное разбиение</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="phase-detail-grid" style="margin-top:24px">
+          <div class="scroll-code-wrap">
+            <div class="scroll-code-head">
+              <span>Свиток I · Параметры для run_workflow</span>
+              <button class="copy-btn" data-copy="wfJson">Копировать</button>
+            </div>
+            <pre class="cli-code" id="wfJson">{
+  "ScriptPath": "d:/games/yandex/лайнэйдж/project-steam1/.agents/skills/architectural-retopology/workflows/retopo_workflow.py",
+  "Description": "Конструктивная ретопология нового здания с BVHTree аудитом",
+  "Args": {
+    "src_model": "d:/games/.../new_building.fbx",
+    "src_texture": "d:/games/.../basecolor.jpg",
+    "out_dir": "d:/games/.../new_building_retopo",
+    "asset_name": "blacksmith_forge",
+    "target_tris_lod0": 4500,
+    "bake_mode": "color_only",
+    "texture_size": 2048,
+    "max_fix_rounds": 3
+  }
+}</pre>
+          </div>
+
+          <div class="scroll-code-wrap">
+            <div class="scroll-code-head">
+              <span>Свиток II · Прямые CLI команды (PowerShell + Blender 5.2)</span>
+              <button class="copy-btn" data-copy="cliAll">Копировать</button>
+            </div>
+            <pre class="cli-code" id="cliAll">$bl = "D:\Program Files\Blender Foundation\Blender 5.2\blender.exe"
+
+# 1. Разведка 1-мм чертежей + рендеры оригинала
+& $bl -b --factory-startup --python-exit-code 1 `
+  -P ".agents/skills/architectural-retopology/scripts/inspect_and_blueprint.py" `
+  -- --input "Models\...\model.fbx" --out "Models\...\model_retopo"
+
+# 2. Сборка геометрии, UV, Bake, LOD0/1/2, GLB/FBX
+& $bl -b --factory-startup --python-exit-code 1 -P "Models\...\retopo_model.py"
+
+# 3. Независимый аудит + 6 closeups + WebP
+& $bl -b --factory-startup --python-exit-code 1 `
+  -P ".agents/skills/architectural-retopology/scripts/verify_retopo.py" `
+  -- --blend "Models\...\model_retopo.blend" --hi "Models\...\model.fbx" `
+     --out "Models\...\model_retopo" --render-closeups --encode-webp</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION V: INTERACTIVE QUALITY GATES -->
+    <section id="seal-check" class="folio-section">
+      <div class="section-banner">
+        <div class="section-num">V</div>
+        <h2 class="section-heading">Ворота Приёмки Мастера (Interactive Checklist)</h2>
+      </div>
+
+      <div class="vellum-sheet">
+        <p style="margin-top:0">Отметьте каждый пройденный инвариант после финальной пересборки модели, прежде чем
+          закрывать задачу:</p>
+        <div class="gate-list" id="gateList"></div>
+        <div class="master-seal-bar" id="masterSeal">
+          <div id="sealStatusText" style="font-family:'Cormorant SC', serif; font-weight:700; font-size:1.05rem;">
+            СТАТУС ПЕЧАТИ: ОЖИДАЕТСЯ ПРОВЕРКА ИНВАРИАНТОВ (<span id="gateCount">0</span> / 8)
+          </div>
+          <button class="copy-btn" id="resetGatesBtn">Сбросить печати</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="colophon">
+      Создано на базе практической ретопологии <span class="mono">medieval_house_3d_model.fbx</span> ·
+      Навык: <span class="mono">/architectural-retopology</span> ·
+      Blender 5.2 LTS · Draco GLB + Color-Only WebP
+    </footer>
+  </div>
+
+  <div class="toast" id="toast">Скопировано в буфер обмена</div>
+
+  <script>
+    const PHASES = [
+      {
+        roman: "ФАЗА 0",
+        title: "Обет и Бюджет",
+        lead: "Определение класса здания, лимита треугольников для мобильно-браузерного WebGL и режима запекания до написания первой строчки кода.",
+        inOut: "Вход: исходный FBX/GLB (2M–5M tris) · Выход: целевые лимиты LOD0/LOD1/LOD2 и выбор режима (color_only vs pbr_full)",
+        rules: [
+          "Никогда не изменять файлы внутри исходной папки модели (strictly read-only).",
+          "Для скульптов Tripo/Meshy в динамически освещаемом мире выбирать режим color_only (EMIT Base Color без запечённых теней).",
+          "Заложить 3 уровня детализации: LOD0 (все фаски и рамы), LOD1 (-20..30%), LOD2 (чистые силуэты без мелких кронштейнов и водостоков)."
+        ],
+        codeTitle: "Бюджет типичного дома",
+        code: `LOD0: 2,500 - 4,500 tris (рамы, подоконники, средники, опоры)\nLOD1: 1,600 - 3,000 tris (без мелких молдингов)\nLOD2:   900 - 1,900 tris (укрупнённые скаты, без выступов <1см)\nAtlas: 2048x2048 PNG -> 85% WebP (~350-550 KB)`
+      },
+      {
+        roman: "ФАЗА I",
+        title: "1-мм Чертежи",
+        lead: "Автоматический рендер 9 ракурсов оригинала и 1-мм BVHTree-сканирование каждого фасада, уступа, проёма и ската крыши.",
+        inOut: "Скрипт: scripts/inspect_and_blueprint.py · Выход: orig_4views.png, orig_orthos.png, orig_top.png, _blueprints.txt, orig_metrics.json",
+        rules: [
+          "Строго запрещено подгонять координаты стен и окон «на глаз» по перспективе.",
+          "Снять точные плоскости каждого уступа стены, цоколя и пояса (напр., MAIN_F vs DOOR vs CROSS_F).",
+          "При скане свесов крыши отфильтровывать ложные попадания луча в пояс или крыльцо порогом min_z."
+        ],
+        codeTitle: "Запуск инспектора чертежей",
+        code: `& "D:\\Program Files\\Blender Foundation\\Blender 5.2\\blender.exe" -b --factory-startup --python-exit-code 1 \`\n  -P ".agents/skills/architectural-retopology/scripts/inspect_and_blueprint.py" \`\n  -- --input "Models\\<src>\\model.fbx" --out "Models\\<src>_retopo"`
+      },
+      {
+        roman: "ФАЗА II",
+        title: "ArchMesh Каркас",
+        lead: "Программная ручная сборка чистой quad-доминантной сетки с единым вершинным кэшем оболочки и концентрическими петлями проёмов.",
+        inOut: "Ядро: scripts/arch_retopo_core.py · Выход: водонепроницаемая геометрия стен, крыши, дормера и крыльца",
+        rules: [
+          "Использовать make_wall_ctx с shared_vc=shell_vc; пояс и цоколь лепить в wall_z_profile, а не коробками поверх стен.",
+          "Синхронизировать Z-остановки на смежных углах и уступах (включая 6-уровневый цоколь) против T-стыков.",
+          "Кривизну арок подгонять через probe_arch_curve; софиты свесов сшивать к верху стен через bridge_strip()."
+        ],
+        codeTitle: "Защита подоконников и арок",
+        code: `from arch_retopo_core import ArchMesh, make_wall_ctx\nam = ArchMesh("Asset_Retopo")\n# В emit_opening автоматически гарантировано:\n# fw_zb = 0.003 (нет нулевых граней на нижней раме)\n# sz1   = z_sill - 0.0028 (0.2мм в раме, 2.8мм ниже проёма -> 0 Z-fighting)`
+      },
+      {
+        roman: "ФАЗА III",
+        title: "Швы & UV LSCM",
+        lead: "Конформная развёртка без искажений архитектурных пропорций с автоматическим разрезанием углов и острых граней.",
+        inOut: "Функция: unwrap_and_pack_clean_uvs(obj, corners_xy=...) · Порог: 0 Unwrap failed, 0 degen_uv",
+        rules: [
+          "Перед входом в EDIT mode обязательно select_all('DESELECT') и выделение только low-poly (иначе развернётся 4.8M high-poly).",
+          "Резать швами вертикальные углы фасадов corners_xy, торцы коньков и все перегибы > 1.15 rad (66°).",
+          "WeightedNormal(keep_sharp=True) НЕ включать до окончания развёртки и запекания!"
+        ],
+        codeTitle: "Безопасная UV-развёртка",
+        code: `unwrap_and_pack_clean_uvs(\n    lod0,\n    corners_xy=[(x0, y0), (x1, y1), ...],\n    ridge_z_cutoff=0.80,\n    sharp_crease_rad=1.15,\n)`
+      },
+      {
+        roman: "ФАЗА IV",
+        title: "Bake & 3 LOD",
+        lead: "Запекание чистого Base Color в 2048px атлас, лечение краёв островов, генерация LOD1/LOD2 и перенос UV.",
+        inOut: "Функции: bake_color_only(...), transfer_uv_and_finish(...) · Выход: *_albedo.png",
+        rules: [
+          "High-poly текстура подаётся в ShaderNodeEmission (Strength=1.0, sRGB) -> запекание Cycles EMIT (8 samples, margin=7 EXTEND).",
+          "7-проходное 4-соседнее залечивание alpha<=0.5 убирает точечные просветы без замазывания соседних островов.",
+          "Генерируем упрощённые LOD1 и LOD2 на тех же сетках, переносим UV через DATA_TRANSFER (POLYINTERP_NEAREST), затем ставим WeightedNormal."
+        ],
+        codeTitle: "Запекание Color-Only и перенос UV",
+        code: `img, mat_final = bake_color_only(hi_obj, lod0, png_path, size=2048)\nlod1 = build_asset(bvh_high, lod=1)\ntransfer_uv_and_finish(lod0, lod1, mat_final)\nlod2 = build_asset(bvh_high, lod=2)\ntransfer_uv_and_finish(lod0, lod2, mat_final)`
+      },
+      {
+        roman: "ФАЗА V",
+        title: "Экспорт & WebP",
+        lead: "Упаковка ассета для движка, редактора и модерации Яндекс Игр с минимальным весом.",
+        inOut: "Функция: export_assets(...) · Выход: .blend, _lod0.fbx, Draco .glb (3 LOD), .webp",
+        rules: [
+          "В .blend упаковывать 2048px PNG через file.pack_all().",
+          "Для WebGL экспортировать LOD0+LOD1+LOD2 единым Draco .glb (compression_level=6, export_yup=True, export_apply=True).",
+          "Имена всех файлов и папок — строго snake_case на латинице, без пробелов и кириллицы."
+        ],
+        codeTitle: "Пакетный экспорт",
+        code: `info = export_assets([lod0, lod1, lod2], lod0, "asset_retopo", out_dir)\n# Результат на эталоне medieval_house:\n# FBX 5.1 MB | Blend 5.2 MB | Draco GLB 413.5 KB | WebP 505 KB`
+      },
+      {
+        roman: "ФАЗА VI",
+        title: "Аудит & Кропы",
+        lead: "Финальная жёсткая приёмка: BVHTree проверка, отлов 0 открытых рёбер, рендер 6 близких узлов с тонким каркасом и очистка мусора.",
+        inOut: "Скрипт: scripts/verify_retopo.py · Критерий выхода 0: open_edges=0, non_manifold=0, zero_area=0, degen_uv=0",
+        rules: [
+          "Всегда запускать verify_retopo.py после ПОСЛЕДНЕЙ правки генератора.",
+          "В близких каркасных рендерах использовать use_even_offset=False на модификаторе WIREFRAME (иначе порог раздуется в серую полосу).",
+          "Визуально осмотреть все 6 кропов (дверь, софит крыльца, боковой фронтон, дормер, флагшток, задний угол) и удалить временные файлы _ret_*/_cu_*."
+        ],
+        codeTitle: "Финальная верификация",
+        code: `& "D:\\Program Files\\Blender Foundation\\Blender 5.2\\blender.exe" -b --factory-startup --python-exit-code 1 \`\n  -P ".agents/skills/architectural-retopology/scripts/verify_retopo.py" \`\n  -- --blend "...blend" --hi "...fbx" --out "..._retopo" --render-closeups --encode-webp`
+      }
+    ];
+
+    const GALLERY_VIEWS = {
+      compare: [
+        { title: "Оригинал (High-Poly 4.81M tris)", src: "../../../../Models/medieval_house_retopo/orig_4views.png" },
+        { title: "Ретопология (LOD0 3,170 tris · 1517×)", src: "../../../../Models/medieval_house_retopo/retopo_4views.png" }
+      ],
+      orthos: [
+        { title: "Орто-фасады: Оригинал (-Y / +Y / -X / +X)", src: "../../../../Models/medieval_house_retopo/orig_orthos.png" },
+        { title: "Орто-фасады: Ретопология (1:1 совпадение)", src: "../../../../Models/medieval_house_retopo/retopo_orthos.png" }
+      ],
+      wireuv: [
+        { title: "Конструктивная quad-сетка (0 Z-fighting)", src: "../../../../Models/medieval_house_retopo/retopo_wireframe.png" },
+        { title: "Конформный UV-атлас (49.3% · 0 degen UV)", src: "../../../../Models/medieval_house_retopo/retopo_uv_layout.png" }
+      ],
+      closeups: [
+        { title: "6 Прицельных кропов (дверь, свесы, дормер, флагшток)", src: "../../../../Models/medieval_house_retopo/retopo_closeups.png" }
+      ]
+    };
+
+    const GATES = [
+      "open_edges_above_ground == 0 (ни одной дыры выше 12 мм)",
+      "non_manifold == 0 и zero_area_faces == 0 во всех LOD",
+      "Unwrap failed == 0 и degen_uv == 0 на базовом LOD0",
+      "Окна и двери подогнаны через 1-мм BVHTree & probe_arch_curve",
+      "Нет Z-fighting: sz1 = z_sill - 0.0028, пояс интегрирован в стены",
+      "Дормер и выносные балки не протыкают скаты крыш",
+      "Просмотрены глазами 4views, orthos, wireframe (clay) и 6 closeups",
+      "Экспортированы LOD0/1/2 Draco .glb и 85% .webp, мусор удалён"
+    ];
+
+    const rail = document.getElementById("phaseRail");
+    const detail = document.getElementById("phaseDetail");
+    let activePhase = 0;
+
+    function renderPhase(idx) {
+      activePhase = idx;
+      rail.innerHTML = PHASES.map((p, i) => `
+        <button class="phase-tab ${i === idx ? "active" : ""}" data-idx="${i}" role="tab" aria-selected="${i === idx}">
+          <span class="pt-roman">${p.roman}</span>
+          <span class="pt-name">${p.title}</span>
+        </button>
+      `).join("");
+
+      const p = PHASES[idx];
+      detail.innerHTML = `
+        <div class="phase-detail-grid">
+          <div>
+            <h3 style="margin:0 0 8px; font-family:'Ruslan Display','Cormorant SC',serif; font-weight:400; font-size:1.65rem; color:var(--crimson);">
+              ${p.roman}. ${p.title}
+            </h3>
+            <p class="dropcap" style="margin-top:0">${p.lead}</p>
+            <div class="phase-meta-box">
+              <h4>Артефакты ступени</h4>
+              <div>${p.inOut}</div>
+            </div>
+            <h4 style="margin:14px 0 6px; font-family:'Cormorant SC',serif; color:var(--ink);">Жёсткие правила инвариантов:</h4>
+            <ul style="margin:0; padding-left:20px;">
+              ${p.rules.map(r => `<li style="margin-bottom:6px">${r}</li>`).join("")}
+            </ul>
+          </div>
+          <div class="scroll-code-wrap">
+            <div class="scroll-code-head">
+              <span>${p.codeTitle}</span>
+              <button class="copy-btn" id="copyPhaseBtn">Копировать</button>
+            </div>
+            <pre class="cli-code" id="phaseCodeText"></pre>
+          </div>
+        </div>
+      `;
+      document.getElementById("phaseCodeText").textContent = p.code;
+      document.getElementById("copyPhaseBtn").onclick = () => copyText(p.code);
+
+      rail.querySelectorAll(".phase-tab").forEach(btn => {
+        btn.onclick = () => renderPhase(Number(btn.dataset.idx));
+      });
+    }
+
+    function renderGallery(key) {
+      const stage = document.getElementById("galleryStage");
+      const items = GALLERY_VIEWS[key];
+      stage.innerHTML = items.map(it => `
+        <div class="arch-frame">
+          <div class="arch-frame-head"><span>✦ ${it.title}</span></div>
+          <img src="${it.src}" alt="${it.title}" loading="lazy" />
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("galleryTabs").querySelectorAll(".g-tab").forEach(tab => {
+      tab.onclick = () => {
+        document.querySelectorAll(".g-tab").forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+        renderGallery(tab.dataset.view);
+      };
+    });
+
+    const gateState = new Array(GATES.length).fill(false);
+    const gateList = document.getElementById("gateList");
+    const masterSeal = document.getElementById("masterSeal");
+
+    function renderGates() {
+      const done = gateState.filter(Boolean).length;
+      gateList.innerHTML = GATES.map((label, i) => `
+        <div class="gate-item ${gateState[i] ? "checked" : ""}" data-gi="${i}">
+          <div class="wax-box">${gateState[i] ? "✓" : (i + 1)}</div>
+          <div>${label}</div>
+        </div>
+      `).join("");
+
+      gateList.querySelectorAll(".gate-item").forEach(el => {
+        el.onclick = () => {
+          const i = Number(el.dataset.gi);
+          gateState[i] = !gateState[i];
+          renderGates();
+        };
+      });
+
+      const allOk = done === GATES.length;
+      masterSeal.classList.toggle("approved", allOk);
+      document.getElementById("sealStatusText").innerHTML = allOk
+        ? `✦ ПЕЧАТЬ МАСТЕРА СКРЕПЛЕНА: МОДЕЛЬ ПРОШЛА ВСЕ ${GATES.length} ВОРОТ И ГОТОВА К ДВИЖКУ`
+        : `СТАТУС ПЕЧАТИ: ПРОВЕРКА ИНВАРИАНТОВ (<span id="gateCount">${done}</span> / ${GATES.length})`;
+    }
+
+    document.getElementById("resetGatesBtn").onclick = () => {
+      gateState.fill(false);
+      renderGates();
+    };
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      if (msg) toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 1800);
+    }
+
+    function copyText(txt) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(txt).then(() => showToast("Скопировано в буфер обмена")).catch(() => fallbackCopy(txt));
+      } else {
+        fallbackCopy(txt);
+      }
+    }
+
+    function fallbackCopy(txt) {
+      const ta = document.createElement("textarea");
+      ta.value = txt;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); showToast("Скопировано в буфер обмена"); } catch (_) { }
+      document.body.removeChild(ta);
+    }
+
+    document.querySelectorAll("[data-copy]").forEach(btn => {
+      btn.onclick = () => copyText(document.getElementById(btn.dataset.copy).textContent);
+    });
+
+    renderPhase(0);
+    renderGallery("compare");
+    renderGates();
+  </script>
+</body>
+
+</html>

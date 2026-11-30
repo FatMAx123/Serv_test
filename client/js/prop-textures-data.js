@@ -17,6 +17,11 @@
     // Рыночная площадь: общий атлас лавок и пропсов (scripts/market-square/atlas_market.py)
     ["mkt_atlas", "mkt_atlas.webp"],
     ["mkt_atlas.webp", "mkt_atlas.webp"],
+    // Зона Мастера Телепорта: PBR-атласы (scripts/teleport-zone/atlas_tp.py)
+    ["tp_arch_atlas", "tp_arch_atlas.webp"],
+    ["tp_arch_atlas.webp", "tp_arch_atlas.webp"],
+    ["tp_mech_atlas", "tp_mech_atlas.webp"],
+    ["tp_mech_atlas.webp", "tp_mech_atlas.webp"],
     // Таверна «Шестерня и кружка»: фото-текстуры (scripts/market-square/tavern_textures.py)
     ["tav_stone_dark", "tav_stone_dark.webp"],
     ["tav_stone_dark.webp", "tav_stone_dark.webp"],

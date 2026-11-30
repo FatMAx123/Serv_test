@@ -155,7 +155,7 @@ for (const f of fs.readdirSync(DIST_DIR)) {
     console.log('  ✂️  ' + f + ': вырезаны dev-only блоки');
   }
 }
-const redirect404 =`<!DOCTYPE html><html><head><meta charset="UTF-8"><meta http-equiv="refresh" content="0; url=menu.html"><title>Project Steam</title><script>location.replace('menu.html');</script></head><body></body></html>`;
+const redirect404 = `<!DOCTYPE html><html><head><meta charset="UTF-8"><meta http-equiv="refresh" content="0; url=menu.html"><title>Project Steam</title><script>location.replace('menu.html');</script></head><body></body></html>`;
 fs.writeFileSync(path.join(DIST_DIR, '404.html'), redirect404, 'utf8');
 fs.writeFileSync(path.join(DIST_DIR, '.nojekyll'), '', 'utf8');
 
@@ -235,7 +235,6 @@ const CLIENT_SHARED_FILES = new Set([
   'net-pack-binary.js',
   'npc-services.js',
   'quest-db.js',
-  'river-geo.js',
   'skill-db.js',
   'trade-rules.js',
   'weight-rules.js',
@@ -299,9 +298,14 @@ copyDirFiltered(path.join(CLIENT_DIR, 'assets', 'audio'), path.join(DIST_DIR, 'a
   return allCodeText.includes(name) || allCodeText.includes(baseName);
 });
 
-// 7. Мобы: только используемые WebP спрайтшиты и JSON (без PNG-дубликатов, шоурум-текстур и raw-кадров)
-console.log('👾 Копирование мобов (только используемые WebP и JSON)...');
+// 7. Мобы: для 3D-мобов (loose_bolt) берём только LOD GLB (встроенный атлас),
+//    для 2D-мобов — используемые WebP спрайтшиты и JSON (без PNG, шоурум-текстур и raw-кадров)
+console.log('👾 Копирование мобов (3D LOD GLB + используемые WebP/JSON)...');
 copyDirFiltered(path.join(CLIENT_DIR, 'assets', 'mobs'), path.join(DIST_DIR, 'assets', 'mobs'), (name, fullPath) => {
+  const norm = fullPath.replace(/\\/g, '/');
+  if (norm.includes('/assets/mobs/loose_bolt/')) {
+    return /^loose_bolt(_lod[12])?\.glb$/i.test(name);
+  }
   if (name.endsWith('.mp4') || name.endsWith('.md') || name.endsWith('.png')) return false;
   if (/^(upscaled_|splited_)/i.test(name)) return false;
   return name.endsWith('.webp') || name.endsWith('.json');

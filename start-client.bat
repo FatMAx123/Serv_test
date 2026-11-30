@@ -31,8 +31,8 @@ if errorlevel 1 (
 
 echo.
 echo  [2/2] Opening game client in browser:
-echo    http://localhost:3000/menu.html?server=217.179.49.236
+echo    http://localhost:3000/menu.html?server=localhost:8080
 echo.
-start http://localhost:3000/menu.html?server=217.179.49.236
+start http://localhost:3000/menu.html?server=localhost:8080
 
 exit /b 0

@@ -16,25 +16,80 @@ const PATH_WOMAN = 'assets/Characters/engi/Woman/';
 // Версия сборки scripts/build_woman_glb.py — сбрасывает HTTP-кеш (max-age) после пересборки
 const WOMAN_ASSET_VER = '20261123b';
 const PATH_MAN = 'assets/Characters/engi/man/';
-// Версия сборки scripts/build_man_glb.py
-const MAN_ASSET_VER = '20261124c';
-// Причёски мужчины: hair1 — его собственная (меш Hair внутри man.glb), none — лысый
-const MAN_HAIR_STYLES = [
-  { id: 'hair1', name: 'Его причёска (встроена в man.glb)' },
-  { id: 'none', name: 'Лысый' }
-];
+const MAN_ASSET_VER = '20261122b';
 const PATH_WEAPONS = 'assets/weapons/';
+const PATH_MOBS = 'assets/mobs/';
+const MOB_ASSET_VER = '20261130a';
+
+const MOB_DEFINITIONS = {
+  loose_bolt: {
+    id: 'loose_bolt',
+    name: 'Сбежавший Болт · loose_bolt',
+    meta: 'Уровень 1–3 · Solo Passive · Draco GLB · 65 костей · 3 LOD (2 017 / 903 / 412)',
+    flavor: 'Кто-то не затянул. Теперь у болта есть мечты, амбиции и 12 HP.',
+    dir: PATH_MOBS + 'loose_bolt/',
+    glb: 'loose_bolt.glb',
+    defaultWeapon: 'kluch',
+    builtInWeaponMesh: 'Kluch',
+    lods: {
+      lod0: { file: 'loose_bolt.glb', label: 'LOD0 · Основная (2 017 tris · 1024×512)', atlasLabel: '1024×512 2×1 WebP Атлас (Embedded GLB · LOD0)' },
+      lod1: { file: 'loose_bolt_lod1.glb', label: 'LOD1 · Средняя (903 tris · 512×256)', atlasLabel: '512×256 2×1 WebP Атлас (Embedded GLB · LOD1)' },
+      lod2: { file: 'loose_bolt_lod2.glb', label: 'LOD2 · Дальняя (412 tris · 256×128)', atlasLabel: '256×128 2×1 WebP Атлас (Embedded GLB · LOD2)' }
+    }
+  },
+  zaporozhets_ears: {
+    id: 'zaporozhets_ears',
+    name: 'Ушастый Запорожец · zaporozhets_ears',
+    meta: 'Босс · Draco GLB · 56 DEF-костей · 3 LOD (19.8k / 10.2k / 4.9k)',
+    flavor: 'Тяжёлый автобот ЗАЗ-968 с круговыми колёсами, ударом по земле и броском валуна.',
+    dir: PATH_MOBS + 'zaporozhets_ears/',
+    glb: 'zaporozhets_ears.glb',
+    lods: {
+      lod0: { file: 'zaporozhets_ears.glb', label: 'LOD0 · Основная (19.8k tris · 2048px)', atlasLabel: '2048×2048 WebP (Embedded GLB · LOD0)' },
+      lod1: { file: 'zaporozhets_ears_lod1.glb', label: 'LOD1 · Средняя (10.2k tris · 1024px)', atlasLabel: '1024×1024 WebP (Embedded GLB · LOD1)' },
+      lod2: { file: 'zaporozhets_ears_lod2.glb', label: 'LOD2 · Дальняя (4.9k tris · 512px)', atlasLabel: '512×512 WebP (Embedded GLB · LOD2)' }
+    },
+    scale: 1.75,
+    defaultWeapon: 'none',
+    defaultAnim: 'idle_zaz968',
+    pairedClips: {
+      attack_boulderthrow_zaz968: { partnerClip: 'boulder_throw_zaz968', meshName: 'Boulder_ZAZ968' }
+    },
+    hideMeshesByDefault: ['Boulder_ZAZ968'],
+    hiddenClipIds: ['boulder_throw_zaz968'],
+    animMetadata: [
+      {
+        group: 'Передвижение и стойки (Ушастый Запорожец)',
+        clips: [
+          { id: 'idle_zaz968', name: 'Ожидание: боевое дыхание' },
+          { id: 'walk_zaz968', name: 'Тяжёлый шаг вперёд' },
+          { id: 'run_zaz968', name: 'Бег вперёд' }
+        ]
+      },
+      {
+        group: 'Атаки Босса',
+        clips: [
+          { id: 'attack_groundslam_zaz968', name: 'Удар кулаком в землю' },
+          { id: 'attack_boulderthrow_zaz968', name: 'Подъём и бросок валуна' }
+        ]
+      }
+    ]
+  }
+};
 
 // Application State
 const state = {
+  section: 'characters',   // 'characters' | 'mobs'
   character: 'engi_woman', // 'engi_woman' | 'engi_man'
+  mob: 'loose_bolt',
+  mobLod: 'lod0',          // 'lod0' | 'lod1' | 'lod2'
   variant: 'modular',      // 'modular' | 'body_only' | 'hair_only' | 'hair2_only' | 'hair3_only' | 'hair4_only' | 'lod1' | 'lod2'
   atlas: 'main',           // 'main' | 'lod1' | 'lod2'
   faceStyle: 'face1',      // 'face1' | 'face2' | 'face3' | 'custom'
   customEyeReset: false,
   customLipReset: false,
   hairVisible: true,
-  hairStyle: 'hair1',      // девушка: 'hair1'…'hair4'; мужчина: 'hair1' | 'none'
+  hairStyle: 'hair1',      // 'hair1' | 'hair2' | 'hair3' | 'hair4'
   hairColor: 'original',
   partsVisibility: {
     Head: true,
@@ -45,6 +100,8 @@ const state = {
     legs: true
   },
   weapon: 'none',
+  lastCharWeapon: 'none',
+  lastMobWeapon: 'kluch',
   enchant: 0,
   aura: 'none',
   animation: 'idle',
@@ -235,7 +292,6 @@ const womanHairMeshes = {
   hair4: null
 };
 let womanClipsCache = null;
-let manClipsCache = null;
 let skeletonHelper = null;
 
 // Expose internal state for debugging
@@ -254,10 +310,14 @@ window._sr = {
   get womanHairMeshes() { return womanHairMeshes; },
   get womanHairMaterial() { return womanHairMaterial; },
   get WEAPON_DEFINITIONS() { return WEAPON_DEFINITIONS; },
+  get MOB_DEFINITIONS() { return MOB_DEFINITIONS; },
   get LOCKED_FIST_QUATERNIONS_MAN() { return LOCKED_FIST_QUATERNIONS_MAN; },
   get LOCKED_FIST_QUATERNIONS_WOMAN() { return LOCKED_FIST_QUATERNIONS_WOMAN; },
+  get LOCKED_FIST_QUATERNIONS_LOOSE_BOLT() { return LOCKED_FIST_QUATERNIONS_LOOSE_BOLT; },
   eulerToQuat: (...args) => eulerToQuat(...args),
   loadWeapon: () => loadWeapon(),
+  loadMob: () => loadMob(),
+  switchSection: (sec) => switchSection(sec),
   setCameraPreset: (...args) => setCameraPreset(...args),
   frameCamera: (...args) => frameCamera(...args)
 };
@@ -270,7 +330,8 @@ function updateSkeletonHelper() {
   }
   if (state.showSkeleton && activeCharacterModel) {
     activeCharacterModel.updateMatrixWorld(true);
-    const arm = activeCharacterModel.getObjectByName('Armature') ||
+    const arm = activeCharacterModel.getObjectByName('ARM_Transformer_ZAZ968') ||
+      activeCharacterModel.getObjectByName('Armature') ||
       activeCharacterModel.getObjectByName('mixamorig:Hips') ||
       activeCharacterModel;
     skeletonHelper = new THREE.SkeletonHelper(arm);
@@ -537,13 +598,7 @@ function applySlidersToBone() {
 
 // Atlas URL resolver (Single unified atlas on disk — zero spawned textures!)
 function getAtlasUrl(atlasType) {
-  if (state.character === 'engi_man') {
-    const mDir = PATH_MAN + 'Textures/';
-    if (atlasType === 'lod1') return mDir + 'man_atlas_lod1.webp';
-    if (atlasType === 'lod2') return mDir + 'man_atlas_lod2.webp';
-    return mDir + 'man_atlas.webp';
-  }
-  const tDir = PATH_WOMAN + 'Textures/';
+  const tDir = (state.character === 'engi_man' ? PATH_MAN : PATH_WOMAN) + 'Textures/';
   switch (atlasType) {
     case 'lod1': return tDir + 'Main_lod1.webp';
     case 'lod2': return tDir + 'Main_lod2.webp';
@@ -735,7 +790,7 @@ function applyFaceCustomization() {
             const [nr, ng, nb] = hsvToRgb(eyeHue, eyeSat, finalV);
             const feather = Math.max(0, Math.min(1, (rIris - dist) / (2.0 * scale)));
 
-            data[idx]     = Math.round((1 - feather) * r + feather * nr);
+            data[idx] = Math.round((1 - feather) * r + feather * nr);
             data[idx + 1] = Math.round((1 - feather) * g + feather * ng);
             data[idx + 2] = Math.round((1 - feather) * b + feather * nb);
           }
@@ -818,7 +873,7 @@ function applyFaceCustomization() {
             const [nr, ng, nb] = hsvToRgb(eyeHue, eyeSat, finalV);
             const feather = Math.max(0, Math.min(1, (rIris - dist) / 1.5));
 
-            data[idx]     = Math.round((1 - feather) * r + feather * nr);
+            data[idx] = Math.round((1 - feather) * r + feather * nr);
             data[idx + 1] = Math.round((1 - feather) * g + feather * ng);
             data[idx + 2] = Math.round((1 - feather) * b + feather * nb);
           }
@@ -857,7 +912,7 @@ function applyFaceCustomization() {
             const [nr, ng, nb] = hsvToRgb(lipHue, lipSat, finalV);
             const blend = weight * lipStrength;
 
-            data[idx]     = Math.round((1 - blend) * r + blend * nr);
+            data[idx] = Math.round((1 - blend) * r + blend * nr);
             data[idx + 1] = Math.round((1 - blend) * g + blend * ng);
             data[idx + 2] = Math.round((1 - blend) * b + blend * nb);
           }
@@ -883,9 +938,7 @@ function updateFaceStyle() {
   showToast(`Лицо: ${cfg.name}`);
 }
 
-// Load Character Model
-async function loadCharacter() {
-  // Clear previous model
+function clearActiveModel() {
   if (activeCharacterModel) {
     charRoot.remove(activeCharacterModel);
     activeCharacterModel.traverse((o) => {
@@ -894,7 +947,7 @@ async function loadCharacter() {
     activeCharacterModel = null;
   }
   if (skeletonHelper) {
-    scene.remove(skeletonHelper);
+    if (skeletonHelper.parent) skeletonHelper.parent.remove(skeletonHelper);
     skeletonHelper.dispose && skeletonHelper.dispose();
     skeletonHelper = null;
   }
@@ -919,6 +972,101 @@ async function loadCharacter() {
       womanHairMeshes[k] = null;
     }
   }
+}
+
+function updateMobInfoBox() {
+  const def = MOB_DEFINITIONS[state.mob];
+  if (!def) return;
+  const elName = document.getElementById('mob-info-name');
+  const elMeta = document.getElementById('mob-info-meta');
+  const elFlavor = document.getElementById('mob-info-flavor');
+  if (elName) elName.textContent = def.name;
+  if (elMeta) elMeta.textContent = def.meta;
+  if (elFlavor) elFlavor.textContent = def.flavor;
+
+  const rowLodLabel = document.getElementById('row-mob-lod-label');
+  const rowLodSel = document.getElementById('row-mob-lod-select');
+  const selMobLod = document.getElementById('sel-mob-lod');
+  if (def.lods && rowLodLabel && rowLodSel && selMobLod) {
+    selMobLod.innerHTML = '';
+    for (const [k, lodCfg] of Object.entries(def.lods)) {
+      const opt = document.createElement('option');
+      opt.value = k;
+      opt.textContent = lodCfg.label;
+      selMobLod.appendChild(opt);
+    }
+    if (!def.lods[state.mobLod]) state.mobLod = Object.keys(def.lods)[0];
+    selMobLod.value = state.mobLod;
+    rowLodLabel.style.display = 'flex';
+    rowLodSel.style.display = 'flex';
+  } else {
+    if (rowLodLabel) rowLodLabel.style.display = 'none';
+    if (rowLodSel) rowLodSel.style.display = 'none';
+  }
+}
+
+async function loadMob(preserveAnim = false) {
+  clearActiveModel();
+  updateMobInfoBox();
+  const def = MOB_DEFINITIONS[state.mob] || MOB_DEFINITIONS.loose_bolt;
+  const lodFile = (def.lods && def.lods[state.mobLod] && def.lods[state.mobLod].file) || def.glb;
+  showToast(`Загрузка 3D моба: ${def.id}${def.lods ? ' (' + state.mobLod.toUpperCase() + ')' : ''}...`);
+
+  try {
+    const gltf = await gltfLoader.loadAsync(def.dir + lodFile + '?v=' + MOB_ASSET_VER);
+    activeCharacterModel = gltf.scene || gltf.scenes[0];
+    if (def.scale && def.scale !== 1) {
+      activeCharacterModel.scale.setScalar(def.scale);
+    }
+    const hiddenSet = new Set(def.hideMeshesByDefault || []);
+    activeCharacterModel.traverse((o) => {
+      if (o.isMesh) {
+        o.castShadow = true;
+        o.receiveShadow = true;
+        o.frustumCulled = false;
+        if (hiddenSet.has(o.name)) {
+          o.visible = false;
+        }
+        if (o.material) {
+          o.material.wireframe = !!state.wireframe;
+        }
+      }
+    });
+    activeCharacterModel.position.set(0, 0, 0);
+    charRoot.add(activeCharacterModel);
+
+    if (!preserveAnim) {
+      state.animation = def.defaultAnim || 'idle';
+    }
+    let mobClips = gltf.animations || [];
+    if (!mobClips.length && def.lods) {
+      if (!def._clipsCache) {
+        const baseGltf = await gltfLoader.loadAsync(def.dir + def.glb + '?v=' + MOB_ASSET_VER);
+        def._clipsCache = baseGltf.animations || [];
+      }
+      mobClips = def._clipsCache.map((c) => c.clone());
+    }
+    setupCharacterAnimations(mobClips);
+    currentGripWeight = (state.weapon && state.weapon !== 'none') ? 1.0 : 0.0;
+
+    updateSkeletonHelper();
+    updateMetrics();
+    showToast(`Моб «${def.name.split('·')[0].trim()}» загружен!`);
+  } catch (err) {
+    console.error('Failed to load mob model:', err);
+    showToast('Ошибка загрузки моба: ' + err.message);
+  }
+
+  await loadWeapon();
+  updateAura();
+  initBoneHelpers();
+  if (!preserveAnim) frameCamera('full');
+}
+
+// Load Character Model
+async function loadCharacter() {
+  // Clear previous model
+  clearActiveModel();
 
   showToast('Загрузка 3D модели...');
 
@@ -1102,69 +1250,133 @@ async function loadCharacter() {
       showToast('Ошибка загрузки модели женщины: ' + err.message);
     }
   } else if (state.character === 'engi_man') {
-    // man.glb = LOD0 + скелет + 31 клип (имена как у woman.glb), причёска Hair встроена;
-    // man_lodN.glb — тот же скелет без клипов. Сборка: scripts/build_man_glb.py
-    const MAN_FILES = { lod1: 'man_lod1.glb', lod2: 'man_lod2.glb' };
-    const file = MAN_FILES[state.variant] || 'man.glb';
     try {
-      const gltf = await gltfLoader.loadAsync(PATH_MAN + file + '?v=' + MAN_ASSET_VER);
-      activeCharacterModel = gltf.scene || gltf.scenes[0];
-      // LOD-меши называются Body_lod1 … — приводим к именам частей LOD0
-      activeCharacterModel.traverse((o) => {
-        if (o.isMesh) o.name = o.name.replace(/_lod\d+$/, '');
-      });
-      let clips = gltf.animations;
-      if (!clips || !clips.length) {
-        if (!manClipsCache) {
-          const base = await gltfLoader.loadAsync(PATH_MAN + 'man.glb?v=' + MAN_ASSET_VER);
-          manClipsCache = base.animations;
-        }
-        clips = manClipsCache.map((c) => c.clone());
+      let manModelFile = 'man.glb';
+      let manHairFile = 'hair1.glb';
+      if (state.variant === 'lod2') {
+        manModelFile = 'man_lod2.glb';
+        manHairFile = 'hair1_lod2.glb';
+      } else if (state.variant === 'lod1') {
+        manModelFile = 'man_lod1.glb';
+        manHairFile = 'hair1_lod1.glb';
       }
 
-      // Атлас 2×2 (тело / футболка / шорты / волосы): раскладка UV одна на все LOD
-      const atlasTex = await loadTexture(getAtlasUrl(state.atlas) + '?v=' + MAN_ASSET_VER);
-      // Перекраска глаз завязана на раскладку старого атласа — у нового её нет
-      origManEyePatch = null;
+      const gltf = await gltfLoader.loadAsync(PATH_MAN + 'assets/' + manModelFile + '?v=' + MAN_ASSET_VER);
+      activeCharacterModel = gltf.scene || gltf.scenes[0];
 
-      manBodyMaterial = new THREE.MeshStandardMaterial({
-        map: atlasTex,
+      // Load active single texture atlas (Main.webp, Main_lod1.webp, or Main_lod2.webp)
+      const atlasUrl = getAtlasUrl(state.atlas);
+      const atlasTex = await loadTexture(atlasUrl + '?v=' + MAN_ASSET_VER);
+
+      // In-memory Canvas texture for real-time surgical face/eye customization
+      let faceCanvasTex = atlasTex;
+      if (atlasTex && atlasTex.image) {
+        if (!faceCanvas) {
+          faceCanvas = document.createElement('canvas');
+          faceCanvas.width = atlasTex.image.naturalWidth || atlasTex.image.width || 2048;
+          faceCanvas.height = atlasTex.image.naturalHeight || atlasTex.image.height || 2048;
+          faceCtx = faceCanvas.getContext('2d', { willReadFrequently: true });
+        } else {
+          faceCanvas.width = atlasTex.image.naturalWidth || atlasTex.image.width || 2048;
+          faceCanvas.height = atlasTex.image.naturalHeight || atlasTex.image.height || 2048;
+        }
+        faceCtx.drawImage(atlasTex.image, 0, 0);
+
+        const scale = faceCanvas.width / 2048.0;
+        origManEyePatch = faceCtx.getImageData(
+          Math.round(1751 * scale),
+          Math.round(20 * scale),
+          Math.round(280 * scale),
+          Math.round(280 * scale)
+        );
+
+        faceCanvasTex = new THREE.CanvasTexture(faceCanvas);
+        faceCanvasTex.colorSpace = THREE.SRGBColorSpace;
+        faceCanvasTex.flipY = false;
+        faceCanvasTex.anisotropy = 8;
+        activeFaceCanvasTex = faceCanvasTex;
+      }
+
+      // Shared body atlas material
+      const atlasMat = new THREE.MeshStandardMaterial({
+        map: faceCanvasTex,
         roughness: 0.5,
         metalness: 0.1
       });
+      manBodyMaterial = atlasMat;
+
+      // Apply initial face customization if selected
+      applyFaceCustomization();
+
+      // Unified hair material sharing the same single atlas
       const isOriginal = (state.hairColor === 'original');
       const initialColor = isOriginal
         ? new THREE.Color(0xffffff)
         : new THREE.Color(state.hairColor);
+
       manHairMaterial = new THREE.MeshStandardMaterial({
-        map: atlasTex,
+        map: faceCanvasTex,
         color: initialColor,
         roughness: 0.5,
         metalness: 0.05
       });
       setupHairShader(manHairMaterial, isOriginal, initialColor);
 
-      const embedded = new Set();
       activeCharacterModel.traverse((o) => {
-        if (!o.isMesh) return;
-        o.castShadow = true;
-        o.receiveShadow = true;
-        o.frustumCulled = false;
-        if (o.material) embedded.add(o.material);
-        o.material = (o.name === 'Hair') ? manHairMaterial : manBodyMaterial;
-        if (o.name === 'Hair') manHairMesh = o;
-        if (state.wireframe) o.material.wireframe = true;
-      });
-      // встроенный в GLB атлас не нужен — берём выбранный в селекторе
-      embedded.forEach((m) => {
-        if (m.map) m.map.dispose();
-        m.dispose();
+        if (o.isMesh) {
+          o.castShadow = true;
+          o.receiveShadow = true;
+          o.frustumCulled = false;
+          o.material = atlasMat;
+          if (state.wireframe) o.material.wireframe = true;
+        }
       });
 
-      setupCharacterAnimations(clips);
+      // Load modular hair (pure static mesh attached directly to mixamorig:Head bone, no skeleton)
+      if (manHairMesh) {
+        if (manHairMesh.parent) manHairMesh.parent.remove(manHairMesh);
+        if (manHairMesh.geometry) manHairMesh.geometry.dispose();
+        manHairMesh = null;
+      }
+
+      try {
+        const hairGltf = await gltfLoader.loadAsync(PATH_MAN + 'assets/' + manHairFile + '?v=' + MAN_ASSET_VER);
+        const hairScene = hairGltf.scene || hairGltf.scenes[0];
+        let hMesh = null;
+        hairScene.traverse((o) => {
+          if (o.isMesh && !hMesh) hMesh = o;
+        });
+
+        if (hMesh) {
+          manHairMesh = hMesh;
+          hMesh.name = 'man_hair';
+          hMesh.material = manHairMaterial;
+          hMesh.castShadow = true;
+          hMesh.receiveShadow = true;
+          hMesh.frustumCulled = false;
+          if (state.wireframe) hMesh.material.wireframe = true;
+
+          const headBone = activeCharacterModel.getObjectByName('mixamorig:Head') ||
+            activeCharacterModel.getObjectByName('mixamorigHead');
+          if (headBone) {
+            activeCharacterModel.updateMatrixWorld(true);
+            headBone.updateMatrixWorld(true);
+            hMesh.updateMatrixWorld(true);
+            headBone.attach(hMesh);
+          } else {
+            activeCharacterModel.add(hMesh);
+          }
+        }
+      } catch (errHair) {
+        console.warn('Could not load man modular hair:', errHair);
+      }
+
+      // Setup Animation Mixer
+      setupCharacterAnimations(gltf.animations);
 
       applyPartsVisibility();
       updateHairColor();
+      updateFaceStyle();
 
       charRoot.add(activeCharacterModel);
       updateSkeletonHelper();
@@ -1234,7 +1446,7 @@ function applyPartsVisibility() {
     }
   } else if (state.character === 'engi_man') {
     if (manHairMesh) {
-      manHairMesh.visible = showHair && state.hairStyle !== 'none';
+      manHairMesh.visible = showHair && (state.variant !== 'body_only');
     }
     activeCharacterModel.traverse((o) => {
       if (o.isMesh && o !== manHairMesh) {
@@ -1329,6 +1541,20 @@ const WEAPON_DEFINITIONS = {
     rot: [Math.PI * 0.5, -1.1345, 1.1345],
     manRot: [1.5075, -1.1728, 1.1151],
     isStaff: false
+  },
+  kluch: {
+    id: 'kluch',
+    name: 'Гаечный ключ (Kluch)',
+    model: 'kluch.glb',
+    mobModelPath: PATH_MOBS + 'loose_bolt/kluch.glb?v=' + MOB_ASSET_VER,
+    worldLen: 0.65,
+    pos: [-0.005, 0.044, 0.022],
+    manPos: [-0.005, 0.070, 0.022],
+    mobPos: [0.004, 0.088, -0.022],
+    rot: [Math.PI * 0.5, -1.1345, 1.1345],
+    manRot: [1.5075, -1.1728, 1.1151],
+    mobRot: [0.0, 0.0, 1.918],
+    isStaff: false
   }
 };
 
@@ -1338,6 +1564,20 @@ async function loadWeapon() {
   weaponRoot.clear();
   activeWeaponMesh = null;
   weaponEnchantGlow = null;
+
+  const activeMobDef = (state.section === 'mobs') ? MOB_DEFINITIONS[state.mob] : null;
+  if (activeMobDef && activeMobDef.builtInWeaponMesh && activeCharacterModel) {
+    const builtIn = activeCharacterModel.getObjectByName(activeMobDef.builtInWeaponMesh);
+    if (builtIn) {
+      const defW = activeMobDef.defaultWeapon || 'kluch';
+      const showBuiltIn = (state.weapon === defW);
+      builtIn.visible = showBuiltIn;
+      if (state.weapon === 'none' || showBuiltIn) {
+        activeWeaponMesh = showBuiltIn ? builtIn : null;
+        return;
+      }
+    }
+  }
 
   if (state.weapon === 'none') {
     return;
@@ -1355,6 +1595,7 @@ async function loadWeapon() {
   };
 
   const modelCandidates = [
+    def.mobModelPath || '',
     PATH_WEAPONS + state.weapon + '.glb',
     PATH_WEAPONS + (def.model || ''),
     PATH_WEAPONS + state.weapon + '_canon.fbx',
@@ -1364,7 +1605,7 @@ async function loadWeapon() {
   let weaponObj = null;
   for (const mPath of modelCandidates) {
     try {
-      if (mPath.endsWith('.glb') || mPath.endsWith('.gltf')) {
+      if (mPath.endsWith('.glb') || mPath.endsWith('.gltf') || mPath.includes('.glb?')) {
         const gltf = await gltfLoader.loadAsync(mPath);
         if (gltf && gltf.scene) {
           weaponObj = gltf.scene;
@@ -1386,8 +1627,16 @@ async function loadWeapon() {
   }
   activeWeaponMesh = weaponObj;
 
-  // Load texture (.webp)
-  const texCandidates = [
+  // Ensure shadows are enabled even if weapon relies on embedded GLB texture
+  weaponObj.traverse((o) => {
+    if (o.isMesh) {
+      o.castShadow = true;
+      o.receiveShadow = true;
+    }
+  });
+
+  // Load texture (.webp) if external override exists
+  const texCandidates = def.mobModelPath ? [] : [
     PATH_WEAPONS + (def.texture || ''),
     PATH_WEAPONS + state.weapon + '.webp'
   ].filter(Boolean);
@@ -1421,11 +1670,7 @@ async function loadWeapon() {
   junk.forEach(j => { if (j.parent) j.parent.remove(j); });
 
   // Find hand bone and measure scaleInv
-  const handBone = activeCharacterModel ? (
-    activeCharacterModel.getObjectByName('mixamorig:RightHand') ||
-    activeCharacterModel.getObjectByName('mixamorigRightHand') ||
-    activeCharacterModel.getObjectByName('RightHand')
-  ) : null;
+  const handBone = findBone(activeCharacterModel, 'mixamorig:RightHand');
 
   const boneWorldScale = new THREE.Vector3(1, 1, 1);
   if (handBone) {
@@ -1447,9 +1692,14 @@ async function loadWeapon() {
 
   const weaponOrient = new THREE.Group();
   weaponOrient.name = 'char_weapon_orient';
-  const isMan = (state.character === 'engi_man');
-  const basePos = (isMan && def.manPos) ? def.manPos : (def.pos || [-0.005, 0.044, 0.022]);
-  const baseRot = (isMan && def.manRot) ? def.manRot : (def.rot || [Math.PI * 0.5, -1.1345, 1.1345]);
+  const isMob = (state.section === 'mobs');
+  const isMan = (!isMob && state.character === 'engi_man');
+  const basePos = (isMob && def.mobPos)
+    ? def.mobPos
+    : ((isMan && def.manPos) ? def.manPos : (def.pos || [-0.005, 0.044, 0.022]));
+  const baseRot = (isMob && def.mobRot)
+    ? def.mobRot
+    : ((isMan && def.manRot) ? def.manRot : (def.rot || [Math.PI * 0.5, -1.1345, 1.1345]));
   const px = basePos[0] * scaleInv;
   const py = basePos[1] * scaleInv;
   const pz = basePos[2] * scaleInv;
@@ -1538,6 +1788,30 @@ const LOCKED_FIST_QUATERNIONS_MAN = {
   RightHandThumb3: eulerToQuat(20, 10, 40)
 };
 
+// Exact clenched fist quaternions in glTF node space for loose_bolt.glb
+// (derived from scripts/build_loose_bolt_glb.py after symmetric RightHand mirror fix)
+const LOCKED_FIST_QUATERNIONS_LOOSE_BOLT = {
+  RightHandIndex1: new THREE.Quaternion(-0.57026, 0.02256, -0.03260, 0.82050),
+  RightHandIndex2: new THREE.Quaternion(-0.66798, -0.00664, 0.00519, 0.74413),
+  RightHandIndex3: new THREE.Quaternion(-0.57359, 0.00002, 0.00001, 0.81914),
+
+  RightHandMiddle1: new THREE.Quaternion(-0.55370, 0.04731, -0.06814, 0.82857),
+  RightHandMiddle2: new THREE.Quaternion(-0.73620, 0.0, 0.0, 0.67676),
+  RightHandMiddle3: new THREE.Quaternion(-0.57358, 0.00001, 0.0, 0.81915),
+
+  RightHandRing1: new THREE.Quaternion(-0.58390, 0.02910, -0.03833, 0.81040),
+  RightHandRing2: new THREE.Quaternion(-0.73686, 0.0, 0.0, 0.67605),
+  RightHandRing3: new THREE.Quaternion(-0.57358, 0.0, 0.0, 0.81915),
+
+  RightHandPinky1: new THREE.Quaternion(-0.59456, 0.00708, -0.01127, 0.80394),
+  RightHandPinky2: new THREE.Quaternion(-0.70711, 0.0, 0.0, 0.70711),
+  RightHandPinky3: new THREE.Quaternion(-0.57358, 0.0, 0.0, 0.81915),
+
+  RightHandThumb1: new THREE.Quaternion(-0.23308, -0.08805, 0.44489, 0.86023),
+  RightHandThumb2: new THREE.Quaternion(-0.14613, -0.03924, 0.16641, 0.97438),
+  RightHandThumb3: new THREE.Quaternion(-0.12892, -0.02042, 0.15510, 0.97924)
+};
+
 function updateHandGrip(delta) {
   if (!activeCharacterModel) return;
 
@@ -1552,16 +1826,15 @@ function updateHandGrip(delta) {
   if (currentGripWeight <= 0.001) return;
 
   const w = currentGripWeight;
-  const isMan = (state.character === 'engi_man');
-  const fistQuats = isMan
-    ? LOCKED_FIST_QUATERNIONS_MAN
-    : LOCKED_FIST_QUATERNIONS_WOMAN;
+  const isLooseBolt = (state.section === 'mobs' && state.mob === 'loose_bolt');
+  const isMan = (state.section === 'characters' && state.character === 'engi_man');
+  const fistQuats = isLooseBolt
+    ? LOCKED_FIST_QUATERNIONS_LOOSE_BOLT
+    : (isMan ? LOCKED_FIST_QUATERNIONS_MAN : LOCKED_FIST_QUATERNIONS_WOMAN);
 
   // Absolute Bone Masking: override finger animation tracks with solid fist quaternions
   for (const [boneName, fistQ] of Object.entries(fistQuats)) {
-    const bone = activeCharacterModel.getObjectByName('mixamorig:' + boneName) ||
-      activeCharacterModel.getObjectByName('mixamorig' + boneName) ||
-      activeCharacterModel.getObjectByName(boneName);
+    const bone = findBone(activeCharacterModel, 'mixamorig:' + boneName);
     if (!bone) continue;
 
     if (w >= 0.999) {
@@ -1706,8 +1979,58 @@ const WOMAN_ANIM_METADATA = [
   }
 ];
 
-// Мужчина собран тем же конвейером (scripts/build_man_glb.py): те же 31 клип и имена
-const MAN_ANIM_METADATA = WOMAN_ANIM_METADATA;
+const MAN_ANIM_METADATA = [
+  {
+    group: 'Передвижение и стойки',
+    clips: [
+      { id: 'idle', name: 'Ожидание: дыхание на месте' },
+      { id: 'walk', name: 'Шаг вперед' },
+      { id: 'run', name: 'Бег вперед' },
+      { id: 'stand', name: 'Подъем на ноги' },
+      { id: 'sitloop', name: 'Сидение на земле' }
+    ]
+  },
+  {
+    group: 'Удары и движения',
+    clips: [
+      { id: 'punch', name: 'Удар рукой' },
+      { id: 'skill', name: 'Удар с разворота' },
+      { id: 'heal', name: 'Подъем рук вверх' },
+      { id: 'vamp', name: 'Вытягивание рук вперед' }
+    ]
+  },
+  {
+    group: 'Падения и поражение',
+    clips: [
+      { id: 'diy', name: 'Падение на землю' }
+    ]
+  }
+];
+
+const MOB_ANIM_METADATA = [
+  {
+    group: 'Передвижение и стойки (Сбежавший Болт)',
+    clips: [
+      { id: 'idle', name: 'Ожидание: стойка (Happy Idle)' },
+      { id: 'walk', name: 'Ходьба вперёд (Walking)' },
+      { id: 'run', name: 'Быстрый бег (Run Forward)' }
+    ]
+  },
+  {
+    group: 'Удары и атаки с ключом',
+    clips: [
+      { id: 'punch', name: 'Боевой выпад рукой / ключом (punch)' },
+      { id: 'attack', name: 'Размашистый удар ключом (attack)' }
+    ]
+  },
+  {
+    group: 'Падение и поражение',
+    clips: [
+      { id: 'die', name: 'Смерть вперёд (die)' },
+      { id: 'death_back', name: 'Откидывание назад (death_back)' }
+    ]
+  }
+];
 
 function calibrateWomanClips(clips) {
   return; // Disabled: Native Idle.fbx armature coordinates are already authentic
@@ -1752,16 +2075,20 @@ function calibrateWomanClips(clips) {
   });
 }
 
-function calibrateLocomotionClips(clips) {
+function calibrateLocomotionClips(clips, isMan) {
   if (!clips || !clips.length) return;
-  const LOCO_KEYS = ['walk', 'run', 'fast_run', 'sword_run'];
+  const LOCO_KEYS = ['walk', 'run', 'fast_run', 'sword_run', 'mixamo.com.002', 'mixamo.com.003'];
   const DEG2RAD = Math.PI / 180;
 
-  // Natural clearance: premultiply qAbduct (shoulder parent space, Z-axis) lifts the right
-  // arm slightly away from hip/torso. Оба инженера используют одни и те же клипы → общий отвод.
-  const abductAngle = 4.5 * DEG2RAD;
+  // Natural clearance and outward arm orientation:
+  // - Premultiply qAbduct (shoulder parent space, Z-axis): lifts arm slightly away from hip/torso.
+  // - Multiply qTwist (bone local space, Y-axis): rotates arm axially outward so hand and weapon
+  //   point naturally to the outside and never cross behind the heels/between the legs.
+  const abductAngle = isMan ? (7.5 * DEG2RAD) : (4.5 * DEG2RAD);
+  const twistAngle = isMan ? (14.0 * DEG2RAD) : (0.0 * DEG2RAD);
 
   const qAbduct = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), abductAngle);
+  const qTwist = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), twistAngle);
   const tempQ = new THREE.Quaternion();
 
   clips.forEach(clip => {
@@ -1775,10 +2102,35 @@ function calibrateLocomotionClips(clips) {
       for (let i = 0; i < armTrack.values.length; i += 4) {
         tempQ.fromArray(armTrack.values, i);
         tempQ.premultiply(qAbduct); // Shoulder lateral clearance
+        if (isMan) {
+          tempQ.multiply(qTwist);   // Axial external rotation (turns arm outward)
+        }
         tempQ.toArray(armTrack.values, i);
       }
     }
   });
+}
+
+let activePartnerAction = null;
+
+function shiftClipToZero(clip) {
+  if (!clip || !clip.tracks || !clip.tracks.length) return;
+  let minT = Infinity;
+  for (const t of clip.tracks) {
+    if (t.times && t.times.length && t.times[0] < minT) minT = t.times[0];
+  }
+  if (minT > 0.0001 && minT < 0.2) {
+    // GLTFLoader shares input accessor TypedArrays across tracks; deduplicate via Set before mutating!
+    const shifted = new Set();
+    for (const t of clip.tracks) {
+      if (!t.times || shifted.has(t.times)) continue;
+      shifted.add(t.times);
+      for (let i = 0; i < t.times.length; i++) {
+        t.times[i] = Math.max(0, t.times[i] - minT);
+      }
+    }
+    clip.resetDuration();
+  }
 }
 
 function setupCharacterAnimations(clips) {
@@ -1787,13 +2139,16 @@ function setupCharacterAnimations(clips) {
     activeMixer = null;
   }
   activeActions = {};
+  activePartnerAction = null;
   loadedClipsMap = {};
   loadedClipsList = [];
 
-  if (state.character === 'engi_woman') {
-    calibrateWomanClips(clips);
+  if (state.section === 'characters') {
+    if (state.character === 'engi_woman') {
+      calibrateWomanClips(clips);
+    }
+    calibrateLocomotionClips(clips);
   }
-  calibrateLocomotionClips(clips);
 
   if (!clips || !clips.length) {
     const sel = document.getElementById('sel-animation');
@@ -1805,18 +2160,43 @@ function setupCharacterAnimations(clips) {
 
   activeMixer = new THREE.AnimationMixer(activeCharacterModel);
   clips.forEach((clip) => {
+    shiftClipToZero(clip);
     const key = clip.name.toLowerCase();
     activeActions[key] = activeMixer.clipAction(clip);
     loadedClipsMap[key] = clip;
   });
 
-  // Aliases for compatibility with standard actions (одинаковые имена клипов у обоих)
-  if (activeActions['fast_run']) activeActions['run'] = activeActions['fast_run'];
-  if (activeActions['sword_slash']) activeActions['attack'] = activeActions['sword_slash'];
-  if (activeActions['attack_1h']) activeActions['skill'] = activeActions['attack_1h'];
-  if (activeActions['cast_1h']) activeActions['heal'] = activeActions['cast_1h'];
-  if (activeActions['death_back']) activeActions['death'] = activeActions['death_back'];
-  if (activeActions['great_sword_cast']) activeActions['heavy_slash'] = activeActions['great_sword_cast'];
+  // Aliases for compatibility with standard actions
+  if (state.section === 'mobs') {
+    const def = MOB_DEFINITIONS[state.mob];
+    if (def && def.defaultAnim && activeActions[def.defaultAnim] && !activeActions['idle']) {
+      activeActions['idle'] = activeActions[def.defaultAnim];
+    }
+  } else if (state.character === 'engi_woman') {
+    if (activeActions['fast_run']) activeActions['run'] = activeActions['fast_run'];
+    if (activeActions['sword_slash']) activeActions['attack'] = activeActions['sword_slash'];
+    if (activeActions['attack_1h']) activeActions['skill'] = activeActions['attack_1h'];
+    if (activeActions['cast_1h']) activeActions['heal'] = activeActions['cast_1h'];
+    if (activeActions['death_back']) activeActions['death'] = activeActions['death_back'];
+    if (activeActions['great_sword_cast']) activeActions['heavy_slash'] = activeActions['great_sword_cast'];
+  } else if (state.character === 'engi_man') {
+    if (activeActions['mixamo.com.001']) activeActions['idle'] = activeActions['mixamo.com.001'];
+    if (activeActions['mixamo.com.002']) activeActions['walk'] = activeActions['mixamo.com.002'];
+    if (activeActions['mixamo.com.003']) activeActions['run'] = activeActions['mixamo.com.003'];
+    if (activeActions['mixamo.com.004']) {
+      activeActions['diy'] = activeActions['mixamo.com.004'];
+      activeActions['death'] = activeActions['mixamo.com.004'];
+    }
+    if (activeActions['mixamo.com.008']) activeActions['stand'] = activeActions['mixamo.com.008'];
+    if (activeActions['mixamo.com.009']) activeActions['sitloop'] = activeActions['mixamo.com.009'];
+    if (activeActions['mixamo.com.011']) {
+      activeActions['punch'] = activeActions['mixamo.com.011'];
+      activeActions['attack'] = activeActions['mixamo.com.011'];
+    }
+    if (activeActions['skil']) activeActions['skill'] = activeActions['skil'];
+    if (activeActions['heal']) activeActions['heal'] = activeActions['heal'];
+    if (activeActions['vamp']) activeActions['vamp'] = activeActions['vamp'];
+  }
 
   // Smooth L2-style state machine transitions (sit_down -> sit_loop, stand_up -> idle)
   activeMixer.addEventListener('finished', (e) => {
@@ -1824,7 +2204,7 @@ function setupCharacterAnimations(clips) {
     const finishedClipName = clip ? clip.name.toLowerCase() : '';
     if (finishedClipName === 'sit_down') {
       playAnimation('sit_loop');
-    } else if (finishedClipName === 'stand_up') {
+    } else if (finishedClipName === 'stand_up' || finishedClipName === 'stand' || finishedClipName === 'mixamo.com.008') {
       playAnimation('idle');
     }
   });
@@ -1845,7 +2225,11 @@ function populateAnimationSelector() {
   sel.innerHTML = '';
   loadedClipsList = [];
 
-  const metaGroups = state.character === 'engi_woman' ? WOMAN_ANIM_METADATA : MAN_ANIM_METADATA;
+  const mobDef = (state.section === 'mobs') ? MOB_DEFINITIONS[state.mob] : null;
+  const metaGroups = mobDef
+    ? (mobDef.animMetadata || MOB_ANIM_METADATA)
+    : (state.character === 'engi_woman' ? WOMAN_ANIM_METADATA : MAN_ANIM_METADATA);
+  const hiddenIds = new Set((mobDef && mobDef.hiddenClipIds) || []);
   let totalCount = 0;
 
   metaGroups.forEach((g) => {
@@ -1869,7 +2253,9 @@ function populateAnimationSelector() {
   });
 
   const remainingKeys = Object.keys(activeActions).filter(k =>
-    !loadedClipsList.includes(k) && !['run', 'attack', 'skill', 'heal', 'death', 'heavy_slash'].includes(k)
+    !loadedClipsList.includes(k) &&
+    !hiddenIds.has(k) &&
+    !['idle', 'run', 'attack', 'skill', 'heal', 'death', 'heavy_slash'].includes(k)
   );
   if (remainingKeys.length > 0) {
     const extraGroup = document.createElement('optgroup');
@@ -1907,7 +2293,7 @@ function playAnimation(animName) {
   }
 
   // Set looping behavior
-  const isDeath = clipId.startsWith('death') || clipId === 'diy';
+  const isDeath = clipId.startsWith('death') || clipId === 'die' || clipId === 'diy';
   const isTransition = clipId === 'sit_down' || clipId === 'stand_up' || clipId === 'stand' || clipId === 'mixamo.com.008';
   if (isDeath || isTransition) {
     action.setLoop(THREE.LoopOnce, 1);
@@ -1923,6 +2309,37 @@ function playAnimation(animName) {
   if (currentClipName && activeActions[currentClipName] && currentClipName !== animName) {
     activeActions[currentClipName].fadeOut(0.2);
   }
+  if (activePartnerAction) {
+    activePartnerAction.stop();
+    activePartnerAction = null;
+  }
+
+  // Handle synchronized paired meshes & clips (e.g. Boulder_ZAZ968 on BoulderThrow)
+  const mobDef = (state.section === 'mobs') ? MOB_DEFINITIONS[state.mob] : null;
+  const pairedCfg = (mobDef && mobDef.pairedClips && mobDef.pairedClips[animName]) || null;
+  if (mobDef && mobDef.hideMeshesByDefault && activeCharacterModel) {
+    const hideSet = new Set(mobDef.hideMeshesByDefault);
+    activeCharacterModel.traverse((o) => {
+      if (o.isMesh && hideSet.has(o.name)) {
+        o.visible = !!(pairedCfg && pairedCfg.meshName === o.name);
+      }
+    });
+  }
+  if (pairedCfg && activeActions[pairedCfg.partnerClip]) {
+    const pa = activeActions[pairedCfg.partnerClip];
+    if (isDeath || isTransition) {
+      pa.setLoop(THREE.LoopOnce, 1);
+      pa.clampWhenFinished = true;
+    } else if (!state.animLoop) {
+      pa.setLoop(THREE.LoopOnce, 1);
+      pa.clampWhenFinished = false;
+    } else {
+      pa.setLoop(THREE.LoopRepeat);
+      pa.clampWhenFinished = false;
+    }
+    pa.reset().fadeIn(0.2).play();
+    activePartnerAction = pa;
+  }
 
   action.reset().fadeIn(0.2).play();
   currentClipName = animName;
@@ -1932,6 +2349,7 @@ function playAnimation(animName) {
   if (sel && sel.value !== animName) {
     sel.value = animName;
   }
+  updateMetrics();
 }
 
 function stepAnimation(direction) {
@@ -1951,6 +2369,9 @@ function restartCurrentAnimation() {
   if (!activeMixer || !currentClipName || !activeActions[currentClipName]) return;
   const action = activeActions[currentClipName];
   action.reset().play();
+  if (activePartnerAction) {
+    activePartnerAction.reset().play();
+  }
   if (state.animPaused) {
     state.animPaused = false;
     const btnPause = document.getElementById('btn-pause-anim');
@@ -2030,21 +2451,34 @@ function setCameraPreset(targetY, dist, elevationAngle = 0.2, azimuthAngle = 0, 
   controls.update(0.016);
 }
 
+function getVisibleBounds(root) {
+  const box = new THREE.Box3();
+  if (!root) return box;
+  root.updateMatrixWorld(true);
+  root.traverse((o) => {
+    if (o.isMesh && o.visible) {
+      box.expandByObject(o);
+    }
+  });
+  return box;
+}
+
 function frameCamera(preset) {
   document.querySelectorAll('.preset-grid .btn').forEach(b => b.classList.remove('active'));
 
-  const isWoman = state.character === 'engi_woman';
+  const isMob = state.section === 'mobs';
+  const isWoman = !isMob && state.character === 'engi_woman';
   const isStandaloneHair = isWoman && state.variant.includes('hair');
-  // Кадр по реальной высоте модели (девушка ~1.75 м, мужчина 1.85 м)
-  let wh = isWoman ? 1.75 : 1.85;
+  // Кадр по реальной высоте модели (девушка ~1.75 м, мужчина 1.85 м, моб ~1.35 м)
+  let wh = isMob ? 1.35 : (isWoman ? 1.75 : 1.85);
   if (activeCharacterModel && !isStandaloneHair) {
-    const box = new THREE.Box3().setFromObject(activeCharacterModel);
+    const box = getVisibleBounds(activeCharacterModel);
     if (isFinite(box.max.y) && box.max.y - box.min.y > 0.3) wh = box.max.y - box.min.y;
   }
   const targetH = isStandaloneHair ? 1.45 : wh * 0.55;
-  const portraitH = isStandaloneHair ? 1.45 : wh * 0.92;
+  const portraitH = isStandaloneHair ? 1.45 : (isMob ? wh * 0.78 : wh * 0.92);
   const fullDist = isStandaloneHair ? 0.70 : wh * 1.75;
-  const portraitDist = isStandaloneHair ? 0.48 : wh * 0.42;
+  const portraitDist = isStandaloneHair ? 0.48 : (isMob ? wh * 0.72 : wh * 0.42);
 
   if (preset === 'portrait') {
     setCameraPreset(portraitH, portraitDist, 0.12, 0);
@@ -2055,14 +2489,26 @@ function frameCamera(preset) {
     const btn = document.getElementById('cam-full');
     if (btn) btn.classList.add('active');
   } else if (preset === 'weapon') {
-    const tx = -0.20 * wh;
-    const ty = 0.62 * wh;
-    const tz = 0.02;
-    setCameraPreset(ty, 0.55 * wh, 0.14, 0.65, tx, tz);
+    if (isMob && activeCharacterModel) {
+      const hand = findBone(activeCharacterModel, 'mixamorig:RightHand');
+      if (hand) {
+        activeCharacterModel.updateMatrixWorld(true);
+        const wp = new THREE.Vector3();
+        hand.getWorldPosition(wp);
+        setCameraPreset(wp.y, 0.58, 0.16, -0.55, wp.x, wp.z);
+      } else {
+        setCameraPreset(0.45 * wh, 0.75 * wh, 0.16, -0.55, -0.25 * wh, 0.05);
+      }
+    } else {
+      const tx = -0.20 * wh;
+      const ty = 0.62 * wh;
+      const tz = 0.02;
+      setCameraPreset(ty, 0.55 * wh, 0.14, 0.65, tx, tz);
+    }
     const btn = document.getElementById('cam-weapon');
     if (btn) btn.classList.add('active');
   } else if (preset === 'mmo') {
-    setCameraPreset(targetH, wh * 2.1, 0.45, 0.75);
+    setCameraPreset(targetH, isWoman ? wh * 2.1 : 3.4, 0.45, 0.75);
     const btn = document.getElementById('cam-mmo');
     if (btn) btn.classList.add('active');
   }
@@ -2085,8 +2531,8 @@ function updateMetrics() {
       }
     });
 
-    const box = new THREE.Box3().setFromObject(activeCharacterModel);
-    const h = box.max.y - box.min.y;
+    const box = getVisibleBounds(activeCharacterModel);
+    const h = isFinite(box.max.y) ? Math.max(0, box.max.y - box.min.y) : 0;
     const elHeight = document.getElementById('m-height');
     if (elHeight) elHeight.textContent = `${h.toFixed(2)} м`;
   }
@@ -2097,69 +2543,108 @@ function updateMetrics() {
 
   // Atlas label
   let atlasText = '2048×2048 WebP (LOD0)';
-  if (state.atlas === 'lod1') atlasText = '1024×1024 WebP (LOD1)';
-  else if (state.atlas === 'lod2') atlasText = '512×512 WebP (LOD2)';
+  if (state.section === 'mobs') {
+    const mobDef = MOB_DEFINITIONS[state.mob];
+    const lodCfg = mobDef && mobDef.lods && mobDef.lods[state.mobLod];
+    atlasText = (lodCfg && lodCfg.atlasLabel) || '1024×1024 WebP (Embedded GLB)';
+  } else if (state.atlas === 'lod1') {
+    atlasText = '1024×1024 WebP (LOD1)';
+  } else if (state.atlas === 'lod2') {
+    atlasText = '512×512 WebP (LOD2)';
+  }
   document.getElementById('m-atlas').textContent = atlasText;
+}
+
+function switchSection(section) {
+  const nextSection = (section === 'mobs') ? 'mobs' : 'characters';
+  if (state.section === nextSection && activeCharacterModel) return;
+
+  if (state.section === 'characters') state.lastCharWeapon = state.weapon;
+  else state.lastMobWeapon = state.weapon;
+
+  state.section = nextSection;
+  const isMobs = (nextSection === 'mobs');
+
+  document.querySelectorAll('.section-tab').forEach((btn) => {
+    const active = (btn.dataset.section === nextSection);
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-selected', active ? 'true' : 'false');
+  });
+
+  const cardMobs = document.getElementById('card-mobs');
+  const cardChar = document.getElementById('card-character-select');
+  const cardCust = document.getElementById('card-customization');
+  if (cardMobs) cardMobs.style.display = isMobs ? 'block' : 'none';
+  if (cardChar) cardChar.style.display = isMobs ? 'none' : 'block';
+  if (cardCust) cardCust.style.display = isMobs ? 'none' : 'block';
+
+  const selWeapon = document.getElementById('sel-weapon');
+  if (isMobs) {
+    const mobDef = MOB_DEFINITIONS[state.mob] || MOB_DEFINITIONS.loose_bolt;
+    state.weapon = (mobDef && mobDef.defaultWeapon) ? mobDef.defaultWeapon : (state.lastMobWeapon || 'kluch');
+    if (selWeapon) selWeapon.value = state.weapon;
+    loadMob();
+  } else {
+    state.weapon = state.lastCharWeapon || 'none';
+    if (selWeapon) selWeapon.value = state.weapon;
+    loadCharacter();
+  }
 }
 
 // ─── UI Event Binding ────────────────────────────────────────
 function initUI() {
-  // Character Selector
-  // Списки вариантов и причёсок у персонажей разные: женские берём из HTML
-  const selVariant = document.getElementById('sel-model-variant');
-  const selHair = document.getElementById('sel-hair-style');
-  const selAtlas = document.getElementById('sel-texture-atlas');
-  const womanVariantHtml = selVariant.innerHTML;
-  const womanHairHtml = selHair ? selHair.innerHTML : '';
-  const womanAtlasHtml = selAtlas.innerHTML;
-  const MAN_ATLASES = [
-    ['main', 'man_atlas.webp (2048×2048) — LOD0 / Основной'],
-    ['lod1', 'man_atlas_lod1.webp (1024×1024) — LOD1'],
-    ['lod2', 'man_atlas_lod2.webp (512×512) — LOD2']
-  ];
-  const MAN_VARIANTS = [
-    ['modular', 'LOD0 · 4 части (5.0k tris, 31 клип)'],
-    ['lod1', 'LOD1 · 46% (2.3k tris)'],
-    ['lod2', 'LOD2 · 21% (1.1k tris)'],
-    ['body_only', 'Без волос (Body)'],
-    ['hair_only', 'Только причёска (Hair)']
-  ];
-  const fillSelect = (sel, items, current) => {
-    sel.innerHTML = items.map(([v, t]) => `<option value="${v}">${t}</option>`).join('');
-    const ok = items.some(([v]) => v === current);
-    sel.value = ok ? current : items[0][0];
-    return sel.value;
-  };
+  // Section Switcher (Персонажи / Мобы)
+  document.querySelectorAll('.section-tab').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      switchSection(btn.dataset.section);
+    });
+  });
 
+  // Mob Selector
+  const selMob = document.getElementById('sel-mob');
+  if (selMob) {
+    selMob.addEventListener('change', (e) => {
+      state.mob = e.target.value;
+      state.mobLod = 'lod0';
+      const mobDef = MOB_DEFINITIONS[state.mob];
+      if (mobDef && mobDef.defaultWeapon) {
+        state.weapon = mobDef.defaultWeapon;
+        state.lastMobWeapon = state.weapon;
+        const selWeapon = document.getElementById('sel-weapon');
+        if (selWeapon) selWeapon.value = state.weapon;
+      }
+      if (state.section === 'mobs') {
+        loadMob();
+      }
+    });
+  }
+
+  // Mob LOD Selector
+  const selMobLod = document.getElementById('sel-mob-lod');
+  if (selMobLod) {
+    selMobLod.addEventListener('change', (e) => {
+      state.mobLod = e.target.value;
+      if (state.section === 'mobs') {
+        loadMob(true);
+      }
+    });
+  }
+
+  // Character Selector
   document.getElementById('sel-character').addEventListener('change', (e) => {
     state.character = e.target.value;
     const isWoman = state.character === 'engi_woman';
-    selVariant.disabled = false;
-    selAtlas.disabled = false;
+    document.getElementById('sel-model-variant').disabled = false;
+    document.getElementById('sel-texture-atlas').disabled = false;
     document.getElementById('card-customization').style.display = 'block';
 
-    if (isWoman) {
-      selAtlas.innerHTML = womanAtlasHtml;
-      selAtlas.value = state.atlas;
-      selVariant.innerHTML = womanVariantHtml;
-      selVariant.value = [...selVariant.options].some((o) => o.value === state.variant) ? state.variant : 'modular';
-      state.variant = selVariant.value;
-      if (selHair) {
-        selHair.innerHTML = womanHairHtml;
-        selHair.value = [...selHair.options].some((o) => o.value === state.hairStyle) ? state.hairStyle : 'hair1';
-        state.hairStyle = selHair.value;
-      }
-    } else {
-      state.atlas = fillSelect(selAtlas, MAN_ATLASES, state.atlas);
-      state.variant = fillSelect(selVariant, MAN_VARIANTS, state.variant);
-      if (selHair) state.hairStyle = fillSelect(selHair, MAN_HAIR_STYLES.map((h) => [h.id, h.name]), state.hairStyle);
-    }
+    const rowLip = document.getElementById('row-lip-color');
+    if (rowLip) rowLip.style.display = isWoman ? 'flex' : 'none';
 
-    // Пресеты лица и перекраска глаз/губ привязаны к атласу девушки
-    for (const id of ['row-face-style-label', 'row-face-style-select', 'row-eye-color', 'row-lip-color']) {
-      const row = document.getElementById(id);
-      if (row) row.style.display = isWoman ? 'flex' : 'none';
-    }
+    const rowHairLabel = document.getElementById('row-hair-style-label');
+    if (rowHairLabel) rowHairLabel.style.display = isWoman ? 'flex' : 'none';
+    const rowHairSel = document.getElementById('row-hair-style-select');
+    if (rowHairSel) rowHairSel.style.display = isWoman ? 'flex' : 'none';
 
     const labelParts = document.getElementById('label-modular-parts');
     if (labelParts) labelParts.style.display = isWoman ? 'block' : 'none';
@@ -2300,6 +2785,8 @@ function initUI() {
   // Weapon Selector
   document.getElementById('sel-weapon').addEventListener('change', (e) => {
     state.weapon = e.target.value;
+    if (state.section === 'mobs') state.lastMobWeapon = state.weapon;
+    else state.lastCharWeapon = state.weapon;
     loadWeapon();
   });
 
@@ -2759,5 +3246,17 @@ function animate(now) {
 
 // Initialize Application
 initUI();
-loadCharacter();
+const urlParams = new URLSearchParams(window.location.search);
+const initSection = urlParams.get('section') || urlParams.get('mode');
+const initMob = urlParams.get('mob');
+if (initMob && MOB_DEFINITIONS[initMob]) {
+  state.mob = initMob;
+  const selMob = document.getElementById('sel-mob');
+  if (selMob) selMob.value = initMob;
+}
+if (initSection === 'mobs' || initMob) {
+  switchSection('mobs');
+} else {
+  loadCharacter();
+}
 requestAnimationFrame(animate);

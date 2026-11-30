@@ -1,0 +1,68 @@
+{
+ "opt_dummy": {
+  "col": 0,
+  "row": 0,
+  "tw": 256,
+  "th": 204
+ },
+ "opt_weapon_rack": {
+  "col": 1,
+  "row": 0,
+  "tw": 256,
+  "th": 204
+ },
+ "opt_table_long": {
+  "col": 2,
+  "row": 0,
+  "tw": 256,
+  "th": 204
+ },
+ "opt_bench_camp": {
+  "col": 3,
+  "row": 0,
+  "tw": 256,
+  "th": 204
+ },
+ "opt_chair": {
+  "col": 0,
+  "row": 1,
+  "tw": 256,
+  "th": 204
+ },
+ "opt_bookcase": {
+  "col": 1,
+  "row": 1,
+  "tw": 256,
+  "th": 204
+ },
+ "opt_bookstand": {
+  "col": 2,
+  "row": 1,
+  "tw": 256,
+  "th": 204
+ },
+ "opt_cabinet": {
+  "col": 3,
+  "row": 1,
+  "tw": 256,
+  "th": 204
+ },
+ "opt_chandelier": {
+  "col": 0,
+  "row": 2,
+  "tw": 256,
+  "th": 204
+ },
+ "opt_lantern_indoor": {
+  "col": 1,
+  "row": 2,
+  "tw": 256,
+  "th": 204
+ },
+ "opt_chest": {
+  "col": 2,
+  "row": 2,
+  "tw": 256,
+  "th": 204
+ }
+}

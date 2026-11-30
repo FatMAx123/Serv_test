@@ -31,7 +31,7 @@ module.exports = function (t) {
   // Архивариус Скрип больше не торгует: чертежи только дроп и спойл (эталон L2)
   t.eq(shops.length, 7, 'магазинов ровно 7 (седьмой — бармен таверны на рынке)');
   const tpNpcs = all.filter(n => NPCS.teleportPoints(n.id).length);
-  t.eq(tpNpcs.length, 2, 'телепортёров ровно 2');
+  t.eq(tpNpcs.length, 3, 'телепортёров ровно 3 (Рокси, Буй А-2 и Кронос на узле ТП)');
 
   t.suite('npc-services: дистанция взаимодействия');
   const vex = NPCS.getNpc('trader_vex');

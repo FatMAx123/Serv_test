@@ -578,10 +578,12 @@ copyDirFiltered(path.join(CLIENT_DIR, 'assets', 'audio'), path.join(DIST_GM_CLIE
 
 // 8. Мобы
 console.log('👾 Копирование мобов...');
-copyDirFiltered(path.join(CLIENT_DIR, 'assets', 'mobs'), path.join(DIST_GM_CLIENT_DIR, 'assets', 'mobs'), name => {
+copyDirFiltered(path.join(CLIENT_DIR, 'assets', 'mobs'), path.join(DIST_GM_CLIENT_DIR, 'assets', 'mobs'), (name, fullPath) => {
+  const norm = fullPath.replace(/\\/g, '/');
+  if (norm.includes('/assets/mobs/loose_bolt/') && /_sheet\.webp$/i.test(name)) return false;
   if (name.endsWith('.mp4') || name.endsWith('.md')) return false;
   if (name.endsWith('.png')) return false;
-  return name.endsWith('.webp') || name.endsWith('.json');
+  return name.endsWith('.webp') || name.endsWith('.json') || name.endsWith('.glb');
 });
 
 // 9. NPC

@@ -165,6 +165,8 @@
       npc_harbor_trader_title: 'Торговец Гавани',
       npc_harbor_teleport_name: 'Телепорт-Буй А-2',
       npc_harbor_teleport_title: 'Возврат в Деревню',
+      npc_tp_master_kron_name: 'Мастер Телепортов Кронос',
+      npc_tp_master_kron_title: 'Узел шагоходов и телепорта',
 
       // --- NPC Idle & Trainer Dialogues ---
       // Guard N-1
@@ -559,6 +561,8 @@
       npc_harbor_trader_title: 'Harbor Trader',
       npc_harbor_teleport_name: 'Teleport Buoy A-2',
       npc_harbor_teleport_title: 'Return to Village',
+      npc_tp_master_kron_name: 'Teleport Master Kronos',
+      npc_tp_master_kron_title: 'Walker & Teleport Hub',
 
       // --- NPC Idle & Trainer Dialogues ---
       // Guard N-1

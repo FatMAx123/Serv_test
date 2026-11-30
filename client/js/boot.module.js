@@ -9,6 +9,7 @@ import { FBXLoader } from 'three/addons/loaders/FBXLoader.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import * as CharModel from './char-model.js?v=fast-2';
+import * as MobModel from './mob-model.js?v=bolt-3d-1';
 window.THREE = THREE;
 window.THREE_SKY = Sky;
 window.THREE_WATER = Water;
@@ -16,6 +17,7 @@ window.FBXLoader = FBXLoader;
 window.GLTFLoader = GLTFLoader;
 window.DRACOLoader = DRACOLoader;
 window.CharModel = CharModel;
+window.MobModel = MobModel;
 
 // Re-apply grips after editor-overrides (disk) may load later in SCRIPTS chain
 function rehydrateWeaponGripsFromOverrides() {

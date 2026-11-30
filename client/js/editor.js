@@ -119,6 +119,7 @@
 
     addInstance(p) {
       this.registerInstance(p);
+      this._foliageDirty = true;
       const fileName = this.getResolvedFileName(p);
       const batch = this.batches.get(fileName);
       if (batch) {
@@ -4472,6 +4473,10 @@
             </button>
 
             <!-- Quick Category Presets -->
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:3px; margin-bottom:4px;">
+              <button type="button" id="btn-foliage-all-flowers" style="background:#381830; color:#ffaaff; border:1px solid #732f65; padding:4px 2px; border-radius:3px; cursor:pointer; font-size:9px;">🌸 Все цветы</button>
+              <button type="button" id="btn-foliage-all-grass" style="background:#142d1e; color:#aaddbb; border:1px solid #245530; padding:4px 2px; border-radius:3px; cursor:pointer; font-size:9px;">🌾 Вся трава</button>
+            </div>
             <div style="display:flex; gap:3px; margin-bottom:8px;">
               <button type="button" id="btn-foliage-all-trees" style="flex:1; background:#142d1e; color:#aaddbb; border:1px solid #245530; padding:4px 2px; border-radius:3px; cursor:pointer; font-size:9px;">🌲 Все деревья</button>
               <button type="button" id="btn-foliage-all-bushes" style="flex:1; background:#142d1e; color:#aaddbb; border:1px solid #245530; padding:4px 2px; border-radius:3px; cursor:pointer; font-size:9px;">🌿 Все кусты</button>
@@ -5442,19 +5447,6 @@
           m.visible = (group === cat);
         }
       });
-    }
-
-    update() {
-      if (!this.enabled) return;
-      const now = (typeof performance !== 'undefined' ? performance.now() : Date.now());
-      if (now - (this._lastMarkerCullTime || 0) > 250) {
-        this._lastMarkerCullTime = now;
-        this._applyCategoryMarkerVisibility();
-      }
-      if (now - (this._lastOverlayUpdateTime || 0) > 100) {
-        this._lastOverlayUpdateTime = now;
-        this._updateViewportOverlayStats();
-      }
     }
 
     _updateViewportOverlayStats() {
@@ -7496,43 +7488,16 @@
       // Quick action buttons
       const btnAllFlowers = win.querySelector('#btn-fol-win-all-flowers');
       if (btnAllFlowers) {
-        btnAllFlowers.onclick = () => {
-          const lib = window.PropsLibrary;
-          if (lib) {
-            lib.getAll().filter(p => /poppy|flower|blossom/i.test(p.id || p.file || p.nameRu)).forEach(f => this.foliageSelectedModels.add(f.id));
-            this.renderFoliagePalette();
-          }
-        };
+        btnAllFlowers.onclick = () => this._selectFoliageCategory('flowers');
       }
 
       const btnAllGrass = win.querySelector('#btn-fol-win-all-grass');
       if (btnAllGrass) {
-        btnAllGrass.onclick = () => {
-          const lib = window.PropsLibrary;
-          if (lib) {
-            lib.getAll().filter(p => /pratia|grass|clover|lawn/i.test(p.id || p.file || p.nameRu)).forEach(g => this.foliageSelectedModels.add(g.id));
-            this.renderFoliagePalette();
-          }
-        };
+        btnAllGrass.onclick = () => this._selectFoliageCategory('grass');
       }
 
-      win.querySelector('#btn-fol-win-all-trees').onclick = () => {
-        const lib = window.PropsLibrary;
-        if (lib) {
-          const trees = lib.getByCategory('trees').concat(lib.getByCategory('dead_trees'));
-          trees.forEach(t => this.foliageSelectedModels.add(t.id));
-          this.renderFoliagePalette();
-        }
-      };
-
-      win.querySelector('#btn-fol-win-all-bushes').onclick = () => {
-        const lib = window.PropsLibrary;
-        if (lib) {
-          const bushes = lib.getByCategory('bushes');
-          bushes.forEach(b => this.foliageSelectedModels.add(b.id));
-          this.renderFoliagePalette();
-        }
-      };
+      win.querySelector('#btn-fol-win-all-trees').onclick = () => this._selectFoliageCategory('trees');
+      win.querySelector('#btn-fol-win-all-bushes').onclick = () => this._selectFoliageCategory('bushes');
 
       win.querySelector('#btn-fol-win-clear-sel').onclick = () => {
         this.foliageSelectedModels.clear();
@@ -7571,9 +7536,9 @@
 
       let items = [];
       if (tab === 'flowers') {
-        items = lib.getAll().filter(p => /poppy|flower|blossom/i.test(p.id || p.file || p.nameRu || ''));
+        items = this._getFoliageCategoryItems('flowers');
       } else if (tab === 'grass') {
-        items = lib.getAll().filter(p => /pratia|grass|clover|lawn/i.test(p.id || p.file || p.nameRu || ''));
+        items = this._getFoliageCategoryItems('grass');
       } else if (tab === 'trees') {
         items = lib.getByCategory('trees');
       } else if (tab === 'bushes') {
@@ -7784,29 +7749,17 @@
         chkEraseSel.onchange = (e) => { this.foliageEraseSelectedOnly = !!e.target.checked; };
       }
 
+      const btnAllFlowers = this.panel.querySelector('#btn-foliage-all-flowers');
+      if (btnAllFlowers) btnAllFlowers.onclick = () => this._selectFoliageCategory('flowers');
+
+      const btnAllGrass = this.panel.querySelector('#btn-foliage-all-grass');
+      if (btnAllGrass) btnAllGrass.onclick = () => this._selectFoliageCategory('grass');
+
       const btnAllTrees = this.panel.querySelector('#btn-foliage-all-trees');
-      if (btnAllTrees) {
-        btnAllTrees.onclick = () => {
-          const lib = window.PropsLibrary;
-          if (lib) {
-            const trees = lib.getByCategory('trees').concat(lib.getByCategory('dead_trees'));
-            trees.forEach(t => this.foliageSelectedModels.add(t.id));
-            this.renderFoliagePalette();
-          }
-        };
-      }
+      if (btnAllTrees) btnAllTrees.onclick = () => this._selectFoliageCategory('trees');
 
       const btnAllBushes = this.panel.querySelector('#btn-foliage-all-bushes');
-      if (btnAllBushes) {
-        btnAllBushes.onclick = () => {
-          const lib = window.PropsLibrary;
-          if (lib) {
-            const bushes = lib.getByCategory('bushes');
-            bushes.forEach(b => this.foliageSelectedModels.add(b.id));
-            this.renderFoliagePalette();
-          }
-        };
-      }
+      if (btnAllBushes) btnAllBushes.onclick = () => this._selectFoliageCategory('bushes');
 
       const btnClearSel = this.panel.querySelector('#btn-foliage-clear-sel');
       if (btnClearSel) {
@@ -8391,8 +8344,54 @@
     // ============================================================
     //  ДИНАМИЧЕСКИЙ МАСШТАБ ПИВОТА ПОД ДИСТАНЦИЮ КАМЕРЫ (UNREAL STYLE)
     // ============================================================
+    _getFoliageCategoryItems(kind) {
+      const lib = window.PropsLibrary;
+      if (!lib) return [];
+      const isWildGroundcover = (p) => p && !p.instanced && !/flowerbed/i.test(p.id || '') && !/клумба/i.test(p.nameRu || '');
+      if (kind === 'flowers') {
+        return lib.getAll().filter(p => isWildGroundcover(p) && /poppy|flower|blossom/i.test(p.id || p.file || p.nameRu || ''));
+      }
+      if (kind === 'grass') {
+        return lib.getAll().filter(p => isWildGroundcover(p) && /pratia|grass|clover|lawn/i.test(p.id || p.file || p.nameRu || ''));
+      }
+      if (kind === 'trees') {
+        return lib.getByCategory('trees').concat(lib.getByCategory('dead_trees'));
+      }
+      if (kind === 'bushes') {
+        return lib.getByCategory('bushes');
+      }
+      return [];
+    }
+
+    _selectFoliageCategory(kind) {
+      const items = this._getFoliageCategoryItems(kind);
+      items.forEach(it => this.foliageSelectedModels.add(it.id));
+      this.renderFoliagePalette();
+    }
+
     update() {
       if (this.enabled) {
+        const now = (typeof performance !== 'undefined' ? performance.now() : Date.now());
+        if (now - (this._lastMarkerCullTime || 0) > 250) {
+          this._lastMarkerCullTime = now;
+          this._applyCategoryMarkerVisibility();
+        }
+        if (now - (this._lastOverlayUpdateTime || 0) > 100) {
+          this._lastOverlayUpdateTime = now;
+          this._updateViewportOverlayStats();
+        }
+        // Автономный редактор (editor.html) работает без NetWS, поэтому обновляем
+        // видимость и LOD растительности при полёте камеры прямо здесь.
+        const fInst = this._foliageInstancer || (this.game && this.game.worldContent && this.game.worldContent.foliageInstancer);
+        if (fInst && (!this.game || !this.game.net || fInst._foliageDirty)) {
+          const visMgr = window.L2VisibilityManager || window.L2Vis;
+          if (visMgr && typeof visMgr.updateCamera === 'function' && this.camera) {
+            visMgr.updateCamera(this.camera);
+          }
+          if (typeof fInst.updateVisibility === 'function') {
+            fInst.updateVisibility(this.camera, this.game ? this.game.player : null, visMgr);
+          }
+        }
         this._refreshDayNightLabel();
         if (!this._todSyncT || Date.now() - this._todSyncT > 400) {
           this._todSyncT = Date.now();
